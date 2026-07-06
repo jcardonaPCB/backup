@@ -1,0 +1,14 @@
+<ivy-module version="2.0" xmlns:m="http://ant.apache.org/ivy/maven">
+  <info organisation="local" module="spark-gcp-deps"/>
+  <dependencies>
+    <dependency org="com.google.cloud.sql" name="postgres-socket-factory" rev="1.27.0" transitive="true"/>
+    <dependency org="org.postgresql" name="postgresql" rev="42.7.7"/>
+    <dependency org="commons-logging" name="commons-logging" rev="1.3.5"/>
+    <!-- Hadoop GCS connector (shaded = bundles its own deps): registers the gs://
+         scheme for checkpoint dirs and parquet writes. Without it, setCheckpointDir
+         and df.write.parquet on gs:// paths fail with UnsupportedFileSystemException. -->
+    <dependency org="com.google.cloud.bigdataoss" name="gcs-connector" rev="3.1.18" transitive="false">
+      <artifact name="gcs-connector" type="jar" ext="jar" m:classifier="shaded"/>
+    </dependency>
+  </dependencies>
+</ivy-module>

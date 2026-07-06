@@ -1,0 +1,91 @@
+# =============================================================================
+# Helm values — bitnami/keycloak  (chart >= 21.x, Keycloak 26.x)
+# Repo: https://charts.bitnami.com/bitnami
+# Install: helm install keycloak bitnami/keycloak -f helm/keycloak-values.yaml -n bloo-test
+#          --set auth.adminPassword=$KEYCLOAK_ADMIN_PASSWORD
+#          --set postgresql.auth.password=$POSTGRES_PASSWORD
+#
+# Purpose: OIDC provider for blooquality-api-j.
+# Realm BlooDev is imported automatically on first boot via extraVolumeMounts.
+#
+# The realm JSON (manifests/keycloak/realm-blooquality.json) defines:
+#   - Client: blooquality (secret: blooquality-secret)
+#   - Users: admin / testuser
+#   - Roles: admin, user, viewer
+#
+# Access:
+#   Inside cluster: http://keycloak.bloo-test.svc:18080
+#   From host:      http://localhost:18080
+# =============================================================================
+
+auth:
+  adminUser: admin
+  # adminPassword injected via --set auth.adminPassword=$KEYCLOAK_ADMIN_PASSWORD in setup.sh
+
+# Use HTTP (no TLS) — this is a test environment on localhost
+tls:
+  enabled: false
+
+# Container listens on 8080 (Keycloak default, avoids confusion with management port).
+# The Service maps container port 8080 → service port 18080 → nodePort 30180,
+# so from the host it's still accessible at localhost:18080 (matching docker-compose).
+containerPorts:
+  http: 8080
+
+# Expose as NodePort so k3d can forward to host port 18080
+service:
+  type: NodePort
+  nodePorts:
+    http: "30180"   # maps to host port 18080 via k3d-config.yaml
+  ports:
+    http: 18080     # service port (external-facing, matches docker-compose convention)
+
+# Use the local PostgreSQL deployed in the same namespace
+postgresql:
+  enabled: false   # we use our own postgresql helm release
+
+externalDatabase:
+  host: postgresql.bloo-test.svc.cluster.local
+  port: 5432
+  database: keycloak
+  user: blooquality
+  # password injected via --set externalDatabase.password=$POSTGRES_PASSWORD in setup.sh
+
+# Realm import: mount the BlooDev realm JSON into Keycloak's import directory.
+# Keycloak reads all JSON files from /opt/bitnami/keycloak/data/import on start.
+extraVolumes:
+  - name: realm-config
+    configMap:
+      name: keycloak-realm
+
+extraVolumeMounts:
+  - name: realm-config
+    mountPath: /opt/bitnami/keycloak/data/import
+    readOnly: true
+
+# Extra args: enable realm import on startup.
+# bitnami/keycloak >=21 reads KEYCLOAK_EXTRA_ARGS and appends to kc.sh invocation.
+extraEnvVars:
+  - name: KEYCLOAK_EXTRA_ARGS
+    value: "--import-realm"
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 768Mi
+
+# Health probe — Keycloak 26 exposes management port 9000
+livenessProbe:
+  enabled: true
+  initialDelaySeconds: 60
+  periodSeconds: 20
+  failureThreshold: 10
+
+readinessProbe:
+  enabled: true
+  initialDelaySeconds: 60
+  periodSeconds: 10
+  failureThreshold: 15

@@ -1,0 +1,205 @@
+# OpenTelemetry Collector — Gateway (Deployment mode)
+# Receives OTLP from all Spark jobs and the Blooquality API,
+# enriches every signal with k8s metadata, and exports to GCP.
+#
+# Install:
+#   helm upgrade --install otel-gateway open-telemetry/opentelemetry-collector \
+#     --namespace bq-monitoring \
+#     --values manifests/otel-collector/gateway-values.yaml
+#
+# Required env vars injected by Kubernetes (via ConfigMap or Deployment env):
+#   K8S_CLUSTER_NAME   — GKE cluster name (e.g. bloodev-gke)
+#   DEPLOYMENT_ENV     — development | staging | production
+#
+# GCP project: bloodev-proci
+# Workload Identity SA must have: roles/cloudtrace.agent, roles/monitoring.metricWriter,
+#                                  roles/logging.logWriter
+
+mode: deployment
+replicaCount: 1
+
+image:
+  repository: otel/opentelemetry-collector-contrib
+  tag: "0.152.0"
+
+serviceAccount:
+  create: true
+  name: otel-collector-gateway
+  annotations:
+    iam.gke.io/gcp-service-account: otel-collector@bloodev-proci.iam.gserviceaccount.com
+
+# Stamp cluster identity — injected here so the resource/add_cluster processor resolves them
+extraEnv:
+  - name: K8S_CLUSTER_NAME
+    value: "bloodev"
+  - name: DEPLOYMENT_ENV
+    value: "production"
+
+clusterRole:
+  create: true
+  rules:
+    - apiGroups: [""]
+      resources:
+        - pods
+        - nodes
+        - namespaces
+        - endpoints
+        - replicationcontrollers
+        - events
+      verbs: ["get", "list", "watch"]
+    - apiGroups: ["apps"]
+      resources:
+        - replicasets
+        - deployments
+        - statefulsets
+        - daemonsets
+      verbs: ["get", "list", "watch"]
+    - apiGroups: ["batch"]
+      resources:
+        - jobs
+        - cronjobs
+      verbs: ["get", "list", "watch"]
+    - apiGroups: ["sparkoperator.k8s.io"]
+      resources:
+        - sparkapplications
+      verbs: ["get", "list", "watch"]
+
+service:
+  type: ClusterIP
+
+# Port configuration — must be top-level in this chart, not under service.ports
+ports:
+  otlp:
+    enabled: true
+    containerPort: 4317
+    servicePort: 4317
+    protocol: TCP
+    appProtocol: grpc
+  otlp-http:
+    enabled: true
+    containerPort: 4318
+    servicePort: 4318
+    protocol: TCP
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 100m
+    memory: 256Mi
+
+# HPA — uncomment for production clusters with concurrent jobs
+# autoscaling:
+#   enabled: true
+#   minReplicas: 1
+#   maxReplicas: 4
+#   targetCPUUtilizationPercentage: 70
+
+config:
+  receivers:
+    otlp:
+      protocols:
+        grpc:
+          endpoint: 0.0.0.0:4317
+        http:
+          endpoint: 0.0.0.0:4318
+
+  processors:
+    memory_limiter:
+      check_interval: 5s
+      limit_percentage: 80
+      spike_limit_percentage: 20
+
+    batch:
+      send_batch_size: 8192
+      timeout: 1s
+      send_batch_max_size: 16384
+
+    # Enriches every span/metric/log with pod metadata and Bloo-specific labels
+    k8sattributes:
+      auth_type: serviceAccount
+      passthrough: false
+      extract:
+        metadata:
+          - k8s.pod.name
+          - k8s.pod.uid
+          - k8s.namespace.name
+          - k8s.deployment.name
+          - k8s.node.name
+        labels:
+          - tag_name: bloo.tenant_id
+            key: token-platform/tenant-id
+            from: pod
+          - tag_name: bloo.job_type
+            key: token-platform/job-type
+            from: pod
+          - tag_name: bloo.job_name
+            key: token-platform/job-name
+            from: pod
+          - tag_name: spark.role
+            key: spark-role
+            from: pod
+          - tag_name: spark.app_selector
+            key: spark-app-selector
+            from: pod
+      pod_association:
+        - sources:
+            - from: resource_attribute
+              name: k8s.pod.ip
+        - sources:
+            - from: connection
+
+    # Stamps cluster identity onto every signal
+    resource/add_cluster:
+      attributes:
+        - key: k8s.cluster.name
+          value: "${env:K8S_CLUSTER_NAME}"
+          action: upsert
+        - key: deployment.environment
+          value: "${env:DEPLOYMENT_ENV}"
+          action: upsert
+
+  exporters:
+    # Stdout debug — kept at normal verbosity for operator visibility
+    debug:
+      verbosity: normal
+
+    # GCP Cloud Trace + Cloud Monitoring + Cloud Logging
+    # Requires Workload Identity: otel-collector-gateway SA bound to a GCP SA with
+    #   roles/cloudtrace.agent + roles/monitoring.metricWriter + roles/logging.logWriter
+    googlecloud:
+      project: bloodev-proci
+      log:
+        default_log_name: "blooquality"
+      metric:
+        prefix: "custom.googleapis.com/bloo"
+      retry_on_failure:
+        enabled: true
+        initial_interval: 5s
+        max_interval: 30s
+        max_elapsed_time: 120s
+
+    # Prometheus remote write — for self-hosted Prometheus / Grafana
+    # prometheusremotewrite:
+    #   endpoint: "http://prometheus.monitoring.svc:9090/api/v1/write"
+    #   tls:
+    #     insecure: true
+
+  service:
+    pipelines:
+      traces:
+        receivers: [otlp]
+        processors: [memory_limiter, k8sattributes, resource/add_cluster, batch]
+        exporters: [googlecloud, debug]
+
+      metrics:
+        receivers: [otlp]
+        processors: [memory_limiter, k8sattributes, resource/add_cluster, batch]
+        exporters: [googlecloud, debug]
+        # With self-hosted Prometheus: exporters: [googlecloud, prometheusremotewrite, debug]
+
+      logs:
+        receivers: [otlp]
+        processors: [memory_limiter, k8sattributes, resource/add_cluster, batch]
+        exporters: [googlecloud, debug]

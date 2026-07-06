@@ -1,0 +1,182 @@
+# OpenTelemetry Collector — Agent (DaemonSet mode)
+# Runs one pod per node. Collects:
+#   - kubeletstats: real per-pod CPU/RAM (used for cost estimation)
+#   - filelog: structured logs from Spark and API pods
+#   - k8sobjects: SparkApplication CRD events (job started/completed/failed)
+# Forwards everything to the Gateway via OTLP.
+#
+# Install:
+#   helm upgrade --install otel-agent open-telemetry/opentelemetry-collector \
+#     --namespace bq-monitoring \
+#     --values manifests/otel-collector/agent-values.yaml
+#
+# Local k3d override: set kubeletstats auth_type to "none" and
+# endpoint to "http://localhost:10255" (insecure kubelet read-only port).
+
+mode: daemonset
+
+image:
+  repository: otel/opentelemetry-collector-contrib
+  tag: "0.152.0"
+
+serviceAccount:
+  create: true
+  name: otel-collector-agent
+  annotations:
+    iam.gke.io/gcp-service-account: otel-collector@bloodev-proci.iam.gserviceaccount.com
+
+clusterRole:
+  create: true
+  rules:
+    - apiGroups: [""]
+      resources:
+        - nodes/stats
+        - nodes/proxy
+        - pods
+        - nodes
+        - namespaces
+      verbs: ["get", "list", "watch"]
+    - apiGroups: ["sparkoperator.k8s.io"]
+      resources:
+        - sparkapplications
+      verbs: ["get", "list", "watch"]
+    - apiGroups: ["events.k8s.io", ""]
+      resources:
+        - events
+      verbs: ["get", "list", "watch"]
+
+# DaemonSet needs host-level access for kubelet metrics and pod logs
+extraVolumes:
+  - name: varlogpods
+    hostPath:
+      path: /var/log/pods
+  - name: varlibdockercontainers
+    hostPath:
+      path: /var/lib/docker/containers
+
+extraVolumeMounts:
+  - name: varlogpods
+    mountPath: /var/log/pods
+    readOnly: true
+  - name: varlibdockercontainers
+    mountPath: /var/lib/docker/containers
+    readOnly: true
+
+resources:
+  limits:
+    cpu: 200m
+    memory: 256Mi
+  requests:
+    cpu: 50m
+    memory: 128Mi
+
+config:
+  receivers:
+    # Real per-pod CPU and RAM from the kubelet — source of truth for cost estimation.
+    # Produces: k8s.pod.cpu.usage, k8s.pod.memory.working_set, k8s.node.cpu.usage, etc.
+    kubeletstats:
+      collection_interval: 15s
+      auth_type: serviceAccount
+      # K8S_NODE_NAME is injected by the DaemonSet spec via fieldRef → spec.nodeName
+      endpoint: "https://${env:K8S_NODE_NAME}:10250"
+      insecure_skip_verify: true
+      metric_groups:
+        - node
+        - pod
+        - container
+      extra_metadata_labels:
+        - container.id
+        - k8s.volume.type
+
+    # Structured log collection from Spark driver/executor pods and the API
+    filelog:
+      include:
+        - /var/log/pods/bloo-spark_*/*/*.log
+        - /var/log/pods/blooquality_*/*/*.log
+      start_at: beginning
+      include_file_path: true
+      operators:
+        - type: json_parser
+          timestamp:
+            parse_from: attributes.time
+            layout: '%Y-%m-%dT%H:%M:%S.%LZ'
+
+    # Watch SparkApplication CRDs and Kubernetes events for job lifecycle tracking
+    k8sobjects:
+      auth_type: serviceAccount
+      objects:
+        - name: sparkapplications
+          group: sparkoperator.k8s.io
+          mode: watch
+          namespaces: [bloo-spark, blooquality]
+        - name: events
+          mode: watch
+          namespaces: [bloo-spark, blooquality]
+          field_selector: "reason=SparkDriverRunning,reason=SparkJobSucceeded,reason=SparkJobFailed"
+
+  processors:
+    memory_limiter:
+      check_interval: 5s
+      limit_percentage: 75
+      spike_limit_percentage: 20
+
+    batch:
+      send_batch_size: 1024
+      timeout: 5s
+
+    # Enrich kubelet metrics with Bloo pod labels (tenant_id, spark.role)
+    k8sattributes:
+      auth_type: serviceAccount
+      passthrough: false
+      extract:
+        metadata:
+          - k8s.pod.name
+          - k8s.namespace.name
+          - k8s.node.name
+        labels:
+          - tag_name: bloo.tenant_id
+            key: token-platform/tenant-id
+            from: pod
+          - tag_name: bloo.job_type
+            key: token-platform/job-type
+            from: pod
+          - tag_name: spark.role
+            key: spark-role
+            from: pod
+          - tag_name: spark.app_selector
+            key: spark-app-selector
+            from: pod
+
+    # Rename raw kubelet metrics to Bloo-namespaced names for cost estimation
+    metricstransform/bloo_rename:
+      transforms:
+        - include: k8s.pod.cpu.usage
+          match_type: strict
+          action: update
+          new_name: bloo.pod.cpu.usage
+        - include: k8s.pod.memory.working_set
+          match_type: strict
+          action: update
+          new_name: bloo.pod.memory.working_set_bytes
+
+  exporters:
+    # Forward all signals to the Gateway for enrichment and export
+    otlp/gateway:
+      endpoint: "otel-gateway-opentelemetry-collector.bq-monitoring.svc:4317"
+      tls:
+        insecure: true
+      retry_on_failure:
+        enabled: true
+        initial_interval: 5s
+        max_interval: 30s
+
+  service:
+    pipelines:
+      metrics:
+        receivers: [kubeletstats]
+        processors: [memory_limiter, k8sattributes, metricstransform/bloo_rename, batch]
+        exporters: [otlp/gateway]
+      logs:
+        receivers: [filelog, k8sobjects]
+        processors: [memory_limiter, k8sattributes, batch]
+        exporters: [otlp/gateway]

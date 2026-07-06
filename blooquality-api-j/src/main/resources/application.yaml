@@ -1,0 +1,112 @@
+quarkus:
+  devservices:
+    enabled: false
+  management:
+    enabled: true # this is to use a different port for the metrics (security)
+    #port: 9091
+
+  oidc:
+    roles:
+      role-claim-path: resource_access/blooquality/roles
+
+
+  hibernate-orm:
+    physical-naming-strategy: org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy
+    multitenant: DATABASE
+    # these options are to optimize fetching and inserting so hibernate takes care of that
+    jdbc:
+      statement-batch-size: 32
+    fetch:
+      batch-size: 32
+
+    schema-management:
+      create-schemas: true
+
+  http:
+    auth:
+      permission:
+        internal-jobs:
+          paths: /internal/jobs/*
+          policy: permit
+        sandbox:
+          paths: /sandbox/*
+          policy: permit
+        debug:
+          paths: /debug/*
+          policy: permit
+
+    enabled: true
+    origins: "https://blooquality-sandbox-491988234394.us-east1.run.app"
+
+    #port: 8081
+
+  rest-client:
+    "blooquality-catalog":
+      url: ${BLOOQUALITY_CATALOG_API_URL:}
+
+# Sandbox configuration
+sandbox:
+  tenant-id: sandbox
+  schema: tenant_data
+  max-file-size: 3145728
+  max-tables-per-user: 1
+  jwt:
+    secret: ${SANDBOX_JWT_SECRET:4aF9x2hN8qP1wR7yL3mB6vC0kS5jD9tU}
+    expiration-hours: ${SANDBOX_JWT_EXPIRATION_HOURS:3}
+  # datasource config: host, name, user, pass should be in etcd under /blooquality/config_db/sandbox
+  # or override these for local dev:
+#  db:
+#    host: ${SANDBOX_DB_HOST:localhost}
+#    port: ${SANDBOX_DB_PORT:5432}
+#    name: ${SANDBOX_DB_NAME:sandbox_db}
+#    user: ${SANDBOX_DB_USER:postgres}
+#    pass: ${SANDBOX_DB_PASS:postgres}
+
+# Catalog service configuration
+catalog:
+  url: ${BLOOQUALITY_CATALOG_API_URL:}
+  api-key: ${BLOOQUALITY_CATALOG_API_KEY:}
+
+# Dynamic Spark executor scaling based on estimated source table row count.
+# Each executor pod: coreRequest=500m, memory=2g + memoryOverhead=512m ≈ 2.5 GiB → 2 pods/node.
+# Effective max executors: 1 driver node + 5 executor nodes × 2 pods = 10; capped at 4 for stability.
+# All scaling properties support environment variable overrides via ConfigMaps.
+jobs:
+  scaling:
+    medium-threshold: ${JOBS_SCALING_MEDIUM_THRESHOLD:1000000}    # >= 1M rows  → MEDIUM profile
+    large-threshold: ${JOBS_SCALING_LARGE_THRESHOLD:10000000}     # >= 10M rows → LARGE  profile
+    small-executors: ${JOBS_SCALING_SMALL_EXECUTORS:1}            # < 1M rows
+    medium-executors: ${JOBS_SCALING_MEDIUM_EXECUTORS:2}          # 1M – 10M rows
+    large-executors: ${JOBS_SCALING_LARGE_EXECUTORS:4}            # > 10M rows
+
+"%dev":
+  quarkus:
+    hibernate-orm:
+      log:
+        sql: true
+
+    live-reload:
+      instrumentation: true
+
+    rest-client:
+      "blooquality-catalog":
+        url: ${BLOOQUALITY_CATALOG_API_URL:http://localhost:8081}
+
+  gcp:
+    bucket: ${GCP_BUCKET_NAME:dev-bucket}
+    project: ${GCP_PROJECT:dev-project}
+
+  catalog:
+    url: ${BLOOQUALITY_CATALOG_API_URL:http://localhost:8081}
+    api-key: ${BLOOQUALITY_CATALOG_API_KEY:dev-key}
+
+  etcd:
+    host: ${ETCD_HOST:localhost}
+
+  jobs:
+    diagnosis:
+      image: local/diagnosis
+    profiling:
+      image: local/profiling
+    remediation:
+      image: local/remediation

@@ -1,0 +1,36 @@
+image:
+  name: us-east1-docker.pkg.dev/bloodev-proci/blooquality/blooquality
+  tag: "2026.05.13-18.27.02"
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+autoscaling:
+  enabled: false
+configMap:
+  name: blooquality-config
+  values:
+    API_URL: http://blooquality-api.bloo.svc:8080
+    AUTH_KEYCLOAK_ID: blooquality
+    AUTH_KEYCLOAK_ISSUER: https://accounts.blootech.co/realms/BlooDev
+    AUTH_URL: https://blooquality.envcloud.net
+    BLOO_IAM: https://accounts.blootech.co/realms/BlooInternal
+    ETCD_HOST: http://etcd.blooinfra.svc:2379
+    RULE_SERVICE: http://blooquality-rulemaker.bloo.svc:8080
+secrets:
+  name: blooquality-secrets
+  storeRef: bloo-store
+  remoteKey: GKE_ESO_BLOO_BLOOQUALITY
+serviceAccount:
+  name: blooquality
+  gcpServiceAccount: blooquality@bloodev-proci.iam.gserviceaccount.com
+istio:
+  destinationRule:
+    enabled: false
+  virtualService:
+    enabled: false
+  authorizationPolicy:
+    enabled: false

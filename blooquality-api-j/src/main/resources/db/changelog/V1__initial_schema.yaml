@@ -1,0 +1,1143 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-schema
+      author: Santiago Z
+      changes:
+        - sql:
+            sql: |
+              CREATE SCHEMA IF NOT EXISTS bq_internal;
+      rollback:
+        - sql:
+            sql: |
+              DROP SCHEMA IF EXISTS bq_internal;
+  - changeSet:
+      id: create-types
+      author: Santiago Z
+      changes:
+        - sql:
+            sql: |
+              CREATE TYPE information_asset_classification_type AS ENUM ('HIGH','LOW','MEDIUM');
+              CREATE TYPE information_asset_confidentiality AS ENUM ('HIGH','LOW','MEDIUM');
+              CREATE TYPE information_asset_format AS ENUM ('POSTGRES');
+              CREATE TYPE information_asset_integrity AS ENUM ('HIGH','LOW','MEDIUM');
+              CREATE TYPE information_asset_language AS ENUM ('ENGLISH','FRENCH','GERMAN','ITALIAN','OTHER','SPANISH');
+              CREATE TYPE update_frequency as enum ('DAILY','MONTHLY','QUARTERLY','WEEKLY');
+              -- rules
+              CREATE TYPE rule_dimension AS ENUM ('COMPLETENESS','CONSISTENCY','VALIDITY');
+              CREATE TYPE rule_status AS ENUM ('ACTIVE','INACTIVE');
+              CREATE TYPE rule_type_enum AS ENUM ('DIAGNOSIS','REMEDIATION');
+              -- diagnosis
+              CREATE TYPE finding_status AS ENUM ('ACTIVE','INACTIVE');
+              -- remediation
+              CREATE TYPE fix_plan_status AS ENUM ('ANALYSIS', 'DEVELOPMENT', 'TESTING', 'DEPLOYMENT', 'CLOSING');
+              CREATE TYPE fix_plan_priority AS ENUM ('LOW', 'MEDIUM', 'HIGH');
+              CREATE TYPE fix_plan_action_type AS ENUM ('FIX', 'CLEANING', 'ENRICHMENT', 'AREA_PERSON');
+              -- cronjobs
+              CREATE TYPE cron_job_frequency AS ENUM ('DAILY', 'WEEKLY', 'MONTHLY', 'YEARLY');
+              CREATE TYPE cron_job_status AS ENUM ('ACTIVE', 'INACTIVE');
+              CREATE TYPE cron_job_type AS ENUM ('DIAGNOSIS', 'REMEDIATION', 'PROFILING');              
+
+      rollback:
+        - sql:
+            sql: |
+              DROP TYPE information_asset_type;
+              DROP TYPE information_asset_confidentiality;
+              DROP TYPE information_asset_format;
+              DROP TYPE information_asset_integrity;
+              DROP TYPE information_asset_language;      
+              DROP TYPE update_frequency;
+              
+              DROP TYPE rule_dimension;
+              DROP TYPE rule_status;
+              DROP TYPE rule_type_enum;
+              
+              DROP TYPE finding_status;
+              
+              DROP TYPE fix_plan_status;
+              DROP TYPE fix_plan_priority;
+              DROP TYPE fix_plan_action_type;
+              
+              DROP TYPE cron_job_frequency;
+              DROP TYPE cron_job_status;
+              DROP TYPE cron_job_type;
+
+  - changeSet:
+      id: initial-schema
+      author: Santiago Z
+      changes:
+        # Parametrization
+        - createTable:
+            tableName: subsidiary
+            schemaName: bq_internal
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: deleted_at
+                  type: timestamp with time zone
+              - column:
+                  name: deleted
+                  type: boolean
+                  defaultValue: "false"
+                  constraints:
+                    nullable: false
+              - column:
+                  name: name
+                  type: text
+                  constraints:
+                    nullable: false
+              - column:
+                  name: nit
+                  type: text
+                  constraints:
+                    nullable: false
+              - column:
+                  name: contact
+                  type: text
+                  constraints:
+                    nullable: false
+
+        - createTable:
+            tableName: subsidiary_users
+            schemaName: bq_internal
+            columns:
+              - column:
+                  name: user_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+              - column:
+                  name: username
+                  type: text
+                  constraints:
+                    nullable: false
+              - column:
+                  name: subsidiary_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+
+        - sql:
+            sql: |
+              CREATE UNIQUE INDEX IF NOT EXISTS uk_subsidiary_name
+              ON bq_internal.subsidiary(name)
+              WHERE deleted = false;
+
+        - sql:
+            sql: |
+              CREATE UNIQUE INDEX IF NOT EXISTS uk_subsidiary_nit
+              ON bq_internal.subsidiary(nit)
+              WHERE deleted = false;
+
+        - createTable:
+            schemaName: bq_internal
+            tableName: source
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: deleted_at
+                  type: timestamp with time zone
+              - column:
+                  name: deleted
+                  type: boolean
+                  defaultValue: "false"
+                  constraints:
+                    nullable: false
+              - column:
+                  type: text
+                  name: name
+                  constraints:
+                    nullable: false
+              - column:
+                  type: text
+                  name: source_table
+                  constraints:
+                    nullable: false
+              - column:
+                  name: subsidiary_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+
+        - sql:
+            sql: |
+              CREATE UNIQUE INDEX IF NOT EXISTS uk_source_name
+              ON bq_internal.source(name)
+              WHERE deleted = false;
+
+        - sql:
+            sql: |
+              CREATE UNIQUE INDEX IF NOT EXISTS uk_source_source_table
+              ON bq_internal.source(source_table)
+              WHERE deleted = false;
+
+        - createTable:
+            schemaName: bq_internal
+            tableName: information_asset
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: deleted_at
+                  type: timestamp with time zone
+              - column:
+                  name: deleted
+                  type: boolean
+                  defaultValue: "false"
+                  constraints:
+                    nullable: false
+              - column:
+                  name: name
+                  type: text
+                  constraints:
+                    nullable: false
+              - column:
+                  name: classification_type
+                  type: information_asset_classification_type
+                  constraints:
+                    nullable: false
+              - column:
+                  name: confidentiality
+                  type: information_asset_confidentiality
+                  constraints:
+                    nullable: false
+              - column:
+                  name: custodian
+                  type: text
+                  constraints:
+                    nullable: false
+              - column:
+                  name: integrity
+                  type: information_asset_integrity
+                  constraints:
+                    nullable: false
+              - column:
+                  name: dependency
+                  type: text
+                  constraints:
+                    nullable: false
+              - column:
+                  name: format
+                  type: information_asset_format
+                  constraints:
+                    nullable: false
+              - column:
+                  name: language
+                  type: information_asset_language
+                  constraints:
+                    nullable: false
+              - column:
+                  name: update_frequency
+                  type: update_frequency
+                  constraints:
+                    nullable: false
+              - column:
+                  name: subsidiary_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: information_asset_id
+                  type: bigint
+                  constraints:
+                    nullable: true
+
+        - sql:
+            sql: |
+              CREATE UNIQUE INDEX IF NOT EXISTS uk_information_asset_name
+              ON bq_internal.information_asset(name)
+              WHERE deleted = false;
+
+        - createTable:
+            schemaName: bq_internal
+            tableName: information_asset_source
+            columns:
+              - column:
+                  name: information_assets_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+              - column:
+                  name: sources_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+
+        - createTable:
+            schemaName: bq_internal
+            tableName: source_field
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: deleted_at
+                  type: timestamp with time zone
+              - column:
+                  name: deleted
+                  type: boolean
+                  defaultValue: "false"
+                  constraints:
+                    nullable: false
+              - column:
+                  name: name
+                  type: text
+                  constraints:
+                    nullable: false
+              - column:
+                  name: internal_type
+                  type: text
+                  constraints:
+                    nullable: false
+              - column:
+                  name: friendly_name
+                  type: text
+              - column:
+                  name: source_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: type_id
+                  type: bigint
+                  constraints:
+                    nullable: true
+
+        - createTable:
+            schemaName: bq_internal
+            tableName: field_type
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: deleted_at
+                  type: timestamp with time zone
+              - column:
+                  name: deleted
+                  type: boolean
+                  defaultValue: "false"
+                  constraints:
+                    nullable: false
+              - column:
+                  name: subsidiary_id
+                  type: bigint
+                  constraints:
+                    nullable: true
+              - column:
+                  name: name
+                  type: text
+                  constraints:
+                    nullable: false
+        # Rules
+        - createTable:
+            schemaName: bq_internal
+            tableName: rule
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: deleted_at
+                  type: timestamp with time zone
+              - column:
+                  name: deleted
+                  type: boolean
+                  defaultValue: "false"
+                  constraints:
+                    nullable: false
+              - column:
+                  name: name
+                  type: text
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: text
+              - column:
+                  name: expression
+                  type: text
+                  constraints:
+                    nullable: false
+              - column:
+                  name: dimension
+                  type: rule_dimension
+                  constraints:
+                    nullable: false
+              - column:
+                  name: type
+                  type: rule_type_enum
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: rule_status
+                  defaultValue: ACTIVE
+                  constraints:
+                    nullable: false
+              - column:
+                  name: application_type
+                  type: text
+                  constraints:
+                    checkConstraint: (application_type in ('FieldRule','SourceRule'))
+              - column:
+                  name: subsidiary_id
+                  type: bigint
+                  constraints:
+                    nullable: true
+              - column:
+                  name: rule_type_id
+                  type: bigint
+                  constraints:
+                    nullable: true
+
+        - sql:
+            sql: |
+              CREATE UNIQUE INDEX IF NOT EXISTS uk_rule_name
+              ON bq_internal.rule(name)
+              WHERE deleted = false;
+        
+        - createTable:
+            schemaName: bq_internal
+            tableName: external_rule
+            columns:
+              - column:
+                  name: external_rule
+                  type: UUID
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+              - column:
+                  name: sf_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+
+        - createTable:
+            schemaName: bq_internal
+            tableName: field_rule
+            # This table is empty but is a good idea to do so, maybe later add more fields, etc, no autogen because the id is the rule id
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+
+        - createTable:
+            schemaName: bq_internal
+            tableName: source_rule
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+              - column:
+                  name: source_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+
+        - createTable:
+            tableName: field_rule_source_field
+            schemaName: bq_internal
+            columns:
+              - column:
+                  name: rules_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+              - column:
+                  name: source_fields_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+        - createTable:
+            tableName: rule_type
+            schemaName: bq_internal
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: deleted_at
+                  type: timestamp with time zone
+              - column:
+                  name: deleted
+                  type: boolean
+                  defaultValue: "false"
+                  constraints:
+                    nullable: false
+              - column:
+                  name: name
+                  type: text
+                  constraints:
+                    nullable: false
+              - column:
+                  name: subsidiary_id
+                  type: bigint
+                  constraints:
+                    nullable: true
+
+        - sql:
+            sql: |
+              CREATE UNIQUE INDEX IF NOT EXISTS uk_rule_type_name
+              ON bq_internal.rule_type(name)
+              WHERE deleted = false;
+
+        # Diagnosis
+
+        - createTable:
+            schemaName: bq_internal
+            tableName: finding
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: deleted_at
+                  type: timestamp with time zone
+              - column:
+                  name: deleted
+                  type: boolean
+                  defaultValue: "false"
+                  constraints:
+                    nullable: false
+              - column:
+                  name: subsidiary_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: name
+                  type: text
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: text
+                  constraints:
+                    nullable: true
+              - column:
+                  name: analysis
+                  type: text
+                  constraints:
+                    nullable: false
+              - column:
+                  name: date
+                  type: date
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: finding_status
+                  defaultValue: "ACTIVE"
+                  constraints:
+                    nullable: false
+              - column:
+                  name: information_asset_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: rule_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: source_field_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: fix_plan_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+        - sql:
+            sql: |
+              CREATE UNIQUE INDEX IF NOT EXISTS uk_finding_name
+              ON bq_internal.finding(name)
+              WHERE deleted = false;
+
+        - createTable:
+            tableName: fix_plan
+            schemaName: bq_internal
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: deleted_at
+                  type: timestamp with time zone
+              - column:
+                  name: deleted
+                  type: boolean
+                  defaultValue: "false"
+                  constraints:
+                    nullable: false
+              - column:
+                  name: subsidiary_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: finding_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: fix_rule_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: action_type
+                  type: fix_plan_action_type
+                  constraints:
+                    nullable: false
+              - column:
+                  name: quality_manager
+                  type: text
+                  constraints:
+                    nullable: false
+              - column:
+                  name: priority
+                  type: fix_plan_priority
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: fix_plan_status
+                  defaultValue: "ANALYSIS"
+                  constraints:
+                    nullable: false
+              - column:
+                  name: comments
+                  type: text
+                  constraints:
+                    nullable: true
+
+        - createTable:
+            schemaName: bq_internal
+            tableName: cron_job
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: deleted_at
+                  type: timestamp with time zone
+              - column:
+                  name: deleted
+                  type: boolean
+                  defaultValue: "false"
+                  constraints:
+                    nullable: false
+              - column:
+                  name: subsidiary_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: type
+                  type: cron_job_type
+                  constraints:
+                    nullable: false
+              - column:
+                  name: frequency
+                  type: cron_job_frequency
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: cron_job_status
+                  defaultValue: "ACTIVE"
+                  constraints:
+                    nullable: false
+              - column:
+                  name: information_asset_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+
+        - createTable:
+            tableName: glossary
+            schemaName: bq_internal
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: deleted_at
+                  type: timestamp with time zone
+              - column:
+                  name: deleted
+                  type: boolean
+                  defaultValue: "false"
+                  constraints:
+                    nullable: false
+              - column:
+                  name: subsidiary_id
+                  type: bigint
+                  constraints:
+                    nullable: true
+              - column:
+                  name: name
+                  type: text
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: text
+                  constraints:
+                    nullable: true
+
+        - sql:
+            sql: |
+              CREATE UNIQUE INDEX IF NOT EXISTS uk_glossary_name
+              ON bq_internal.glossary(name)
+              WHERE deleted = false;
+
+        - createTable:
+            schemaName: bq_internal
+            tableName: glossary_source_field
+            columns:
+              - column:
+                  name: source_fields_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+              - column:
+                  name: glossary_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+
+  - changeSet:
+      id: create-initial-relations
+      author: Santiago Z
+      changes:
+        - addForeignKeyConstraint:
+            baseTableSchemaName: bq_internal
+            referencedTableSchemaName: bq_internal
+            baseTableName: subsidiary_users
+            baseColumnNames: subsidiary_id
+            referencedTableName: subsidiary
+            referencedColumnNames: id
+            constraintName: fk_subsidiary_users_subsidiary
+            onDelete: CASCADE
+
+        - addForeignKeyConstraint:
+            baseTableSchemaName: bq_internal
+            referencedTableSchemaName: bq_internal
+            baseTableName: source
+            baseColumnNames: subsidiary_id
+            referencedTableName: subsidiary
+            referencedColumnNames: id
+            constraintName: fk_source_subsidiary
+            onDelete: CASCADE
+
+        - addForeignKeyConstraint:
+            baseTableSchemaName: bq_internal
+            referencedTableSchemaName: bq_internal
+            baseTableName: information_asset
+            baseColumnNames: subsidiary_id
+            referencedTableName: subsidiary
+            referencedColumnNames: id
+            constraintName: fk_information_asset_subsidiary
+            onDelete: CASCADE
+
+        - addForeignKeyConstraint:
+            baseTableSchemaName: bq_internal
+            referencedTableSchemaName: bq_internal
+            baseTableName: glossary
+            baseColumnNames: subsidiary_id
+            referencedTableName: subsidiary
+            referencedColumnNames: id
+            constraintName: fk_glossary_subsidiary
+            onDelete: CASCADE
+
+        - addForeignKeyConstraint:
+            baseTableSchemaName: bq_internal
+            referencedTableSchemaName: bq_internal
+            baseTableName: cron_job
+            baseColumnNames: subsidiary_id
+            referencedTableName: subsidiary
+            referencedColumnNames: id
+            constraintName: fk_cron_job_subsidiary
+            onDelete: CASCADE
+
+        - addForeignKeyConstraint:
+            baseTableSchemaName: bq_internal
+            referencedTableSchemaName: bq_internal
+            baseTableName: information_asset_source
+            baseColumnNames: sources_id
+            referencedTableName: source
+            referencedColumnNames: id
+            constraintName: fk_information_asset_source_source
+            onDelete: CASCADE
+        - addForeignKeyConstraint:
+            baseTableSchemaName: bq_internal
+            referencedTableSchemaName: bq_internal
+            baseTableName: information_asset_source
+            baseColumnNames: information_assets_id
+            referencedTableName: information_asset
+            referencedColumnNames: id
+            constraintName: fk_information_asset_source_information_asset
+            onDelete: CASCADE
+
+        - addForeignKeyConstraint:
+            baseTableSchemaName: bq_internal
+            referencedTableSchemaName: bq_internal
+            baseTableName: source_field
+            baseColumnNames: source_id
+            referencedTableName: source
+            referencedColumnNames: id
+            constraintName: fk_source_field_source
+            onDelete: CASCADE
+        - addForeignKeyConstraint:
+            baseTableSchemaName: bq_internal
+            referencedTableSchemaName: bq_internal
+            baseTableName: source_field
+            baseColumnNames: type_id
+            referencedTableName: field_type
+            referencedColumnNames: id
+            constraintName: fk_source_field_field_type
+
+        - addForeignKeyConstraint:
+            baseTableSchemaName: bq_internal
+            referencedTableSchemaName: bq_internal
+            baseTableName: field_rule_source_field
+            baseColumnNames: rules_id
+            referencedTableName: field_rule
+            referencedColumnNames: id
+            constraintName: fk_field_rule_source_field_rule
+            onDelete: CASCADE
+        - addForeignKeyConstraint:
+            baseTableSchemaName: bq_internal
+            referencedTableSchemaName: bq_internal
+            baseTableName: field_rule_source_field
+            baseColumnNames: source_fields_id
+            referencedTableName: source_field
+            referencedColumnNames: id
+            constraintName: fk_field_rule_source_field_source_field
+            onDelete: CASCADE
+
+        - addForeignKeyConstraint:
+            baseTableSchemaName: bq_internal
+            referencedTableSchemaName: bq_internal
+            baseTableName: rule
+            baseColumnNames: rule_type_id
+            referencedTableName: rule_type
+            referencedColumnNames: id
+            constraintName: fk_rule_rule_type
+
+        - addForeignKeyConstraint:
+            baseTableSchemaName: bq_internal
+            referencedTableSchemaName: bq_internal
+            baseTableName: field_rule
+            baseColumnNames: id
+            referencedTableName: rule
+            referencedColumnNames: id
+            constraintName: fk_field_rule_rule
+            onDelete: CASCADE
+
+        - addForeignKeyConstraint:
+            baseTableSchemaName: bq_internal
+            referencedTableSchemaName: bq_internal
+            baseTableName: source_rule
+            baseColumnNames: id
+            referencedTableName: rule
+            referencedColumnNames: id
+            constraintName: fk_source_rule_rule
+            onDelete: CASCADE
+        - addForeignKeyConstraint:
+            baseTableSchemaName: bq_internal
+            referencedTableSchemaName: bq_internal
+            baseTableName: source_rule
+            baseColumnNames: source_id
+            referencedTableName: source
+            referencedColumnNames: id
+            constraintName: fk_source_rule_source
+            onDelete: CASCADE
+
+        - addForeignKeyConstraint:
+            baseTableSchemaName: bq_internal
+            referencedTableSchemaName: bq_internal
+            baseTableName: external_rule
+            baseColumnNames: sf_id
+            referencedTableName: source_field
+            referencedColumnNames: id
+            constraintName: fk_external_rule_source_field
+            onDelete: CASCADE
+
+        - addForeignKeyConstraint:
+            baseTableSchemaName: bq_internal
+            referencedTableSchemaName: bq_internal
+            baseTableName: finding
+            baseColumnNames: subsidiary_id
+            referencedTableName: subsidiary
+            referencedColumnNames: id
+            constraintName: fk_finding_subsidiary
+            onDelete: CASCADE
+        - addForeignKeyConstraint:
+            baseTableSchemaName: bq_internal
+            referencedTableSchemaName: bq_internal
+            baseTableName: finding
+            baseColumnNames: information_asset_id
+            referencedTableName: information_asset
+            referencedColumnNames: id
+            constraintName: fk_finding_information_asset
+        - addForeignKeyConstraint:
+            baseTableSchemaName: bq_internal
+            referencedTableSchemaName: bq_internal
+            baseTableName: finding
+            baseColumnNames: rule_id
+            referencedTableName: rule
+            referencedColumnNames: id
+            constraintName: fk_finding_rule
+        - addForeignKeyConstraint:
+            baseTableSchemaName: bq_internal
+            referencedTableSchemaName: bq_internal
+            baseTableName: finding
+            baseColumnNames: source_field_id
+            referencedTableName: source_field
+            referencedColumnNames: id
+            constraintName: fk_finding_source_field
+        - addForeignKeyConstraint:
+            baseTableSchemaName: bq_internal
+            referencedTableSchemaName: bq_internal
+            baseTableName: finding
+            baseColumnNames: fix_plan_id
+            referencedTableName: fix_plan
+            referencedColumnNames: id
+            constraintName: fk_finding_fix_plan
+
+        - addForeignKeyConstraint:
+            baseTableSchemaName: bq_internal
+            referencedTableSchemaName: bq_internal
+            baseTableName: fix_plan
+            baseColumnNames: subsidiary_id
+            referencedTableName: subsidiary
+            referencedColumnNames: id
+            constraintName: fk_fix_plan_subsidiary
+            onDelete: CASCADE
+        - addForeignKeyConstraint:
+            baseTableSchemaName: bq_internal
+            referencedTableSchemaName: bq_internal
+            baseTableName: fix_plan
+            baseColumnNames: finding_id
+            referencedTableName: finding
+            referencedColumnNames: id
+            constraintName: fk_fix_plan_finding
+        - addForeignKeyConstraint:
+            baseTableSchemaName: bq_internal
+            referencedTableSchemaName: bq_internal
+            baseTableName: fix_plan
+            baseColumnNames: fix_rule_id
+            referencedTableName: rule
+            referencedColumnNames: id
+            constraintName: fk_fix_plan_rule
+
+        - addForeignKeyConstraint:
+            baseTableSchemaName: bq_internal
+            referencedTableSchemaName: bq_internal
+            baseTableName: cron_job
+            baseColumnNames: information_asset_id
+            referencedTableName: information_asset
+            referencedColumnNames: id
+            constraintName: fk_cron_job_information_asset
+
+        - addForeignKeyConstraint:
+            baseTableSchemaName: bq_internal
+            referencedTableSchemaName: bq_internal
+            baseTableName: glossary_source_field
+            baseColumnNames: source_fields_id
+            referencedTableName: source_field
+            referencedColumnNames: id
+            constraintName: fk_glossary_source_field_source_field
+            onDelete: CASCADE
+        - addForeignKeyConstraint:
+            baseTableSchemaName: bq_internal
+            referencedTableSchemaName: bq_internal
+            baseTableName: glossary_source_field
+            baseColumnNames: glossary_id
+            referencedTableName: glossary
+            referencedColumnNames: id
+            constraintName: fk_glossary_source_field_glossary
+            onDelete: CASCADE
+
+
+
+

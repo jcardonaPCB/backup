@@ -1,0 +1,54 @@
+apiVersion: argocd-image-updater.argoproj.io/v1alpha1
+kind: ImageUpdater
+metadata:
+  name: blooquality-image-updater
+spec:
+  namespace: argocd
+  applicationRefs:
+    # --- PROD ---
+    - namePattern: "blooquality-prod"
+      images:
+        - alias: "blooquality"
+          imageName: "us-east1-docker.pkg.dev/blooprod/blooquality/blooquality"
+          commonUpdateSettings:
+            updateStrategy: "alphabetical"
+            forceUpdate: true
+            allowTags: "regexp:^[0-9]{4}.[0-9]{2}.[0-9]{2}-[0-9]{2}.[0-9]{2}.[0-9]{2}$"
+      writeBackConfig:
+        method: "git"
+        gitConfig:
+          repository: "https://github.com/PCB-CODE/bloo-gitops"
+          branch: "master"
+          writeBackTarget: "helmvalues:/services/blooquality/values-prod.yaml"
+
+    # --- DEV ---
+    - namePattern: "blooquality-dev"
+      images:
+        - alias: "blooquality"
+          imageName: "us-east1-docker.pkg.dev/bloodev-proci/blooquality/blooquality"
+          commonUpdateSettings:
+            updateStrategy: "alphabetical"
+            forceUpdate: true
+            allowTags: "regexp:^[0-9]{4}.[0-9]{2}.[0-9]{2}-[0-9]{2}.[0-9]{2}.[0-9]{2}$"
+      writeBackConfig: # Added this back so Dev actually updates Git
+        method: "git"
+        gitConfig:
+          repository: "https://github.com/PCB-CODE/bloo-gitops"
+          branch: "master"
+          writeBackTarget: "helmvalues:/services/blooquality/values-dev.yaml"
+
+    # --- SANDBOX ---
+    - namePattern: "blooquality-sandbox"
+      images:
+        - alias: "blooquality"
+          imageName: "us-east1-docker.pkg.dev/bloodev-proci/blooquality/blooquality-sandbox" 
+          commonUpdateSettings:
+            updateStrategy: "alphabetical"
+            forceUpdate: true
+            allowTags: "regexp:^[0-9]{4}.[0-9]{2}.[0-9]{2}-[0-9]{2}.[0-9]{2}.[0-9]{2}$"
+      writeBackConfig:
+        method: "git"
+        gitConfig:
+          repository: "https://github.com/PCB-CODE/bloo-gitops"
+          branch: "master"
+          writeBackTarget: "helmvalues:/services/blooquality/values-sandbox.yaml"

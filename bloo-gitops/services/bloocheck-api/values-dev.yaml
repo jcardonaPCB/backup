@@ -1,0 +1,33 @@
+replicaCount: 1
+image:
+  name: us-east1-docker.pkg.dev/bloodev-proci/bloocheck/bloocheck-api
+  tag: "2026.05.04-13.30.30"
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 1500m
+    memory: 2Gi
+autoscaling:
+  enabled: false
+serviceAccount:
+  name: bloocheck-api
+  gcpServiceAccount: bloocheck-api@bloodev-proci.iam.gserviceaccount.com
+configMap:
+  name: bloocheck-api-config
+  values:
+    ETCD_HOST: http://etcd.blooinfra.svc.cluster.local:2379
+    BLOO_AUTH_SERVER_URL: https://accounts.blootech.co/realms/BlooDev
+    BLOO_ROLE_CLAIM_PATH: resource_access/bloocheck/roles
+    OSPINAS_AUTH_SERVER_URL: https://keycloak.ospinas-auth.com/realms/Ospinas
+    OSPINAS_ROLE_CLAIM_PATH: resource_access/ospinas-front/roles
+    RABBITMQ_HOST: bloomq.blooinfra.svc
+    RABBITMQ_PORT: "5672"
+istio:
+  destinationRule:
+    enabled: false
+  virtualService:
+    enabled: false
+  authorizationPolicy:
+    enabled: false

@@ -1,0 +1,69 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gemma4-e2b-deployment
+  namespace: ml
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gemma4-e2b
+  template:
+    metadata:
+      labels:
+        app: gemma4-e2b
+    spec:
+      nodeSelector:
+        cloud.google.com/gke-nodepool: bloodev-pool-2
+        # cloud.google.com/gke-accelerator: nvidia-tesla-t4  # <-- NUEVO (opcional pero recomendado si conoces el tipo de GPU)
+      tolerations:
+        - key: nvidia.com/gpu
+          operator: Exists
+          effect: NoSchedule
+        - key: cloud.google.com/gke-spot
+          operator: Exists
+          effect: NoSchedule
+      containers:
+        - name: gemma4-e2b-container
+          image: us-east1-docker.pkg.dev/bloodev-proci/models/gemma4-e2b:v1  # <-- CAMBIO (evitar latest)
+          ports:
+            - containerPort: 11434
+          resources:
+            requests:
+              cpu: "2"
+              memory: "8Gi"
+              nvidia.com/gpu: "1"
+            limits:
+              cpu: "4"
+              memory: "12Gi"
+              nvidia.com/gpu: "1"
+          lifecycle:
+            postStart:
+              exec:
+                command:
+                  - /bin/sh
+                  - -c
+                  - |
+                    until curl -sf http://localhost:11434/api/tags > /dev/null; do sleep 5; done
+                    curl -s -X POST http://localhost:11434/api/generate \
+                      -H 'Content-Type: application/json' \
+                      -d '{"model":"gemma4:e2b","prompt":"warmup","stream":false}' \
+                      --max-time 600 > /dev/null 2>&1 || true
+          readinessProbe:
+            exec:
+              command:
+                - /bin/sh
+                - -c
+                - "curl -sf http://localhost:11434/api/ps | grep -q 'gemma4'"
+            initialDelaySeconds: 30
+            periodSeconds: 15
+            failureThreshold: 50
+            timeoutSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /api/tags
+              port: 11434
+            initialDelaySeconds: 600
+            periodSeconds: 30
+            failureThreshold: 3
+            timeoutSeconds: 10

@@ -1,0 +1,403 @@
+table_name: saldos_diarios_unificados
+main_dttm_col: Fecha
+description: 'Fuente única del dashboard de saldos. Base: dev_saldos_mov.vw_saldos_test con deduplicación por cuenta+fecha y arrastre de saldo (carry-forward) para días sin reporte.'
+default_endpoint: null
+offset: 0
+cache_timeout: null
+schema: dev_saldos_mov
+sql: "WITH base AS (\n  -- Deduplicación: si una cuenta reporta más de un archivo para la misma fecha,\n  -- se conserva el registro del archivo más reciente\n  SELECT * EXCEPT(rn) FROM (\n    SELECT v.*,\n      ROW_NUMBER() OVER (\n        PARTITION BY v.origen, v.Numero_cuenta, v.Fecha_saldo\n        ORDER BY v.nombre_archivo DESC\n      ) AS rn\n    FROM `ospinas-datalake.dev_saldos_mov.vw_saldos_test` v\n  )\n  WHERE rn = 1\n),\ncalendario AS (\n  SELECT dia\n  FROM UNNEST(GENERATE_DATE_ARRAY(\n    (SELECT MIN(DATE(Fecha_saldo)) FROM base),\n    (SELECT MAX(DATE(Fecha_saldo)) FROM base)\n  )) AS dia\n),\ncuentas AS (\n  -- Dimensiones vigentes por cuenta (según su último reporte)\n  SELECT * EXCEPT(rn2) FROM (\n    SELECT origen, Numero_cuenta, encargo_cuenta, Entidad_financiera, Tipo_cuenta,\n           proyecto_nombre, etapa_proyecto, Es_preventa, Codigo_proyecto,\n           MIN(Fecha_saldo) OVER (PARTITION BY origen, Numero_cuenta) AS primera_fecha,\n           ROW_NUMBER() OVER\
+  \ (PARTITION BY origen, Numero_cuenta ORDER BY Fecha_saldo DESC) AS rn2\n    FROM base\n  ) WHERE rn2 = 1\n),\npanel AS (\n  -- Panel denso cuenta x día desde el primer reporte de cada cuenta\n  SELECT c.dia, k.origen, k.Numero_cuenta, k.encargo_cuenta, k.Entidad_financiera,\n         k.Tipo_cuenta, k.proyecto_nombre, k.etapa_proyecto, k.Es_preventa, k.Codigo_proyecto,\n         b.Saldo_cuenta AS saldo_reportado, b.nombre_archivo, b.observaciones\n  FROM calendario c\n  CROSS JOIN cuentas k\n  LEFT JOIN base b\n    ON DATE(b.Fecha_saldo) = c.dia\n   AND b.Numero_cuenta = k.Numero_cuenta\n   AND b.origen = k.origen\n  WHERE c.dia >= DATE(k.primera_fecha)\n),\nlocf AS (\n  -- Arrastre de saldo: en días sin reporte se mantiene el último saldo conocido\n  SELECT *,\n    LAST_VALUE(saldo_reportado IGNORE NULLS) OVER (\n      PARTITION BY origen, Numero_cuenta ORDER BY dia\n      ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n    ) AS saldo_final\n  FROM panel\n)\nSELECT\n  CAST(dia AS DATETIME)\
+  \ AS Fecha,\n  CAST(DATE_TRUNC(dia, WEEK(MONDAY)) AS DATETIME) AS Semana,\n  CAST(DATE_TRUNC(dia, MONTH) AS DATETIME) AS Mes,\n  -- 1 en el último día con datos de cada semana/mes (para saldos de cierre)\n  IF(dia = MAX(dia) OVER (PARTITION BY DATE_TRUNC(dia, WEEK(MONDAY))), 1, 0) AS Es_cierre_semana,\n  IF(dia = MAX(dia) OVER (PARTITION BY DATE_TRUNC(dia, MONTH)), 1, 0) AS Es_cierre_mes,\n  origen AS Origen,\n  Numero_cuenta,\n  encargo_cuenta AS Cuenta,\n  Entidad_financiera,\n  Tipo_cuenta,\n  COALESCE(proyecto_nombre, 'Sin proyecto asignado') AS Proyecto,\n  COALESCE(etapa_proyecto, 'Sin etapa') AS Etapa,\n  Es_preventa,\n  Codigo_proyecto,\n  LAG(saldo_final) OVER (PARTITION BY origen, Numero_cuenta ORDER BY dia) AS Saldo_inicial,\n  saldo_final AS Saldo_final,\n  saldo_final - LAG(saldo_final) OVER (PARTITION BY origen, Numero_cuenta ORDER BY dia) AS Movimiento,\n  ABS(saldo_final - LAG(saldo_final) OVER (PARTITION BY origen, Numero_cuenta ORDER BY dia)) AS Movimiento_abs,\n  IF(saldo_reportado\
+  \ IS NULL, 0, 1) AS Es_reportado,\n  -- Fechas con saldo reportado: alimentan los filtros de selección de rango\n  IF(saldo_reportado IS NOT NULL, CAST(dia AS DATETIME), NULL) AS fecha_desde,\n  IF(saldo_reportado IS NOT NULL, CAST(dia AS DATETIME), NULL) AS fecha_hasta,\n  nombre_archivo,\n  observaciones\nFROM locf\nWHERE saldo_final IS NOT NULL\n{% if filter_values('fecha_desde', remove_filter=True)|length %}\n  AND dia >= COALESCE(\n    SAFE.PARSE_DATE('%Y-%m-%d', SUBSTR('{{ filter_values(\"fecha_desde\")[0] }}', 1, 10)),\n    DATE(TIMESTAMP_MILLIS(SAFE_CAST('{{ filter_values(\"fecha_desde\")[0] }}' AS INT64))))\n{% endif %}\n{% if filter_values('fecha_hasta', remove_filter=True)|length %}\n  AND dia <= COALESCE(\n    SAFE.PARSE_DATE('%Y-%m-%d', SUBSTR('{{ filter_values(\"fecha_hasta\")[0] }}', 1, 10)),\n    DATE(TIMESTAMP_MILLIS(SAFE_CAST('{{ filter_values(\"fecha_hasta\")[0] }}' AS INT64))))\n{% endif %}"
+params: null
+template_params: null
+filter_select_enabled: true
+fetch_values_predicate: null
+extra: null
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: 34acd1f4-faf5-58f4-b984-4c4edb9dc521
+metrics:
+- metric_name: count
+  verbose_name: Registros
+  metric_type: null
+  expression: COUNT(*)
+  description: null
+  d3format: null
+  extra: {}
+  warning_text: null
+- metric_name: saldo_final_total
+  verbose_name: Saldo final
+  metric_type: null
+  expression: SUM(Saldo_final)
+  description: null
+  d3format: $,d
+  extra: {}
+  warning_text: null
+- metric_name: saldo_inicial_total
+  verbose_name: Saldo inicial
+  metric_type: null
+  expression: SUM(Saldo_inicial)
+  description: null
+  d3format: $,d
+  extra: {}
+  warning_text: null
+- metric_name: movimiento_neto
+  verbose_name: Movimiento neto
+  metric_type: null
+  expression: SUM(Movimiento)
+  description: null
+  d3format: +$,d
+  extra: {}
+  warning_text: null
+- metric_name: variacion_pct
+  verbose_name: Variación %
+  metric_type: null
+  expression: SAFE_DIVIDE(SUM(Movimiento), NULLIF(ABS(SUM(Saldo_inicial)),0))
+  description: null
+  d3format: +.2%
+  extra: {}
+  warning_text: null
+- metric_name: cuentas_reportando
+  verbose_name: Cuentas que reportaron
+  metric_type: null
+  expression: SUM(Es_reportado)
+  description: null
+  d3format: ',d'
+  extra: {}
+  warning_text: null
+- metric_name: cuentas_total
+  verbose_name: Cuentas totales
+  metric_type: null
+  expression: COUNT(DISTINCT Numero_cuenta)
+  description: null
+  d3format: ',d'
+  extra: {}
+  warning_text: null
+- metric_name: saldo_fin_semana
+  verbose_name: Saldo fin de semana
+  metric_type: null
+  expression: SUM(IF(Es_cierre_semana = 1, Saldo_final, 0))
+  description: null
+  d3format: $,d
+  extra: {}
+  warning_text: null
+- metric_name: saldo_inicio_semana
+  verbose_name: Saldo inicio de semana
+  metric_type: null
+  expression: SUM(IF(Es_cierre_semana = 1, Saldo_final, 0)) - SUM(Movimiento)
+  description: null
+  d3format: $,d
+  extra: {}
+  warning_text: null
+- metric_name: variacion_pct_semana
+  verbose_name: Variación % semana
+  metric_type: null
+  expression: SAFE_DIVIDE(SUM(Movimiento), NULLIF(ABS(SUM(IF(Es_cierre_semana = 1, Saldo_final, 0)) - SUM(Movimiento)), 0))
+  description: null
+  d3format: +.2%
+  extra: {}
+  warning_text: null
+- metric_name: saldo_fin_mes
+  verbose_name: Saldo fin de mes
+  metric_type: null
+  expression: SUM(IF(Es_cierre_mes = 1, Saldo_final, 0))
+  description: null
+  d3format: $,d
+  extra: {}
+  warning_text: null
+- metric_name: saldo_inicio_mes
+  verbose_name: Saldo inicio de mes
+  metric_type: null
+  expression: SUM(IF(Es_cierre_mes = 1, Saldo_final, 0)) - SUM(Movimiento)
+  description: null
+  d3format: $,d
+  extra: {}
+  warning_text: null
+- metric_name: variacion_pct_mes
+  verbose_name: Variación % mes
+  metric_type: null
+  expression: SAFE_DIVIDE(SUM(Movimiento), NULLIF(ABS(SUM(IF(Es_cierre_mes = 1, Saldo_final, 0)) - SUM(Movimiento)), 0))
+  description: null
+  d3format: +.2%
+  extra: {}
+  warning_text: null
+columns:
+- column_name: Fecha
+  verbose_name: null
+  is_dttm: true
+  is_active: true
+  type: DATETIME
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: {}
+- column_name: Semana
+  verbose_name: null
+  is_dttm: true
+  is_active: true
+  type: DATETIME
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: {}
+- column_name: Mes
+  verbose_name: null
+  is_dttm: true
+  is_active: true
+  type: DATETIME
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: {}
+- column_name: Es_cierre_semana
+  verbose_name: Cierre de semana (1/0)
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: {}
+- column_name: Es_cierre_mes
+  verbose_name: Cierre de mes (1/0)
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: {}
+- column_name: Origen
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: {}
+- column_name: Numero_cuenta
+  verbose_name: Número de cuenta
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: {}
+- column_name: Cuenta
+  verbose_name: Cuenta de encargo
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: {}
+- column_name: Entidad_financiera
+  verbose_name: Entidad financiera
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: {}
+- column_name: Tipo_cuenta
+  verbose_name: Tipo de cuenta
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: {}
+- column_name: Proyecto
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: {}
+- column_name: Etapa
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: {}
+- column_name: Es_preventa
+  verbose_name: ¿Es preventa?
+  is_dttm: false
+  is_active: true
+  type: BOOLEAN
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: {}
+- column_name: Codigo_proyecto
+  verbose_name: Código de proyecto
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: {}
+- column_name: Saldo_inicial
+  verbose_name: Saldo inicial
+  is_dttm: false
+  is_active: true
+  type: FLOAT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: {}
+- column_name: Saldo_final
+  verbose_name: Saldo final
+  is_dttm: false
+  is_active: true
+  type: FLOAT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: {}
+- column_name: Movimiento
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: FLOAT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: {}
+- column_name: Movimiento_abs
+  verbose_name: Movimiento (absoluto)
+  is_dttm: false
+  is_active: true
+  type: FLOAT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: {}
+- column_name: Es_reportado
+  verbose_name: Reportado (1) / Arrastrado (0)
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: {}
+- column_name: fecha_desde
+  verbose_name: Fecha de saldo — desde
+  is_dttm: true
+  is_active: true
+  type: DATETIME
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: {}
+- column_name: fecha_hasta
+  verbose_name: Fecha de saldo — hasta
+  is_dttm: true
+  is_active: true
+  type: DATETIME
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: {}
+- column_name: nombre_archivo
+  verbose_name: Archivo origen
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: {}
+- column_name: observaciones
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: {}
+version: 1.0.0
+database_uuid: 604e0bcb-d19e-4217-bdd2-249e6adb0b60

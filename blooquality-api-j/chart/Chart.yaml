@@ -1,0 +1,6 @@
+apiVersion: v2
+name: "blooquality-api"
+description: "Blooquality API for querying data and spark process"
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

@@ -1,0 +1,8 @@
+sudo docker build -t registry.localhost:5000/cost-scraper:test \
+  -f ~/Documents/blooquality-diagnosis/Dockerfile.scraper \
+  ~/Documents/blooquality-diagnosis
+
+sudo k3d image import registry.localhost:5000/cost-scraper:test -c blooquality-test
+
+kubectl rollout restart deployment/cost-scraper -n bloo-test
+kubectl rollout status deployment/cost-scraper -n bloo-test

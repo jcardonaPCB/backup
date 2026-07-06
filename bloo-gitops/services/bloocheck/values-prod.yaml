@@ -1,0 +1,66 @@
+replicaCount: 1
+image:
+  name: us-east1-docker.pkg.dev/blooprod/bloocheck/bloocheck
+  tag: 2025.12.31-01.25.58
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+configMap:
+  name: bloocheck-config
+  values:
+    AUTH_URL: https://bloocheck.com
+    AUTH_KEYCLOAK_ID: bloocheck
+    AUTH_KEYCLOAK_ISSUER: https://accounts.blootech.co/realms/Bloo
+    BACKEND_URL: http://bloocheck-api.bloo.svc:8080
+    SEARCH_BACKEND_URL: http://bloosearch.dev.svc:8080
+    SEARCH_DISABLE: "true"
+    ETCD_HOST: http://etcd.blooinfra.svc:2379
+    BLOO_IAM: https://accounts.blootech.co/realms/BlooInternal
+    SUPERSET_DOMAIN: https://dashboards.blootech.co
+secrets:
+  name: bloocheck-secrets
+  storeRef: bloo-store
+  remoteKey: GKE_ESO_BLOO_BLOOCHECK
+serviceAccount:
+  name: bloocheck
+  gcpServiceAccount: bloocheck@blooprod.iam.gserviceaccount.com
+autoscaling:
+  enabled: true
+  minReplicas: 1
+  maxReplicas: 3
+  targetCPUUtilizationPercentage: 80
+istio:
+  destinationRule:
+    enabled: true
+    host: bloocheck.bloo.svc.cluster.local
+    trafficPolicy:
+      connectionPool:
+        tcp:
+          maxConnections: 200
+        http:
+          http1MaxPendingRequests: 100
+          maxRequestsPerConnection: 50
+      outlierDetection:
+        consecutive5xxErrors: 5
+        interval: 5s
+        baseEjectionTime: 30s
+        maxEjectionPercent: 50
+  virtualService:
+    enabled: true
+    hosts:
+      - bloocheck.bloo.svc.cluster.local
+    http:
+      - route:
+        - destination:
+            host: bloocheck.bloo.svc.cluster.local
+  authorizationPolicy:
+    enabled: true
+    action: ALLOW
+    rules:
+      - from:
+        - source:
+            namespaces: ["istio-ingress"]

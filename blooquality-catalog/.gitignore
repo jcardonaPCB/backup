@@ -1,0 +1,45 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Environment
+.env
+.venv/
+env/
+venv/
+ENV/
+
+# IDEs
+.vscode/
+.idea/
+*.iml
+
+# Logs
+*.log
+
+# Python cache
+*.pyc
+
+# Database snapshots / local SQLite (si los hubiera)
+*.sqlite
+*.db
+
+.memory/
+.CLAUDE/
+
+# Misc
+*.bak
+*.swp
+.DS_Store
+
+# Coverage reports
+.coverage
+htmlcov/
+me.txt

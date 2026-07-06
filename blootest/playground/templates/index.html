@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloo Rules Playground</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #1a1a2e;
+    color: #e0e0e0;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-size: 14px;
+    min-height: 100vh;
+    padding: 24px;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  header h1 { font-size: 20px; font-weight: 600; color: #c8a4f8; }
+  .badge {
+    font-size: 11px;
+    background: #162032;
+    color: #70b8ff;
+    padding: 2px 8px;
+    border-radius: 12px;
+    border: 1px solid #2a4a6a;
+  }
+
+  .layout { display: flex; gap: 16px; align-items: flex-start; }
+  .main-col { flex: 1; min-width: 0; }
+  .rules-col { width: 320px; flex-shrink: 0; }
+
+  .card {
+    background: #16213e;
+    border: 1px solid #2a2a5a;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+
+  .row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; align-items: flex-end; }
+
+  .field-group { display: flex; flex-direction: column; gap: 5px; }
+  .field-group label { font-size: 11px; color: #9090c0; text-transform: uppercase; letter-spacing: .5px; }
+
+  select, input[type=text] {
+    background: #0f0f23;
+    border: 1px solid #2a2a5a;
+    border-radius: 6px;
+    color: #e0e0e0;
+    font-size: 13px;
+    padding: 7px 10px;
+    outline: none;
+    transition: border-color .15s;
+  }
+  select:focus, input[type=text]:focus { border-color: #7c4dff; }
+  #table-select { width: 220px; }
+  #column-select { width: 190px; }
+
+  .type-group { display: flex; flex-direction: column; gap: 5px; }
+  .type-group label.group-label { font-size: 11px; color: #9090c0; text-transform: uppercase; letter-spacing: .5px; }
+  .type-options { display: flex; gap: 6px; }
+  .type-btn {
+    background: #0f0f23;
+    border: 1px solid #2a2a5a;
+    border-radius: 6px;
+    color: #9090c0;
+    cursor: pointer;
+    font-size: 12px;
+    padding: 6px 14px;
+    transition: all .15s;
+  }
+  .type-btn.active { background: #2d1b69; border-color: #7c4dff; color: #c8a4f8; font-weight: 600; }
+
+  .expr-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; }
+  .expr-group label { font-size: 11px; color: #9090c0; text-transform: uppercase; letter-spacing: .5px; }
+  #expression {
+    background: #0f0f23;
+    border: 1px solid #2a2a5a;
+    border-radius: 6px;
+    color: #a0e8af;
+    font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+    font-size: 13px;
+    min-height: 90px;
+    outline: none;
+    padding: 10px 12px;
+    resize: vertical;
+    transition: border-color .15s;
+    width: 100%;
+  }
+  #expression:focus { border-color: #7c4dff; }
+  #expression::placeholder { color: #3a3a6a; }
+
+  .actions { display: flex; justify-content: flex-end; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .hint { font-size: 11px; color: #4a4a7a; }
+  .sample-group { display: flex; align-items: center; gap: 6px; margin-right: auto; }
+  .sample-group label { font-size: 11px; color: #6060a0; }
+  .sample-group select { font-size: 12px; padding: 5px 8px; width: auto; }
+  #btn {
+    background: linear-gradient(135deg, #7c4dff, #5c35cc);
+    border: none;
+    border-radius: 7px;
+    color: #fff;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 9px 24px;
+    transition: opacity .15s, transform .1s;
+  }
+  #btn:hover:not(:disabled) { opacity: .9; transform: translateY(-1px); }
+  #btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+  /* ── Panel banco de reglas ── */
+  .rules-panel { position: sticky; top: 24px; }
+  .rules-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .rules-title { font-size: 12px; color: #9090c0; text-transform: uppercase; letter-spacing: .5px; }
+  .rules-count { font-size: 11px; color: #4a4a7a; }
+
+  #rules-search {
+    width: 100%;
+    margin-bottom: 10px;
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+
+  .rules-list {
+    max-height: calc(100vh - 220px);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .rules-list::-webkit-scrollbar { width: 4px; }
+  .rules-list::-webkit-scrollbar-thumb { background: #2a2a5a; border-radius: 4px; }
+
+  .rule-item {
+    background: #0f0f23;
+    border: 1px solid #2a2a5a;
+    border-radius: 7px;
+    cursor: pointer;
+    padding: 10px 12px;
+    transition: border-color .15s, background .15s;
+  }
+  .rule-item:hover { border-color: #7c4dff; background: #1a1030; }
+  .rule-item.selected { border-color: #7c4dff; background: #1a1040; }
+
+  .rule-name { font-size: 12px; font-weight: 600; color: #c8a4f8; margin-bottom: 3px; }
+  .rule-desc { font-size: 11px; color: #6060a0; line-height: 1.4; }
+  .rule-meta { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+  .rule-tag {
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 10px;
+    border: 1px solid;
+  }
+  .tag-diag  { color: #70b8ff; border-color: #2a4a6a; background: #0a1a2a; }
+  .tag-remed { color: #6bcb77; border-color: #1a4a2a; background: #0a1a0a; }
+  .tag-dim   { color: #9090c0; border-color: #2a2a5a; background: #0f0f23; }
+  .tag-inactive { color: #4a4a6a; border-color: #2a2a4a; background: #0f0f1a; }
+
+  .rules-empty { font-size: 12px; color: #4a4a7a; text-align: center; padding: 20px 0; font-style: italic; }
+
+  /* ── Resultados ── */
+  #results { display: none; }
+  .stats { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+  .stat-box {
+    background: #0f0f23;
+    border: 1px solid #2a2a5a;
+    border-radius: 8px;
+    padding: 10px 18px;
+    text-align: center;
+    min-width: 100px;
+  }
+  .stat-value { font-size: 22px; font-weight: 700; color: #c8a4f8; }
+  .stat-label { font-size: 11px; color: #6060a0; margin-top: 2px; }
+  .stat-box.fail .stat-value { color: #ff6b6b; }
+  .stat-box.pct .stat-value { color: #ffd166; }
+  .stat-box.pct-ok .stat-value { color: #6bcb77; }
+
+  .expr-used {
+    font-family: 'Cascadia Code', 'Fira Code', monospace;
+    font-size: 11px;
+    color: #6060a0;
+    background: #0f0f23;
+    border: 1px solid #2a2a5a;
+    border-radius: 6px;
+    padding: 7px 10px;
+    margin-bottom: 14px;
+    word-break: break-all;
+  }
+  .expr-used span { color: #9090c0; }
+
+  .section-title { font-size: 11px; color: #6060a0; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 8px; }
+  .section-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  #resample-btn {
+    background: #1a1040;
+    border: 1px solid #4a2fa0;
+    border-radius: 6px;
+    color: #c8a4f8;
+    cursor: pointer;
+    font-size: 11px;
+    padding: 4px 12px;
+    transition: background .15s;
+  }
+  #resample-btn:hover { background: #2d1b69; }
+  #resample-btn:disabled { opacity: .4; cursor: not-allowed; }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; font-size: 12px; width: 100%; min-width: 400px; }
+  thead th {
+    background: #0f0f23; border-bottom: 1px solid #2a2a5a;
+    color: #7c4dff; font-weight: 600; padding: 8px 12px; text-align: left; white-space: nowrap;
+  }
+  tbody tr:nth-child(even) { background: #12122e; }
+  tbody td {
+    border-bottom: 1px solid #1e1e40; color: #c0c0e0;
+    max-width: 280px; overflow: hidden; padding: 7px 12px; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .null-val { color: #3a3a6a; font-style: italic; }
+  .error-box {
+    background: #2a0a0a; border: 1px solid #7f2020; border-radius: 8px;
+    color: #ff8080; font-family: monospace; font-size: 12px;
+    padding: 14px; white-space: pre-wrap; word-break: break-word;
+  }
+  .empty-msg { color: #4a4a7a; font-size: 12px; font-style: italic; }
+  #syntax-status {
+    font-size: 11px; min-height: 16px; margin-top: 4px; transition: color .2s;
+  }
+  #syntax-status.ok   { color: #4dff91; }
+  #syntax-status.err  { color: #ff6b6b; white-space: pre-wrap; }
+  #syntax-status.busy { color: #6060a0; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Bloo Rules Playground</h1>
+  <span class="badge">PostgreSQL · Spark SQL compat</span>
+</header>
+
+<div class="layout">
+
+  <!-- Columna principal -->
+  <div class="main-col">
+    <div class="card">
+      <div class="row">
+        <div class="field-group">
+          <label>Tabla</label>
+          <select id="table-select" onchange="loadColumns()">
+            <option value="">— cargando tablas —</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>Campo (_FIELD_)</label>
+          <select id="column-select" onchange="loadRules()">
+            <option value="">— elige tabla primero —</option>
+          </select>
+        </div>
+        <div class="type-group">
+          <label class="group-label">Tipo</label>
+          <div class="type-options">
+            <button class="type-btn active" data-type="DIAGNOSIS" onclick="selectType(this)">DIAGNOSIS</button>
+            <button class="type-btn" data-type="REMEDIATION" onclick="selectType(this)">REMEDIATION</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="expr-group">
+        <label>Expresión SQL</label>
+        <textarea id="expression" placeholder="Ej: _FIELD_ IS NULL OR TRIM(CAST(_FIELD_ AS STRING)) = ''" oninput="scheduleValidate()"></textarea>
+        <div id="syntax-status"></div>
+      </div>
+
+      <div class="actions">
+        <div class="sample-group">
+          <label>Muestra</label>
+          <select id="sample-size">
+            <option value="10">10 filas</option>
+            <option value="25">25 filas</option>
+            <option value="50">50 filas</option>
+            <option value="100">100 filas</option>
+          </select>
+        </div>
+        <span class="hint">Ctrl+Enter para ejecutar</span>
+        <button id="btn" onclick="testRule()">Probar regla</button>
+      </div>
+    </div>
+
+    <div class="card" id="results"></div>
+  </div>
+
+  <!-- Panel banco de reglas -->
+  <div class="rules-col">
+    <div class="card rules-panel">
+      <div class="rules-header">
+        <span class="rules-title">Banco de reglas</span>
+        <span class="rules-count" id="rules-count">—</span>
+      </div>
+      <input id="rules-search" type="text" placeholder="Buscar regla..." oninput="filterRules()">
+      <div class="rules-list" id="rules-list">
+        <p class="rules-empty">Selecciona un campo para ver sugerencias</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  let activeType = 'DIAGNOSIS';
+  let allRules = [];
+  let selectedRuleEl = null;
+  let lastPayload = null;
+  let _validateTimer = null;
+
+  function scheduleValidate() {
+    clearTimeout(_validateTimer);
+    const statusEl = document.getElementById('syntax-status');
+    statusEl.className = 'busy';
+    statusEl.textContent = 'validando…';
+    _validateTimer = setTimeout(validateExpr, 700);
+  }
+
+  async function validateExpr() {
+    const statusEl = document.getElementById('syntax-status');
+    const expr = document.getElementById('expression').value.trim();
+    if (!expr) { statusEl.className = ''; statusEl.textContent = ''; return; }
+    try {
+      const res = await fetch('/validate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          table: document.getElementById('table-select').value,
+          column: document.getElementById('column-select').value,
+          rule_type: activeType,
+          expression: expr,
+        }),
+      });
+      const data = await res.json();
+      if (data.ok) {
+        statusEl.className = 'ok';
+        statusEl.textContent = '✓ Sintaxis válida' + (data.expression_used ? ` → ${data.expression_used}` : '');
+      } else {
+        statusEl.className = 'err';
+        statusEl.textContent = '✗ ' + (data.error || 'Error desconocido');
+      }
+    } catch(e) {
+      statusEl.className = 'err';
+      statusEl.textContent = '✗ Sin conexión al servidor';
+    }
+  }
+
+  function selectType(btn) {
+    document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeType = btn.dataset.type;
+    loadRules();
+    scheduleValidate();
+  }
+
+  async function loadTables() {
+    const sel = document.getElementById('table-select');
+    try {
+      const res = await fetch('/tables');
+      const data = await res.json();
+      if (data.ok && data.tables.length) {
+        sel.innerHTML = data.tables.map(t => `<option value="${t}">${t}</option>`).join('');
+        loadColumns();
+      } else {
+        sel.innerHTML = '<option value="">sin tablas disponibles</option>';
+      }
+    } catch(e) {
+      sel.innerHTML = '<option value="">error al cargar tablas</option>';
+    }
+  }
+
+  async function loadColumns() {
+    const table = document.getElementById('table-select').value;
+    const sel = document.getElementById('column-select');
+    if (!table) return;
+    sel.innerHTML = '<option value="">cargando...</option>';
+    try {
+      const res = await fetch(`/columns?table=${encodeURIComponent(table)}`);
+      const data = await res.json();
+      if (data.ok && data.columns.length) {
+        sel.innerHTML = '<option value="">(sin campo)</option>' +
+          data.columns.map(c => `<option value="${c.name}">${c.name} — ${c.type}</option>`).join('');
+      } else {
+        sel.innerHTML = '<option value="">sin columnas</option>';
+      }
+    } catch(e) {
+      sel.innerHTML = '<option value="">error</option>';
+    }
+    loadRules();
+  }
+
+  async function loadRules() {
+    const list = document.getElementById('rules-list');
+    const countEl = document.getElementById('rules-count');
+    try {
+      const res = await fetch(`/rules?type=${activeType}`);
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error);
+      allRules = data.rules;
+      renderRules(allRules);
+    } catch(e) {
+      list.innerHTML = `<p class="rules-empty">Error: ${esc(e.message)}</p>`;
+    }
+  }
+
+  function filterRules() {
+    const q = document.getElementById('rules-search').value.toLowerCase();
+    const filtered = allRules.filter(r =>
+      (r.name + ' ' + r.description).toLowerCase().includes(q)
+    );
+    renderRules(filtered);
+  }
+
+  function renderRules(rules) {
+    const list = document.getElementById('rules-list');
+    const countEl = document.getElementById('rules-count');
+    countEl.textContent = `${rules.length} reglas`;
+
+    if (!rules.length) {
+      list.innerHTML = '<p class="rules-empty">Sin resultados</p>';
+      return;
+    }
+
+    list.innerHTML = rules.map((r, i) => {
+      const typeTag = r.type === 'DIAGNOSIS'
+        ? '<span class="rule-tag tag-diag">DIAGNOSIS</span>'
+        : '<span class="rule-tag tag-remed">REMEDIATION</span>';
+      const dimTag = r.dimension
+        ? `<span class="rule-tag tag-dim">${esc(r.dimension)}</span>` : '';
+      const inactiveTag = r.status === 'INACTIVE'
+        ? '<span class="rule-tag tag-inactive">INACTIVA</span>' : '';
+      return `
+        <div class="rule-item" onclick="applyRule(${i})" data-idx="${i}">
+          <div class="rule-name">${esc(r.name)}</div>
+          ${r.description ? `<div class="rule-desc">${esc(r.description)}</div>` : ''}
+          <div class="rule-meta">${typeTag}${dimTag}${inactiveTag}</div>
+        </div>`;
+    }).join('');
+  }
+
+  function applyRule(idx) {
+    const rule = allRules[idx];
+    if (!rule) return;
+    document.getElementById('expression').value = rule.expression;
+    scheduleValidate();
+
+    // Marcar como seleccionada
+    if (selectedRuleEl) selectedRuleEl.classList.remove('selected');
+    selectedRuleEl = document.querySelector(`[data-idx="${idx}"]`);
+    if (selectedRuleEl) selectedRuleEl.classList.add('selected');
+  }
+
+  async function testRule() {
+    const btn = document.getElementById('btn');
+    const resultsEl = document.getElementById('results');
+    btn.disabled = true;
+    btn.textContent = 'Ejecutando...';
+    resultsEl.style.display = 'none';
+
+    lastPayload = {
+      table: document.getElementById('table-select').value,
+      column: document.getElementById('column-select').value,
+      rule_type: activeType,
+      expression: document.getElementById('expression').value.trim(),
+      limit: parseInt(document.getElementById('sample-size').value),
+    };
+
+    try {
+      const res = await fetch('/test-rule', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(lastPayload),
+      });
+      const data = await res.json();
+      render(data);
+    } catch (e) {
+      renderError('Error de red: ' + e.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Probar regla';
+    }
+  }
+
+  async function resample() {
+    if (!lastPayload) return;
+    const btn = document.getElementById('resample-btn');
+    btn.disabled = true;
+    btn.textContent = '...';
+    try {
+      const payload = { ...lastPayload, limit: parseInt(document.getElementById('sample-size').value) };
+      const res = await fetch('/test-rule', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      render(data);
+    } catch(e) {
+      renderError('Error: ' + e.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Nueva muestra';
+    }
+  }
+
+  function render(data) {
+    const el = document.getElementById('results');
+    el.style.display = 'block';
+    if (!data.ok) {
+      el.innerHTML = `<div class="section-title">Error</div><div class="error-box">${esc(data.error)}</div>`;
+      return;
+    }
+    let statsHtml = '';
+    if (activeType === 'DIAGNOSIS') {
+      const pct = data.pct;
+      const pctClass = pct > 20 ? 'fail' : pct > 5 ? 'pct' : 'pct-ok';
+      statsHtml = `
+        <div class="stat-box"><div class="stat-value">${fmt(data.total)}</div><div class="stat-label">Total filas</div></div>
+        <div class="stat-box fail"><div class="stat-value">${fmt(data.failing)}</div><div class="stat-label">Fallan</div></div>
+        <div class="stat-box ${pctClass}"><div class="stat-value">${pct}%</div><div class="stat-label">Tasa falla</div></div>`;
+    } else {
+      statsHtml = `
+        <div class="stat-box"><div class="stat-value">${fmt(data.total)}</div><div class="stat-label">Total filas</div></div>
+        <div class="stat-box pct-ok"><div class="stat-value">${data.samples.length}</div><div class="stat-label">Muestra</div></div>`;
+    }
+    const label = activeType === 'DIAGNOSIS' ? 'registros que fallan la regla' : 'transformaciones';
+    const tableHtml = data.samples.length > 0 ? buildTable(data.samples) : '<p class="empty-msg">Sin registros.</p>';
+    el.innerHTML = `
+      <div class="stats">${statsHtml}</div>
+      <div class="expr-used"><span>Expresión aplicada: </span>${esc(data.expression_used)}</div>
+      <div class="section-row">
+        <span class="section-title">${label} — ${data.samples.length} filas (aleatorio)</span>
+        <button id="resample-btn" onclick="resample()">Nueva muestra</button>
+      </div>
+      <div class="table-wrap">${tableHtml}</div>`;
+  }
+
+  function buildTable(rows) {
+    const cols = Object.keys(rows[0]);
+    const head = cols.map(c => `<th>${esc(c)}</th>`).join('');
+    const body = rows.map(row =>
+      '<tr>' + cols.map(c => {
+        const v = row[c];
+        return v === null ? '<td><span class="null-val">null</span></td>'
+          : `<td title="${esc(String(v))}">${esc(String(v))}</td>`;
+      }).join('') + '</tr>'
+    ).join('');
+    return `<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
+  }
+
+  function renderError(msg) {
+    const el = document.getElementById('results');
+    el.style.display = 'block';
+    el.innerHTML = `<div class="section-title">Error</div><div class="error-box">${esc(msg)}</div>`;
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function fmt(n) { return Number(n).toLocaleString('es-CO'); }
+
+  document.getElementById('expression').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) testRule();
+  });
+
+  loadTables();
+  loadRules();
+</script>
+
+</body>
+</html>

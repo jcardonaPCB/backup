@@ -1,0 +1,118 @@
+2026-05-20 09:15:43,276 [INFO] Blooquality Dataset Pipeline — 2026-05-20T14:15:43.276923
+2026-05-20 09:15:43,277 [INFO] Fuentes: ['edgar', 'usaspending', 'contoso', 'fdic', 'instacart']
+2026-05-20 09:15:43,277 [INFO] Output:  /home/jcardonaPCB/Documents/tablas-pruebas-blooquality/output
+2026-05-20 09:15:43,277 [INFO] Batch:   10,000,000 filas/archivo
+2026-05-20 09:15:43,277 [INFO] Dry-run: False
+2026-05-20 09:15:43,277 [INFO] ═══ SEC EDGAR XBRL ═══
+2026-05-20 09:15:43,277 [INFO] Quarters a descargar: 68 ((2009, 1) → (2025, 4))
+2026-05-20 09:15:43,486 [WARNING] Intento 1/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2009q1.zip
+2026-05-20 09:15:53,612 [WARNING] Intento 2/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2009q1.zip
+2026-05-20 09:16:13,807 [WARNING] Intento 3/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2009q1.zip
+2026-05-20 09:16:43,950 [WARNING] Intento 4/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2009q1.zip
+2026-05-20 09:17:24,115 [WARNING] Intento 5/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2009q1.zip
+2026-05-20 09:17:24,117 [WARNING] Quarter 2009q1 no disponible: No se pudo descargar: https://www.sec.gov/dera/data/financial-statements/2009q1.zip
+2026-05-20 09:17:24,239 [WARNING] Intento 1/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2009q2.zip
+2026-05-20 09:17:34,573 [WARNING] Intento 2/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2009q2.zip
+2026-05-20 09:17:54,763 [WARNING] Intento 3/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2009q2.zip
+2026-05-20 09:18:24,896 [WARNING] Intento 4/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2009q2.zip
+2026-05-20 09:19:05,060 [WARNING] Intento 5/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2009q2.zip
+2026-05-20 09:19:05,061 [WARNING] Quarter 2009q2 no disponible: No se pudo descargar: https://www.sec.gov/dera/data/financial-statements/2009q2.zip
+2026-05-20 09:19:05,180 [WARNING] Intento 1/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2009q3.zip
+2026-05-20 09:19:15,306 [WARNING] Intento 2/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2009q3.zip
+2026-05-20 09:19:35,475 [WARNING] Intento 3/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2009q3.zip
+2026-05-20 09:20:05,636 [WARNING] Intento 4/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2009q3.zip
+2026-05-20 09:20:45,793 [WARNING] Intento 5/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2009q3.zip
+2026-05-20 09:20:45,795 [WARNING] Quarter 2009q3 no disponible: No se pudo descargar: https://www.sec.gov/dera/data/financial-statements/2009q3.zip
+2026-05-20 09:20:45,917 [WARNING] Intento 1/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2009q4.zip
+2026-05-20 09:20:56,043 [WARNING] Intento 2/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2009q4.zip
+2026-05-20 09:21:16,196 [WARNING] Intento 3/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2009q4.zip
+2026-05-20 09:21:46,391 [WARNING] Intento 4/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2009q4.zip
+2026-05-20 09:22:26,542 [WARNING] Intento 5/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2009q4.zip
+2026-05-20 09:22:26,542 [WARNING] Quarter 2009q4 no disponible: No se pudo descargar: https://www.sec.gov/dera/data/financial-statements/2009q4.zip
+2026-05-20 09:22:26,631 [WARNING] Intento 1/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2010q1.zip
+2026-05-20 09:22:36,741 [WARNING] Intento 2/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2010q1.zip
+2026-05-20 09:22:56,904 [WARNING] Intento 3/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2010q1.zip
+2026-05-20 09:23:27,063 [WARNING] Intento 4/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2010q1.zip
+2026-05-20 09:24:07,248 [WARNING] Intento 5/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2010q1.zip
+2026-05-20 09:24:07,249 [WARNING] Quarter 2010q1 no disponible: No se pudo descargar: https://www.sec.gov/dera/data/financial-statements/2010q1.zip
+2026-05-20 09:24:07,364 [WARNING] Intento 1/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2010q2.zip
+2026-05-20 09:24:17,509 [WARNING] Intento 2/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2010q2.zip
+2026-05-20 09:24:37,685 [WARNING] Intento 3/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2010q2.zip
+2026-05-20 09:25:07,820 [WARNING] Intento 4/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2010q2.zip
+2026-05-20 09:25:47,986 [WARNING] Intento 5/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2010q2.zip
+2026-05-20 09:25:47,988 [WARNING] Quarter 2010q2 no disponible: No se pudo descargar: https://www.sec.gov/dera/data/financial-statements/2010q2.zip
+2026-05-20 09:25:48,109 [WARNING] Intento 1/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2010q3.zip
+2026-05-20 09:25:58,239 [WARNING] Intento 2/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2010q3.zip
+2026-05-20 09:26:18,412 [WARNING] Intento 3/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2010q3.zip
+2026-05-20 09:26:48,582 [WARNING] Intento 4/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2010q3.zip
+2026-05-20 09:27:28,754 [WARNING] Intento 5/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2010q3.zip
+2026-05-20 09:27:28,754 [WARNING] Quarter 2010q3 no disponible: No se pudo descargar: https://www.sec.gov/dera/data/financial-statements/2010q3.zip
+2026-05-20 09:27:28,846 [WARNING] Intento 1/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2010q4.zip
+2026-05-20 09:27:38,954 [WARNING] Intento 2/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2010q4.zip
+2026-05-20 09:27:59,120 [WARNING] Intento 3/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2010q4.zip
+2026-05-20 09:28:29,283 [WARNING] Intento 4/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2010q4.zip
+2026-05-20 09:29:09,477 [WARNING] Intento 5/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2010q4.zip
+2026-05-20 09:29:09,479 [WARNING] Quarter 2010q4 no disponible: No se pudo descargar: https://www.sec.gov/dera/data/financial-statements/2010q4.zip
+2026-05-20 09:29:09,595 [WARNING] Intento 1/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2011q1.zip
+2026-05-20 09:29:19,716 [WARNING] Intento 2/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2011q1.zip
+2026-05-20 09:29:39,880 [WARNING] Intento 3/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2011q1.zip
+2026-05-20 09:30:10,034 [WARNING] Intento 4/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2011q1.zip
+2026-05-20 09:30:50,192 [WARNING] Intento 5/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2011q1.zip
+2026-05-20 09:30:50,193 [WARNING] Quarter 2011q1 no disponible: No se pudo descargar: https://www.sec.gov/dera/data/financial-statements/2011q1.zip
+2026-05-20 09:30:50,320 [WARNING] Intento 1/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2011q2.zip
+2026-05-20 09:31:00,424 [WARNING] Intento 2/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2011q2.zip
+2026-05-20 09:31:20,602 [WARNING] Intento 3/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2011q2.zip
+2026-05-20 09:31:50,772 [WARNING] Intento 4/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2011q2.zip
+2026-05-20 09:32:30,952 [WARNING] Intento 5/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2011q2.zip
+2026-05-20 09:32:30,952 [WARNING] Quarter 2011q2 no disponible: No se pudo descargar: https://www.sec.gov/dera/data/financial-statements/2011q2.zip
+2026-05-20 09:32:31,045 [WARNING] Intento 1/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2011q3.zip
+2026-05-20 09:32:41,144 [WARNING] Intento 2/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2011q3.zip
+2026-05-20 09:33:01,312 [WARNING] Intento 3/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2011q3.zip
+2026-05-20 09:33:31,485 [WARNING] Intento 4/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2011q3.zip
+2026-05-20 09:34:11,680 [WARNING] Intento 5/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2011q3.zip
+2026-05-20 09:34:11,681 [WARNING] Quarter 2011q3 no disponible: No se pudo descargar: https://www.sec.gov/dera/data/financial-statements/2011q3.zip
+2026-05-20 09:34:11,793 [WARNING] Intento 1/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2011q4.zip
+2026-05-20 09:34:21,927 [WARNING] Intento 2/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2011q4.zip
+2026-05-20 09:34:42,117 [WARNING] Intento 3/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2011q4.zip
+2026-05-20 09:35:12,257 [WARNING] Intento 4/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2011q4.zip
+2026-05-20 09:35:52,424 [WARNING] Intento 5/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2011q4.zip
+2026-05-20 09:35:52,426 [WARNING] Quarter 2011q4 no disponible: No se pudo descargar: https://www.sec.gov/dera/data/financial-statements/2011q4.zip
+2026-05-20 09:35:52,534 [WARNING] Intento 1/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2012q1.zip
+2026-05-20 09:36:02,655 [WARNING] Intento 2/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2012q1.zip
+2026-05-20 09:36:22,816 [WARNING] Intento 3/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2012q1.zip
+2026-05-20 09:36:52,986 [WARNING] Intento 4/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2012q1.zip
+2026-05-20 09:37:33,146 [WARNING] Intento 5/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2012q1.zip
+2026-05-20 09:37:33,147 [WARNING] Quarter 2012q1 no disponible: No se pudo descargar: https://www.sec.gov/dera/data/financial-statements/2012q1.zip
+2026-05-20 09:37:33,244 [WARNING] Intento 1/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2012q2.zip
+2026-05-20 09:37:43,340 [WARNING] Intento 2/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2012q2.zip
+2026-05-20 09:38:03,486 [WARNING] Intento 3/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2012q2.zip
+2026-05-20 09:38:33,647 [WARNING] Intento 4/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2012q2.zip
+2026-05-20 09:39:13,836 [WARNING] Intento 5/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2012q2.zip
+2026-05-20 09:39:13,838 [WARNING] Quarter 2012q2 no disponible: No se pudo descargar: https://www.sec.gov/dera/data/financial-statements/2012q2.zip
+2026-05-20 09:39:13,957 [WARNING] Intento 1/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2012q3.zip
+2026-05-20 09:39:24,079 [WARNING] Intento 2/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2012q3.zip
+2026-05-20 09:39:44,277 [WARNING] Intento 3/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2012q3.zip
+2026-05-20 09:40:14,407 [WARNING] Intento 4/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2012q3.zip
+2026-05-20 09:40:54,543 [WARNING] Intento 5/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2012q3.zip
+2026-05-20 09:40:54,545 [WARNING] Quarter 2012q3 no disponible: No se pudo descargar: https://www.sec.gov/dera/data/financial-statements/2012q3.zip
+2026-05-20 09:40:54,650 [WARNING] Intento 1/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2012q4.zip
+2026-05-20 09:41:04,759 [WARNING] Intento 2/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2012q4.zip
+2026-05-20 09:41:24,900 [WARNING] Intento 3/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2012q4.zip
+2026-05-20 09:41:55,053 [WARNING] Intento 4/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2012q4.zip
+2026-05-20 09:42:35,225 [WARNING] Intento 5/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2012q4.zip
+2026-05-20 09:42:35,227 [WARNING] Quarter 2012q4 no disponible: No se pudo descargar: https://www.sec.gov/dera/data/financial-statements/2012q4.zip
+2026-05-20 09:42:35,344 [WARNING] Intento 1/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2013q1.zip
+2026-05-20 09:42:45,463 [WARNING] Intento 2/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2013q1.zip
+2026-05-20 09:43:05,628 [WARNING] Intento 3/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2013q1.zip
+2026-05-20 09:43:35,763 [WARNING] Intento 4/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2013q1.zip
+2026-05-20 09:44:15,950 [WARNING] Intento 5/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2013q1.zip
+2026-05-20 09:44:15,952 [WARNING] Quarter 2013q1 no disponible: No se pudo descargar: https://www.sec.gov/dera/data/financial-statements/2013q1.zip
+2026-05-20 09:44:16,067 [WARNING] Intento 1/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2013q2.zip
+2026-05-20 09:44:26,196 [WARNING] Intento 2/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2013q2.zip
+2026-05-20 09:44:46,368 [WARNING] Intento 3/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2013q2.zip
+2026-05-20 09:45:16,534 [WARNING] Intento 4/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2013q2.zip
+2026-05-20 09:45:56,700 [WARNING] Intento 5/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2013q2.zip
+2026-05-20 09:45:56,701 [WARNING] Quarter 2013q2 no disponible: No se pudo descargar: https://www.sec.gov/dera/data/financial-statements/2013q2.zip
+2026-05-20 09:45:56,819 [WARNING] Intento 1/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2013q3.zip
+2026-05-20 09:46:06,945 [WARNING] Intento 2/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2013q3.zip
+2026-05-20 09:46:27,101 [WARNING] Intento 3/5 fallido: 403 Client Error: Forbidden for url: https://www.sec.gov/dera/data/financial-statements/2013q3.zip

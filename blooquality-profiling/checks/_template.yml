@@ -1,0 +1,53 @@
+# SodaCL Template — Renombrar a {schema}_{tabla}.yml
+# Documentación: https://docs.soda.io/soda-cl/soda-cl-overview.html
+#
+# DAMA-DMBOK2 Chapter 13 — Dimensiones cubiertas por este archivo:
+#   ✅ Completeness   — missing_count
+#   ✅ Uniqueness     — duplicate_count
+#   ✅ Validity       — invalid_count, valid format, valid values
+#   ✅ Timeliness     — freshness
+#   ✅ Integrity      — reference checks (cross-table)
+#   ✅ Reasonability  — anomaly score (ML-based)
+
+checks for nombre_tabla:
+
+  # --- Completeness (DAMA: all required data is present) ---
+  - missing_count(columna_obligatoria) = 0
+  # - missing_count(email) = 0
+  # - missing_percent(customer_id) < 1%
+
+  # --- Uniqueness (DAMA: no entity exists more than once) ---
+  - duplicate_count(id) = 0
+  # - duplicate_count(order_id) = 0
+
+  # --- Validity: rangos numéricos ---
+  # - min(age) >= 0
+  # - max(age) <= 120
+  # - min(price) >= 0
+
+  # --- Validity: valores de dominio ---
+  # - invalid_count(status) = 0:
+  #     valid values:
+  #       - active
+  #       - inactive
+  #       - pending
+
+  # --- Validity: formato con regex ---
+  # - invalid_count(email) = 0:
+  #     valid format: email
+
+  # --- Timeliness (DAMA: data is current when needed) ---
+  # - freshness(created_at) < 24h
+  # - freshness(updated_at) < 1d
+
+  # --- Integrity referencial (DAMA: referential integrity, no orphans) ---
+  # Requiere que la tabla referenciada también esté registrada como temp view en Spark
+  # - values in (customer_id) must exist in customers (id)
+  # - values in (product_id) must exist in products (id)
+
+  # --- Reasonability: anomaly detection (ML-based, sin umbrales manuales) ---
+  - anomaly score for row_count < default
+  # - anomaly score for avg(price) < default
+
+  # --- Row count baseline ---
+  - row_count > 0

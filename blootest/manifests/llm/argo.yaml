@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: gemma4-e2b
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: blooinfra-prod
+  destination:
+    name: in-cluster
+    namespace: ml
+  source:
+    repoURL: https://github.com/PCB-CODE/bloo-gitops
+    targetRevision: master
+    path: ml/gemma4-e2b
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

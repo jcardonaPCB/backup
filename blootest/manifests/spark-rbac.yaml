@@ -1,0 +1,51 @@
+# =============================================================================
+# Spark RBAC — bloo-test namespace
+#
+# The Spark Operator needs:
+#   1. A ServiceAccount for Spark driver pods (spark-driver)
+#   2. A Role granting the driver pod permission to create/manage executor pods
+#   3. A RoleBinding linking the two
+#
+# The blooquality-api-j ServiceAccount also needs permission to create
+# SparkApplication CRDs (granted by the existing chart's role.yaml, but
+# we create it here directly for the bloo-test namespace so the chart
+# Role/RoleBinding in sparkjobs.namespace works correctly).
+# =============================================================================
+
+# ── Spark driver ServiceAccount ───────────────────────────────────────────────
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: spark-driver
+  namespace: bloo-test
+  labels:
+    app.kubernetes.io/part-of: blooquality
+    component: spark
+
+---
+# ── Role: driver can manage its executor pods ─────────────────────────────────
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: spark-driver-role
+  namespace: bloo-test
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "pods/log", "configmaps", "services", "persistentvolumeclaims"]
+    verbs: ["create", "get", "list", "watch", "delete", "deletecollection", "update", "patch"]
+
+---
+# ── RoleBinding: driver SA → spark-driver-role ────────────────────────────────
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: spark-driver-rolebinding
+  namespace: bloo-test
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: spark-driver-role
+subjects:
+  - kind: ServiceAccount
+    name: spark-driver
+    namespace: bloo-test

@@ -1,0 +1,4 @@
+@reference "tailwindcss";
+#superset iframe{
+  @apply w-full h-full rounded-2xl;
+}

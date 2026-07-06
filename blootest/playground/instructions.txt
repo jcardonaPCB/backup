@@ -1,0 +1,6 @@
+# 1. Arrancar PostgreSQL (necesita tu contraseña)
+sudo systemctl start postgresql
+
+# 2. Arrancar el playground
+./playground/run.sh
+# Disponible en http://localhost:5000

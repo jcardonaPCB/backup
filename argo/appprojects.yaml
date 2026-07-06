@@ -1,0 +1,121 @@
+apiVersion: v1
+items:
+- apiVersion: argoproj.io/v1alpha1
+  kind: AppProject
+  metadata:
+    creationTimestamp: "2025-09-02T20:34:44Z"
+    generation: 6
+    name: bloo
+    namespace: argocd
+    resourceVersion: "1768954425899375020"
+    uid: 981090b7-5055-4463-b45c-52fb72f13285
+  spec:
+    destinations:
+    - name: blooprod
+      namespace: bloo
+      server: https://gke-6e160a1e11b8464fa45f50e8bde8c42c0515-218643315630.us-east1-b.gke.goog
+    - name: blooprod
+      namespace: bloo-spark
+      server: https://kubernetes.default.svc
+    sourceRepos:
+    - https://github.com/PCB-CODE/*
+  status: {}
+- apiVersion: argoproj.io/v1alpha1
+  kind: AppProject
+  metadata:
+    creationTimestamp: "2025-09-01T22:37:07Z"
+    generation: 6
+    name: bloodev
+    namespace: argocd
+    resourceVersion: "1768954441645775003"
+    uid: fd682ad2-6cbd-4aeb-ab8b-4bcb782bf603
+  spec:
+    destinations:
+    - name: in-cluster
+      namespace: bloo
+      server: https://kubernetes.default.svc
+    - name: in-cluster
+      namespace: bloo-spark
+      server: https://kubernetes.default.svc
+    sourceRepos:
+    - https://github.com/PCB-CODE/*
+  status: {}
+- apiVersion: argoproj.io/v1alpha1
+  kind: AppProject
+  metadata:
+    annotations:
+      freelens.app/resource-version: v1alpha1
+    creationTimestamp: "2025-12-31T17:16:19Z"
+    generation: 9
+    name: blooinfra-dev
+    namespace: argocd
+    resourceVersion: "1769114375157183016"
+    uid: 8f421dde-88d0-4d87-969b-fa791ad55885
+  spec:
+    clusterResourceWhitelist:
+    - group: '*'
+      kind: '*'
+    description: Project for infra dev
+    destinations:
+    - name: in-cluster
+      namespace: '*'
+      server: https://kubernetes.default.svc
+    sourceRepos:
+    - oci://quay.io/jetstack/charts/cert-manager
+    - https://kubeflow.github.io/spark-operator
+    - https://github.com/PCB-CODE/bloo-gitops-platform
+    - https://github.com/PCB-CODE/bloo-gitops-infra
+    - https://charts.external-secrets.io
+  status: {}
+- apiVersion: argoproj.io/v1alpha1
+  kind: AppProject
+  metadata:
+    annotations:
+      freelens.app/resource-version: v1alpha1
+    creationTimestamp: "2026-01-21T00:17:49Z"
+    generation: 11
+    name: blooinfra-prod
+    namespace: argocd
+    resourceVersion: "1769119647909631021"
+    uid: 9e752bf1-5c16-44bc-b4a8-68bcf567bc56
+  spec:
+    clusterResourceWhitelist:
+    - group: '*'
+      kind: '*'
+    description: Infra for production management
+    destinations:
+    - name: blooprod
+      namespace: '*'
+      server: https://gke-6e160a1e11b8464fa45f50e8bde8c42c0515-218643315630.us-east1-b.gke.goog
+    sourceRepos:
+    - oci://quay.io/jetstack/charts/cert-manager
+    - https://kubeflow.github.io/spark-operator
+    - https://github.com/PCB-CODE/bloo-gitops-platform
+    - https://github.com/PCB-CODE/bloo-gitops-infra
+    - https://charts.external-secrets.io
+    - https://apache.github.io/yunikorn-release
+    - https://grafana.github.io/helm-charts
+    - https://github.com/PCB-CODE/keycloak-procibernetica-theme
+  status: {}
+- apiVersion: argoproj.io/v1alpha1
+  kind: AppProject
+  metadata:
+    creationTimestamp: "2025-08-29T20:53:44Z"
+    generation: 1
+    name: default
+    namespace: argocd
+    resourceVersion: "1756500824367071001"
+    uid: 114fb68c-60bd-4cd6-85ff-37a0552d9fdd
+  spec:
+    clusterResourceWhitelist:
+    - group: '*'
+      kind: '*'
+    destinations:
+    - namespace: '*'
+      server: '*'
+    sourceRepos:
+    - '*'
+  status: {}
+kind: List
+metadata:
+  resourceVersion: ""

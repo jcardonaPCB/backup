@@ -1,0 +1,21 @@
+databaseChangeLog:
+  - changeSet:
+      id: add-balance-warning-column
+      author: Copilot
+      changes:
+        - addColumn:
+            schemaName: bq_internal
+            tableName: spark_tokens
+            columns:
+              - column:
+                  name: balance_warning
+                  type: boolean
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+      rollback:
+        - dropColumn:
+            schemaName: bq_internal
+            tableName: spark_tokens
+            columnName: balance_warning
+

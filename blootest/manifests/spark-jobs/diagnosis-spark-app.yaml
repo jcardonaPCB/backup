@@ -1,0 +1,112 @@
+# =============================================================================
+# SparkApplication: blooquality-diagnosis-test
+#
+# Manual test submission for the diagnosis Spark job.
+# Submits data quality rule evaluation against the demo tenant.
+#
+# Image: registry.localhost:5000/blooquality-diagnosis:test
+#   Built from: ../blooquality-diagnosis/Dockerfile
+#   Base:        spark:4.0.1-java21-python3
+#
+# Submit: make submit-diagnosis
+# Watch:  kubectl get sparkapplication -n bloo-test -w
+# Logs:   kubectl logs -n bloo-test -l spark-role=driver -f
+# =============================================================================
+apiVersion: sparkoperator.k8s.io/v1beta2
+kind: SparkApplication
+metadata:
+  name: blooquality-diagnosis-test
+  namespace: bloo-test
+  labels:
+    app.kubernetes.io/part-of: blooquality
+    component: diagnosis
+    token-platform/tenant-id: "dev4"
+    token-platform/job-type: "diagnosis"
+    token-platform/job-name: "blooquality-diagnosis-test"
+spec:
+  type: Python
+  mode: cluster
+  image: registry.localhost:5000/blooquality-diagnosis:test
+  imagePullPolicy: IfNotPresent
+  mainApplicationFile: local:///bloo/main.py
+
+  arguments:
+    - "--tenant"
+    - "dev4"
+    - "--path"
+    - "gs://internal-infrab/quality/spark-args/6402cfd6-c52b-4ca9-abed-c9dd9e25ccdd_procibernetica.json"
+    # Uncomment to run for a specific source table:
+    # - "--source"
+    # - "my_table_name"
+
+  sparkVersion: "4.0.1"
+
+  sparkConf:
+    spark.driver.extraJavaOptions: "-Dfile.encoding=UTF-8"
+
+  driver:
+    cores: 1
+    memory: "1g"
+    serviceAccount: spark-driver
+    env:
+      - name: ETCD_HOST
+        value: "etcd.bloo-test.svc.cluster.local"
+      - name: ETCD_PORT
+        value: "2379"
+      - name: CONFIG_SOURCE
+        value: "gcs"
+      - name: PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION
+        value: "python"
+      - name: GOOGLE_CLOUD_PROJECT
+        value: "bloodev-proci"
+      - name: GCP_PROJECT
+        valueFrom:
+          secretKeyRef:
+            name: gcp-env
+            key: GCP_PROJECT
+      - name: GCP_REGION
+        valueFrom:
+          secretKeyRef:
+            name: gcp-env
+            key: GCP_REGION
+      - name: GCP_BUCKET_NAME
+        valueFrom:
+          secretKeyRef:
+            name: gcp-env
+            key: GCP_BUCKET_NAME
+      - name: GOOGLE_APPLICATION_CREDENTIALS
+        value: /etc/gcp/sa.json
+    volumeMounts:
+      - name: gcp-sa
+        mountPath: /etc/gcp
+        readOnly: true
+
+  executor:
+    cores: 2
+    instances: 1
+    memory: "2g"
+    env:
+      - name: ETCD_HOST
+        value: "etcd.bloo-test.svc.cluster.local"
+      - name: ETCD_PORT
+        value: "2379"
+      - name: CONFIG_SOURCE
+        value: "gcs"
+      - name: PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION
+        value: "python"
+      - name: GOOGLE_CLOUD_PROJECT
+        value: "bloodev-proci"
+      - name: GOOGLE_APPLICATION_CREDENTIALS
+        value: /etc/gcp/sa.json
+    volumeMounts:
+      - name: gcp-sa
+        mountPath: /etc/gcp
+        readOnly: true
+
+  volumes:
+    - name: gcp-sa
+      secret:
+        secretName: gcp-sa-key
+
+  restartPolicy:
+    type: Never

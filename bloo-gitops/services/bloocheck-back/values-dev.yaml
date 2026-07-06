@@ -1,0 +1,39 @@
+replicaCount: 1
+image:
+  repository: us-east1-docker.pkg.dev/bloodev-proci/bloocheck/bloocheck-back
+  tag: "2026.05.12-13.48.31"
+  name: us-east1-docker.pkg.dev/bloodev-proci/bloocheck/bloocheck-back
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 1500m
+    memory: 4Gi
+serviceAccount:
+  name: bloocheck-back
+  gcpServiceAccount: bloocheck-back@bloodev-proci.iam.gserviceaccount.com
+autoscaling:
+  enabled: false
+vpa:
+  enabled: false
+configMap:
+  name: bloocheck-back-config
+  values:
+    API_ML_URL: http://checkml-predictor.blooai.svc:80/v2/models/bill-ner/infer
+    EXTRACTO_FIDUCIARIO_BOGOTA_ID: de1fdaa0a0a7aeb
+    EXTRACTO_FIDUCIARIO_DAVIVIENDA_ID: 7e78ecde417d87b3
+    PROJECT_ID: bloodev-proci
+    REGION: us-east1
+    RMQ_HOST: bloomq.blooinfra.svc
+    RMQ_PASS: guest
+    RMQ_USER: guest
+    USE_GEMINI: "true"
+    dlq_bucket_name: dlq-dev
+istio:
+  destinationRule:
+    enabled: false
+  virtualService:
+    enabled: false
+  authorizationPolicy:
+    enabled: false

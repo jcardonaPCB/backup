@@ -1,0 +1,11 @@
+# Haz commit en la rama actual (ej: master)
+git add .
+git commit -m "tu mensaje"
+
+# Cambia a develop y aplica el mismo commit
+git checkout develop
+git cherry-pick master
+
+# Push ambas ramas
+git push origin master
+git push origin develop

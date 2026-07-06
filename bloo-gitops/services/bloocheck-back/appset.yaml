@@ -1,0 +1,44 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: bloocheck-back
+spec:
+  generators:
+    - list:
+        elements:
+          - env: dev
+            project: bloodev
+            cluster: in-cluster
+            revision: develop
+          - env: prod
+            project: bloo
+            cluster: blooprod
+            revision: master
+
+  template:
+    metadata:
+      name: bloocheck-back-{{env}}
+    spec:
+      project: '{{project}}'
+      destination:
+        name: '{{cluster}}'
+        namespace: bloo
+
+      sources:
+        - repoURL: https://github.com/PCB-CODE/bloocheck-back
+          targetRevision: '{{revision}}'
+          path: chart
+          helm:
+            releaseName: bloocheck-back
+            valueFiles:
+              - values.yaml
+              - $values/services/bloocheck-back/values-{{env}}.yaml
+
+        - repoURL: https://github.com/PCB-CODE/bloo-gitops
+          targetRevision: master
+          ref: values
+
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true

@@ -1,0 +1,7 @@
+      PID    PPID    PGID     WINPID   TTY         UID    STIME COMMAND
+     1877    1699    1877      34728  cons0     197609 16:50:20 /usr/bin/PS
+     1243    1241    1241      50040  ?         197609 00:13:02 /c/WINDOWS/system32/wsl
+     1236    1234    1234      38468  ?         197609 00:10:51 /c/WINDOWS/system32/wsl
+     1234       1    1234      44828  ?         197609 00:10:51 /usr/bin/bash
+     1241       1    1241      32832  ?         197609 00:13:02 /usr/bin/bash
+     1699       1    1699      29956  cons0     197609 16:49:58 /usr/bin/bash

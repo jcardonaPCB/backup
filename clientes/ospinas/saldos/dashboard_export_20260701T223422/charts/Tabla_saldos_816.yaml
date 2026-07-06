@@ -1,0 +1,89 @@
+slice_name: Tabla saldos
+description: null
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  datasource: 202__table
+  viz_type: table
+  slice_id: 816
+  query_mode: raw
+  groupby:
+  - proyecto_nombre
+  - etapa_proyecto
+  - encargo_cuenta
+  - Numero_cuenta
+  - Fecha_saldo
+  time_grain_sqla: P1D
+  temporal_columns_lookup:
+    fecha_inicio: true
+    fecha_fin: true
+    Fecha_saldo: true
+    Fecha_min: true
+  all_columns:
+  - proyecto_nombre
+  - etapa_proyecto
+  - Entidad_financiera
+  - observaciones
+  - encargo_cuenta
+  - Numero_cuenta
+  - Saldo_cuenta
+  - Fecha_saldo
+  - nombre_archivo
+  - origen
+  - Codigo_proyecto
+  - Es_preventa
+  percent_metrics: []
+  adhoc_filters:
+  - clause: WHERE
+    comparator: No filter
+    datasourceWarning: false
+    expressionType: SIMPLE
+    filterOptionName: filter_vxcsz11ry3q_a12jva1c12
+    isExtra: false
+    isNew: false
+    operator: TEMPORAL_RANGE
+    sqlExpression: null
+    subject: Fecha_saldo
+  order_by_cols:
+  - '["Fecha_saldo", false]'
+  row_limit: '100000'
+  table_timestamp_format: smart_date
+  page_length: 20
+  include_search: true
+  allow_rearrange_columns: false
+  allow_render_html: false
+  column_config:
+    Fecha_saldo:
+      d3TimeFormat: '%d/%m/%Y'
+    Saldo_cuenta:
+      currencyFormat:
+        symbol: USD
+        symbolPosition: prefix
+      d3NumberFormat: ',d'
+      d3SmallNumberFormat: ',d'
+      horizontalAlign: left
+      showCellBars: false
+    Saldo_total_dia:
+      currencyFormat:
+        symbol: USD
+        symbolPosition: prefix
+      d3NumberFormat: ',d'
+      d3SmallNumberFormat: ',d'
+      horizontalAlign: left
+      showCellBars: false
+  show_cell_bars: false
+  color_pn: false
+  comparison_color_scheme: Green
+  conditional_formatting: []
+  extra_form_data: {}
+  dashboards:
+  - 29
+query_context: '{"datasource":{"id":202,"type":"table"},"force":false,"queries":[{"filters":[{"col":"Fecha_saldo","op":"TEMPORAL_RANGE","val":"No
+  filter"}],"extras":{"time_grain_sqla":"P1D","having":"","where":""},"applied_time_extras":{},"columns":["proyecto_nombre","etapa_proyecto","Entidad_financiera","observaciones","encargo_cuenta","Numero_cuenta","Saldo_cuenta","Fecha_saldo","nombre_archivo","origen","Codigo_proyecto","Es_preventa"],"orderby":[["Fecha_saldo",false]],"annotation_layers":[],"row_limit":100000,"series_limit":0,"order_desc":true,"url_params":{},"custom_params":{},"custom_form_data":{},"post_processing":[],"time_offsets":[]}],"form_data":{"datasource":"202__table","viz_type":"table","slice_id":816,"query_mode":"raw","groupby":["proyecto_nombre","etapa_proyecto","encargo_cuenta","Numero_cuenta","Fecha_saldo"],"time_grain_sqla":"P1D","temporal_columns_lookup":{"fecha_inicio":true,"fecha_fin":true,"Fecha_saldo":true,"Fecha_min":true},"all_columns":["proyecto_nombre","etapa_proyecto","Entidad_financiera","observaciones","encargo_cuenta","Numero_cuenta","Saldo_cuenta","Fecha_saldo","nombre_archivo","origen","Codigo_proyecto","Es_preventa"],"percent_metrics":[],"adhoc_filters":[{"clause":"WHERE","comparator":"No
+  filter","datasourceWarning":false,"expressionType":"SIMPLE","filterOptionName":"filter_vxcsz11ry3q_a12jva1c12","isExtra":false,"isNew":false,"operator":"TEMPORAL_RANGE","sqlExpression":null,"subject":"Fecha_saldo"}],"order_by_cols":["[\"Fecha_saldo\",
+  false]"],"row_limit":"100000","table_timestamp_format":"smart_date","page_length":20,"include_search":true,"allow_rearrange_columns":false,"allow_render_html":false,"column_config":{"Fecha_saldo":{"d3TimeFormat":"%d/%m/%Y"},"Saldo_cuenta":{"currencyFormat":{"symbol":"USD","symbolPosition":"prefix"},"d3NumberFormat":",d","d3SmallNumberFormat":",d","horizontalAlign":"left","showCellBars":false},"Saldo_total_dia":{"currencyFormat":{"symbol":"USD","symbolPosition":"prefix"},"d3NumberFormat":",d","d3SmallNumberFormat":",d","horizontalAlign":"left","showCellBars":false}},"show_cell_bars":false,"color_pn":false,"comparison_color_scheme":"Green","conditional_formatting":[],"extra_form_data":{},"dashboards":[29],"force":false,"result_format":"json","result_type":"full","include_time":false},"result_format":"json","result_type":"full"}'
+cache_timeout: null
+uuid: e9e4becc-7b64-4f5f-8d5e-420a72c813a2
+version: 1.0.0
+dataset_uuid: 3256fd8a-2333-4e4f-9971-6e7542db6fd8

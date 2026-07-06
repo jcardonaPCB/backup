@@ -1,0 +1,129 @@
+# =============================================================================
+# ConfigMap: keycloak-realm
+# Contains the BlooDev Keycloak realm JSON, mounted into the Keycloak pod
+# at /opt/bitnami/keycloak/data/import so Keycloak auto-imports it on startup.
+#
+# Realm summary:
+#   - Realm:   BlooDev
+#   - Client:  blooquality (secret: blooquality-secret, direct grants enabled)
+#   - Users:   admin / admin,  testuser / test1234
+#   - Roles:   admin, user, viewer  (client-level)
+#
+# Source: blooquality-fullstack/config/keycloak/realm-blooquality.json
+# =============================================================================
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: keycloak-realm
+  namespace: bloo-test
+  labels:
+    app.kubernetes.io/part-of: blooquality
+    component: keycloak
+data:
+  realm-blooquality.json: |
+    {
+      "id": "BlooDevLocal",
+      "realm": "BlooDev",
+      "displayName": "Blooquality Dev",
+      "enabled": true,
+      "sslRequired": "none",
+      "registrationAllowed": false,
+      "loginWithEmailAllowed": true,
+      "duplicateEmailsAllowed": false,
+      "resetPasswordAllowed": true,
+      "editUsernameAllowed": false,
+      "bruteForceProtected": false,
+      "accessTokenLifespan": 3600,
+      "ssoSessionIdleTimeout": 1800,
+      "ssoSessionMaxLifespan": 36000,
+
+      "clients": [
+        {
+          "clientId": "blooquality",
+          "name": "Blooquality App",
+          "enabled": true,
+          "clientAuthenticatorType": "client-secret",
+          "secret": "blooquality-secret",
+          "protocol": "openid-connect",
+          "publicClient": false,
+          "standardFlowEnabled": true,
+          "implicitFlowEnabled": false,
+          "directAccessGrantsEnabled": true,
+          "serviceAccountsEnabled": false,
+          "redirectUris": [
+            "http://localhost:3000/*",
+            "http://blooquality:3000/*"
+          ],
+          "webOrigins": [
+            "http://localhost:3000",
+            "*"
+          ],
+          "defaultClientScopes": [
+            "web-origins",
+            "profile",
+            "roles",
+            "email"
+          ],
+          "optionalClientScopes": [
+            "address",
+            "phone",
+            "offline_access",
+            "microprofile-jwt"
+          ]
+        }
+      ],
+
+      "roles": {
+        "realm": [
+          { "name": "default-roles-bloodev", "composite": true }
+        ],
+        "client": {
+          "blooquality": [
+            { "name": "admin",  "description": "Blooquality administrator" },
+            { "name": "user",   "description": "Blooquality standard user" },
+            { "name": "viewer", "description": "Read-only access" }
+          ]
+        }
+      },
+
+      "users": [
+        {
+          "username": "admin",
+          "email": "admin@blooquality.local",
+          "firstName": "Admin",
+          "lastName": "Local",
+          "enabled": true,
+          "emailVerified": true,
+          "credentials": [
+            { "type": "password", "value": "admin", "temporary": false }
+          ],
+          "clientRoles": {
+            "blooquality": ["admin", "user"]
+          }
+        },
+        {
+          "username": "testuser",
+          "email": "testuser@blooquality.local",
+          "firstName": "Test",
+          "lastName": "User",
+          "enabled": true,
+          "emailVerified": true,
+          "credentials": [
+            { "type": "password", "value": "test1234", "temporary": false }
+          ],
+          "clientRoles": {
+            "blooquality": ["user"]
+          }
+        }
+      ],
+
+      "scopeMappings": [],
+      "clientScopeMappings": {
+        "blooquality": [
+          {
+            "client": "blooquality",
+            "roles": ["admin", "user", "viewer"]
+          }
+        ]
+      }
+    }

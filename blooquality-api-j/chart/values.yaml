@@ -1,0 +1,12 @@
+service:
+  type: LoadBalancer
+  port: 8080
+  targetPort: 8080
+  metricsPort: 9000
+  metricsTargetPort: 9000
+
+metrics:
+  # Set to true once the monitoring.googleapis.com CRD is confirmed installed in the cluster
+  enabled: true
+  # How often the GMP collector scrapes /q/metrics
+  scrapeInterval: 30s

@@ -1,0 +1,49 @@
+# =============================================================================
+# Helm values — spark-operator/spark-operator  (Kubeflow Spark Operator v2.x)
+# Repo: https://kubeflow.github.io/spark-operator
+# Add:  helm repo add spark-operator https://kubeflow.github.io/spark-operator
+# Install: helm install spark-operator spark-operator/spark-operator \
+#            -f helm/spark-operator-values.yaml -n bloo-test
+#
+# Purpose: enables SparkApplication CRDs in the bloo-test namespace.
+# The blooquality-api-j submits SparkApplication resources (diagnosis, profiling,
+# remediation) to K8s, and the Spark Operator picks them up and launches driver+
+# executor pods.
+#
+# This replaces the Spark standalone cluster (spark-master + spark-worker)
+# used in docker-compose, and matches the GKE production behavior exactly.
+# =============================================================================
+
+# Watch only the bloo-test namespace (less RBAC surface, faster reconcile)
+spark:
+  jobNamespaces:
+    - bloo-test
+
+# Operator controller resource limits
+controller:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      cpu: 200m
+      memory: 256Mi
+
+# Webhook: required to inject Spark executor config and init containers
+webhook:
+  enable: true
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 100m
+      memory: 128Mi
+
+# Batch scheduler (Yunikorn disabled — matches JOBS_USE_YUNIKORN: false in API config)
+batchScheduler:
+  enable: false
+
+# Enable Prometheus metrics for the operator itself (optional, useful for debugging)
+metrics:
+  enable: true

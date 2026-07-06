@@ -1,0 +1,334 @@
+{
+  "database": "PostgreSQL",
+  "tables": [
+    {
+      "id": 1,
+      "name": "p_control",
+      "x": 50,
+      "y": 50,
+      "color": "#175e7a",
+      "comment": "",
+      "fields": [
+        {
+          "id": 101,
+          "name": "run_id",
+          "type": "VARCHAR",
+          "primary": true,
+          "unique": true,
+          "notnull": true,
+          "autoincrement": false,
+          "default": "",
+          "size": "",
+          "comment": "Primary key",
+          "check": "",
+          "values": []
+        },
+        {
+          "id": 102,
+          "name": "profiling_date",
+          "type": "TIMESTAMPTZ",
+          "primary": false,
+          "unique": false,
+          "notnull": false,
+          "autoincrement": false,
+          "default": "",
+          "size": "",
+          "comment": "",
+          "check": "",
+          "values": []
+        },
+        {
+          "id": 103,
+          "name": "table_name",
+          "type": "VARCHAR",
+          "primary": false,
+          "unique": false,
+          "notnull": false,
+          "autoincrement": false,
+          "default": "",
+          "size": "",
+          "comment": "",
+          "check": "",
+          "values": []
+        },
+        {
+          "id": 104,
+          "name": "profiling_time",
+          "type": "DOUBLE PRECISION",
+          "primary": false,
+          "unique": false,
+          "notnull": false,
+          "autoincrement": false,
+          "default": "",
+          "size": "",
+          "comment": "",
+          "check": "",
+          "values": []
+        },
+        {
+          "id": 105,
+          "name": "spark_app_id",
+          "type": "VARCHAR",
+          "primary": false,
+          "unique": false,
+          "notnull": false,
+          "autoincrement": false,
+          "default": "",
+          "size": "",
+          "comment": "",
+          "check": "",
+          "values": []
+        },
+        {
+          "id": 106,
+          "name": "column_count",
+          "type": "INTEGER",
+          "primary": false,
+          "unique": false,
+          "notnull": false,
+          "autoincrement": false,
+          "default": "",
+          "size": "",
+          "comment": "",
+          "check": "",
+          "values": []
+        },
+        {
+          "id": 107,
+          "name": "row_count",
+          "type": "BIGINT",
+          "primary": false,
+          "unique": false,
+          "notnull": false,
+          "autoincrement": false,
+          "default": "",
+          "size": "",
+          "comment": "",
+          "check": "",
+          "values": []
+        },
+        {
+          "id": 108,
+          "name": "data_count",
+          "type": "BIGINT",
+          "primary": false,
+          "unique": false,
+          "notnull": false,
+          "autoincrement": false,
+          "default": "",
+          "size": "",
+          "comment": "",
+          "check": "",
+          "values": []
+        },
+        {
+          "id": 109,
+          "name": "soda_checks_passed",
+          "type": "INTEGER",
+          "primary": false,
+          "unique": false,
+          "notnull": false,
+          "autoincrement": false,
+          "default": "",
+          "size": "",
+          "comment": "",
+          "check": "",
+          "values": []
+        },
+        {
+          "id": 110,
+          "name": "soda_checks_total",
+          "type": "INTEGER",
+          "primary": false,
+          "unique": false,
+          "notnull": false,
+          "autoincrement": false,
+          "default": "",
+          "size": "",
+          "comment": "",
+          "check": "",
+          "values": []
+        },
+        {
+          "id": 111,
+          "name": "general_quality",
+          "type": "DOUBLE PRECISION",
+          "primary": false,
+          "unique": false,
+          "notnull": false,
+          "autoincrement": false,
+          "default": "",
+          "size": "",
+          "comment": "",
+          "check": "",
+          "values": []
+        }
+      ],
+      "indices": []
+    },
+    {
+      "id": 2,
+      "name": "profiling_results",
+      "x": 500,
+      "y": 50,
+      "color": "#2e7d32",
+      "comment": "",
+      "fields": [
+        { "id": 201, "name": "run_id", "type": "VARCHAR", "primary": false, "unique": false, "notnull": true, "autoincrement": false, "default": "", "size": "", "comment": "FK -> p_control.run_id", "check": "", "values": [] },
+        { "id": 202, "name": "column_name", "type": "VARCHAR", "primary": false, "unique": false, "notnull": false, "autoincrement": false, "default": "", "size": "", "comment": "", "check": "", "values": [] },
+        { "id": 203, "name": "data_type", "type": "VARCHAR", "primary": false, "unique": false, "notnull": false, "autoincrement": false, "default": "", "size": "", "comment": "", "check": "", "values": [] },
+        { "id": 204, "name": "null_count", "type": "BIGINT", "primary": false, "unique": false, "notnull": false, "autoincrement": false, "default": "", "size": "", "comment": "", "check": "", "values": [] },
+        { "id": 205, "name": "distinct_count", "type": "BIGINT", "primary": false, "unique": false, "notnull": false, "autoincrement": false, "default": "", "size": "", "comment": "", "check": "", "values": [] },
+        { "id": 206, "name": "min_value", "type": "VARCHAR", "primary": false, "unique": false, "notnull": false, "autoincrement": false, "default": "", "size": "", "comment": "", "check": "", "values": [] },
+        { "id": 207, "name": "max_value", "type": "VARCHAR", "primary": false, "unique": false, "notnull": false, "autoincrement": false, "default": "", "size": "", "comment": "", "check": "", "values": [] }
+      ],
+      "indices": []
+    },
+    {
+      "id": 3,
+      "name": "profiling_correlation_results",
+      "x": 500,
+      "y": 450,
+      "color": "#6a1b9a",
+      "comment": "",
+      "fields": [
+        { "id": 301, "name": "run_id", "type": "VARCHAR", "primary": false, "unique": false, "notnull": true, "autoincrement": false, "default": "", "size": "", "comment": "FK -> p_control.run_id", "check": "", "values": [] },
+        { "id": 302, "name": "column_a", "type": "VARCHAR", "primary": false, "unique": false, "notnull": false, "autoincrement": false, "default": "", "size": "", "comment": "", "check": "", "values": [] },
+        { "id": 303, "name": "column_b", "type": "VARCHAR", "primary": false, "unique": false, "notnull": false, "autoincrement": false, "default": "", "size": "", "comment": "", "check": "", "values": [] },
+        { "id": 304, "name": "pearson_r", "type": "DOUBLE PRECISION", "primary": false, "unique": false, "notnull": false, "autoincrement": false, "default": "", "size": "", "comment": "", "check": "", "values": [] },
+        { "id": 305, "name": "abs_r", "type": "DOUBLE PRECISION", "primary": false, "unique": false, "notnull": false, "autoincrement": false, "default": "", "size": "", "comment": "", "check": "", "values": [] }
+      ],
+      "indices": []
+    },
+    {
+      "id": 4,
+      "name": "autodiagnosis_results",
+      "x": 950,
+      "y": 50,
+      "color": "#c62828",
+      "comment": "",
+      "fields": [
+        { "id": 401, "name": "id", "type": "BIGSERIAL", "primary": true, "unique": true, "notnull": true, "autoincrement": true, "default": "", "size": "", "comment": "PK", "check": "", "values": [] },
+        { "id": 402, "name": "run_id", "type": "VARCHAR", "primary": false, "unique": false, "notnull": true, "autoincrement": false, "default": "", "size": "", "comment": "FK -> p_control.run_id", "check": "", "values": [] },
+        { "id": 403, "name": "source_id", "type": "BIGINT", "primary": false, "unique": false, "notnull": false, "autoincrement": false, "default": "", "size": "", "comment": "", "check": "", "values": [] },
+        { "id": 404, "name": "analysis_date", "type": "TIMESTAMPTZ", "primary": false, "unique": false, "notnull": false, "autoincrement": false, "default": "", "size": "", "comment": "", "check": "", "values": [] },
+        { "id": 405, "name": "model_used", "type": "VARCHAR", "primary": false, "unique": false, "notnull": false, "autoincrement": false, "default": "", "size": "", "comment": "", "check": "", "values": [] }
+      ],
+      "indices": []
+    },
+    {
+      "id": 5,
+      "name": "autodiagnosis_details",
+      "x": 950,
+      "y": 350,
+      "color": "#ef6c00",
+      "comment": "",
+      "fields": [
+        { "id": 501, "name": "id", "type": "BIGSERIAL", "primary": true, "unique": true, "notnull": true, "autoincrement": true, "default": "", "size": "", "comment": "PK", "check": "", "values": [] },
+        { "id": 502, "name": "run_id", "type": "VARCHAR", "primary": false, "unique": false, "notnull": true, "autoincrement": false, "default": "", "size": "", "comment": "FK -> p_control.run_id", "check": "", "values": [] },
+        { "id": 503, "name": "source_id", "type": "BIGINT", "primary": false, "unique": false, "notnull": false, "autoincrement": false, "default": "", "size": "", "comment": "", "check": "", "values": [] },
+        { "id": 504, "name": "column_name", "type": "VARCHAR", "primary": false, "unique": false, "notnull": false, "autoincrement": false, "default": "", "size": "", "comment": "", "check": "", "values": [] },
+        { "id": 505, "name": "rule_name", "type": "VARCHAR", "primary": false, "unique": false, "notnull": false, "autoincrement": false, "default": "", "size": "", "comment": "", "check": "", "values": [] }
+      ],
+      "indices": []
+    },
+    {
+      "id": 6,
+      "name": "autodiagnosis_findings",
+      "x": 1450,
+      "y": 50,
+      "color": "#00838f",
+      "comment": "",
+      "fields": [
+        { "id": 601, "name": "id", "type": "BIGSERIAL", "primary": true, "unique": true, "notnull": true, "autoincrement": true, "default": "", "size": "", "comment": "PK", "check": "", "values": [] },
+        { "id": 602, "name": "run_id", "type": "VARCHAR", "primary": false, "unique": false, "notnull": true, "autoincrement": false, "default": "", "size": "", "comment": "FK -> p_control.run_id", "check": "", "values": [] },
+        { "id": 603, "name": "source_id", "type": "BIGINT", "primary": false, "unique": false, "notnull": false, "autoincrement": false, "default": "", "size": "", "comment": "", "check": "", "values": [] },
+        { "id": 604, "name": "column_name", "type": "VARCHAR", "primary": false, "unique": false, "notnull": false, "autoincrement": false, "default": "", "size": "", "comment": "", "check": "", "values": [] },
+        { "id": 605, "name": "severity", "type": "VARCHAR", "primary": false, "unique": false, "notnull": false, "autoincrement": false, "default": "", "size": "", "comment": "", "check": "", "values": [] }
+      ],
+      "indices": []
+    },
+    {
+      "id": 7,
+      "name": "autodiagnosis_failed_samples",
+      "x": 1450,
+      "y": 350,
+      "color": "#5d4037",
+      "comment": "",
+      "fields": [
+        { "id": 701, "name": "id", "type": "BIGSERIAL", "primary": true, "unique": true, "notnull": true, "autoincrement": true, "default": "", "size": "", "comment": "PK", "check": "", "values": [] },
+        { "id": 702, "name": "detail_id", "type": "BIGINT", "primary": false, "unique": false, "notnull": true, "autoincrement": false, "default": "", "size": "", "comment": "FK -> autodiagnosis_details.id", "check": "", "values": [] },
+        { "id": 703, "name": "run_id", "type": "VARCHAR", "primary": false, "unique": false, "notnull": true, "autoincrement": false, "default": "", "size": "", "comment": "FK -> p_control.run_id", "check": "", "values": [] },
+        { "id": 704, "name": "sample_value", "type": "TEXT", "primary": false, "unique": false, "notnull": false, "autoincrement": false, "default": "", "size": "", "comment": "", "check": "", "values": [] }
+      ],
+      "indices": []
+    }
+  ],
+  "relationships": [
+    {
+      "id": 1,
+      "name": "fk_profiling_results_run_id",
+      "cardinality": "One to many",
+      "startTableId": 1,
+      "endTableId": 2,
+      "startFieldId": 101,
+      "endFieldId": 201
+    },
+    {
+      "id": 2,
+      "name": "fk_profiling_correlation_results_run_id",
+      "cardinality": "One to many",
+      "startTableId": 1,
+      "endTableId": 3,
+      "startFieldId": 101,
+      "endFieldId": 301
+    },
+    {
+      "id": 3,
+      "name": "fk_autodiagnosis_results_run_id",
+      "cardinality": "One to many",
+      "startTableId": 1,
+      "endTableId": 4,
+      "startFieldId": 101,
+      "endFieldId": 402
+    },
+    {
+      "id": 4,
+      "name": "fk_autodiagnosis_details_run_id",
+      "cardinality": "One to many",
+      "startTableId": 1,
+      "endTableId": 5,
+      "startFieldId": 101,
+      "endFieldId": 502
+    },
+    {
+      "id": 5,
+      "name": "fk_autodiagnosis_findings_run_id",
+      "cardinality": "One to many",
+      "startTableId": 1,
+      "endTableId": 6,
+      "startFieldId": 101,
+      "endFieldId": 602
+    },
+    {
+      "id": 6,
+      "name": "fk_failed_samples_run_id",
+      "cardinality": "One to many",
+      "startTableId": 1,
+      "endTableId": 7,
+      "startFieldId": 101,
+      "endFieldId": 703
+    },
+    {
+      "id": 7,
+      "name": "fk_failed_samples_detail_id",
+      "cardinality": "One to many",
+      "startTableId": 5,
+      "endTableId": 7,
+      "startFieldId": 501,
+      "endFieldId": 702
+    }
+  ],
+  "notes": [],
+  "areas": []
+}

@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.uv/
+dist/
+*.egg-info/
+
+# Helm
+charts/
+*.tgz
+
+# Local env overrides (never commit real credentials)
+.env
+.env.local
+*-values-local.yaml
+*-values-prod-secret.yaml
+
+# Editor
+.idea/
+.vscode/
+*.swp
+.claude/
+gke.text

@@ -1,0 +1,52 @@
+slice_name: Composición del saldo por proyecto
+description: Cómo se distribuye el saldo entre proyectos a lo largo del tiempo. 'Sin proyecto asignado' indica cuentas sin homologar en la paramétrica.
+certified_by: null
+certification_details: null
+viz_type: echarts_area
+params:
+  x_axis: Fecha
+  time_grain_sqla: P1D
+  x_axis_sort_asc: true
+  metrics:
+  - saldo_final_total
+  groupby:
+  - Proyecto
+  adhoc_filters:
+  - expressionType: SIMPLE
+    subject: Fecha
+    operator: TEMPORAL_RANGE
+    comparator: No filter
+    clause: WHERE
+    sqlExpression: null
+    isExtra: false
+    isNew: false
+    datasourceWarning: false
+    filterOptionName: filter_fecha_tr
+  order_desc: true
+  row_limit: 50000
+  truncate_metric: true
+  comparison_type: values
+  annotation_layers: []
+  color_scheme: supersetColors
+  show_value: false
+  only_total: true
+  opacity: 0.7
+  markerSize: 6
+  zoomable: true
+  show_legend: true
+  legendType: scroll
+  legendOrientation: top
+  x_axis_time_format: smart_date
+  rich_tooltip: true
+  tooltipTimeFormat: smart_date
+  y_axis_format: $,d
+  truncateYAxis: false
+  stack: Stack
+  datasource: 0__table
+  viz_type: echarts_area
+  extra_form_data: {}
+query_context: null
+cache_timeout: null
+uuid: 461aac08-60f4-588d-aa0e-7e93cd72118e
+version: 1.0.0
+dataset_uuid: 34acd1f4-faf5-58f4-b984-4c4edb9dc521

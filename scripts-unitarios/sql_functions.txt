@@ -1,0 +1,35 @@
+DO $$
+DECLARE r RECORD;
+BEGIN
+    FOR r IN
+        SELECT schemaname, tablename
+        FROM pg_tables
+        WHERE schemaname IN ('bq_versioned_tables', 'bq_audited_tables')
+    LOOP
+        EXECUTE format('DROP TABLE IF EXISTS %I.%I CASCADE', r.schemaname, r.tablename);
+        RAISE NOTICE 'Dropped: %.%', r.schemaname, r.tablename;
+    END LOOP;
+END $$;
+
+DO $$
+DECLARE r RECORD;
+BEGIN
+    FOR r IN
+        SELECT tablename
+        FROM pg_tables
+        WHERE schemaname = 'tenant_data'
+          AND tablename NOT IN (
+              'caq_datos_clientes',
+              'lam_datos_clientes',
+              'nvt_datos_clientes',
+              'pri_datos_clientes',
+              'caq_datos_proveedores',
+              'lam_datos_proveedores',
+              'nvt_datos_proveedores',
+              'pri_datos_proveedores'
+          )
+    LOOP
+        EXECUTE format('DROP TABLE IF EXISTS tenant_data.%I CASCADE', r.tablename);
+        RAISE NOTICE 'Dropped: tenant_data.%', r.tablename;
+    END LOOP;
+END $$;

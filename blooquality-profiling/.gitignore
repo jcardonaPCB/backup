@@ -1,0 +1,15 @@
+.venv
+uv.lock
+.idea
+.env
+/spark_deequ_app.egg-info/
+.gradle
+build
+jars
+
+__pycache__
+CLAUDE.md
+local.txt
+etcd_put.py
+
+.claude/

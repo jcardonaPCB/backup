@@ -1,0 +1,78 @@
+# Remarks:
+# Almost all other CI pipelines execute a self commit for argo to check
+# The blooquality notebooks are not services, so from the orquestrator, it will call always the 'latest' tag
+# because there is really no easy way to tell the service to just
+name: Blooquality profiling CI pipeline
+on:
+  push:
+    branches:
+      - master
+      - develop
+      - sandbox
+
+env:
+  REPO_NAME: blooquality
+  IMAGE_NAME: profiling
+
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --dev
+
+      - name: Run tests
+        run: uv run pytest tests/ -m "not e2e" -v --tb=short
+
+  ci:
+    needs: test
+
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/491988234394/locations/global/workloadIdentityPools/github/providers/pcb-code
+          service_account: github@bloodev-proci.iam.gserviceaccount.com
+
+      - uses: google-github-actions/setup-gcloud@v3
+        with:
+          project_id: bloodev-proci
+
+      - name: Configure Docker
+        run: gcloud auth configure-docker us-east1-docker.pkg.dev --quiet
+
+      - name: Set IMAGE_TAG
+        run: echo "IMAGE_TAG=${GITHUB_SHA::7}" >> $GITHUB_ENV
+
+      - name: Build and push Docker image
+        run: |
+          PROJECT=bloodev-proci
+
+          IMAGE_PATH=us-east1-docker.pkg.dev/$PROJECT/$REPO_NAME/$IMAGE_NAME
+
+          docker build \
+            -t $IMAGE_PATH:$IMAGE_TAG \
+            -t $IMAGE_PATH:latest .
+
+          docker push --all-tags $IMAGE_PATH

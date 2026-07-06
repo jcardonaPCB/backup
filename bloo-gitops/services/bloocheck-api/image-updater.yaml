@@ -1,0 +1,43 @@
+apiVersion: argocd-image-updater.argoproj.io/v1alpha1
+kind: ImageUpdater
+metadata:
+  name: bloocheck-api-image-updater
+spec:
+  namespace: argocd
+  applicationRefs:
+    - namePattern: "bloocheck-api-prod"
+      images:
+        - alias: "bloocheck-api"
+          imageName: "us-east1-docker.pkg.dev/blooprod/bloocheck/bloocheck-api"
+          manifestTargets:
+            helm:
+              name: "image.name"
+              tag: "image.tag"
+          commonUpdateSettings:
+            updateStrategy: "alphabetical"
+            forceUpdate: true
+            allowTags: "regexp:^[0-9]{4}.[0-9]{2}.[0-9]{2}-[0-9]{2}.[0-9]{2}.[0-9]{2}$"
+      writeBackConfig:
+        method: "git"
+        gitConfig:
+          repository: "https://github.com/PCB-CODE/bloo-gitops"
+          branch: "master"
+          writeBackTarget: "helmvalues:/services/bloocheck-api/values-prod.yaml"
+    - namePattern: "bloocheck-api-dev"
+      images:
+        - alias: "bloocheck-api"
+          imageName: "us-east1-docker.pkg.dev/bloodev-proci/bloocheck/bloocheck-api"
+          manifestTargets:
+            helm:
+              name: "image.name"
+              tag: "image.tag"
+          commonUpdateSettings:
+            updateStrategy: "alphabetical"
+            forceUpdate: true
+            allowTags: "regexp:^[0-9]{4}.[0-9]{2}.[0-9]{2}-[0-9]{2}.[0-9]{2}.[0-9]{2}$"
+      writeBackConfig:
+        method: "git"
+        gitConfig:
+          repository: "https://github.com/PCB-CODE/bloo-gitops"
+          branch: "master"
+          writeBackTarget: "helmvalues:/services/bloocheck-api/values-dev.yaml"

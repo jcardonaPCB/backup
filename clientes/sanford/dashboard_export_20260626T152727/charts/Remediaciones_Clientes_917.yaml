@@ -1,0 +1,83 @@
+slice_name: Remediaciones Clientes
+description: null
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  datasource: 218__table
+  viz_type: table
+  slice_id: 917
+  query_mode: raw
+  groupby: []
+  temporal_columns_lookup:
+    _remediation_timestamp: true
+  all_columns:
+  - _remediation_timestamp
+  - city
+  - state
+  - postal_code
+  - enter_party_site_information
+  - direccion_primaria
+  - tipo_de_documento
+  - actividad_economica
+  - naturaleza
+  - nombre
+  - numero_de_identificacion
+  - fiscal_pais
+  - fiscal_numero_de_registro
+  - cuenta_clase_de_cliente
+  - cuenta_profile_class
+  - cuenta_limite_de_credtio
+  - cuenta_codigo_de_moneda
+  - cuenta_check_de_credito
+  - cuenta_termino_de_pago
+  - country
+  - address1
+  - soporte_nof
+  - distrito
+  - salesperson
+  - site_customer_category_code
+  - finalidad
+  - revenue_account
+  - receivable_account
+  - person_first_name
+  - person_last_name
+  - telefono_completo
+  - email_address
+  - responsibility_type
+  - fiscal_class_code
+  - tax_classification_code
+  - subsidiary_id
+  - id
+  - _remediation_run_id
+  percent_metrics: []
+  adhoc_filters:
+  - clause: WHERE
+    comparator: No filter
+    datasourceWarning: false
+    expressionType: SIMPLE
+    filterOptionName: filter_izv7u9jnblk_8ltublwdxsk
+    isExtra: false
+    isNew: false
+    operator: TEMPORAL_RANGE
+    sqlExpression: null
+    subject: _remediation_timestamp
+  order_by_cols: []
+  row_limit: '100000'
+  table_timestamp_format: smart_date
+  include_search: true
+  allow_render_html: false
+  show_cell_bars: false
+  color_pn: false
+  comparison_color_scheme: Green
+  conditional_formatting: []
+  extra_form_data: {}
+  dashboards:
+  - 49
+query_context: '{"datasource":{"id":218,"type":"table"},"force":false,"queries":[{"filters":[{"col":"_remediation_timestamp","op":"TEMPORAL_RANGE","val":"No
+  filter"}],"extras":{"having":"","where":""},"applied_time_extras":{},"columns":["_remediation_timestamp","city","state","postal_code","enter_party_site_information","direccion_primaria","tipo_de_documento","actividad_economica","naturaleza","nombre","numero_de_identificacion","fiscal_pais","fiscal_numero_de_registro","cuenta_clase_de_cliente","cuenta_profile_class","cuenta_limite_de_credtio","cuenta_codigo_de_moneda","cuenta_check_de_credito","cuenta_termino_de_pago","country","address1","soporte_nof","distrito","salesperson","site_customer_category_code","finalidad","revenue_account","receivable_account","person_first_name","person_last_name","telefono_completo","email_address","responsibility_type","fiscal_class_code","tax_classification_code","subsidiary_id","id","_remediation_run_id"],"orderby":[],"annotation_layers":[],"row_limit":100000,"series_limit":0,"order_desc":true,"url_params":{},"custom_params":{},"custom_form_data":{},"post_processing":[],"time_offsets":[]}],"form_data":{"datasource":"218__table","viz_type":"table","slice_id":917,"query_mode":"raw","groupby":[],"temporal_columns_lookup":{"_remediation_timestamp":true},"all_columns":["_remediation_timestamp","city","state","postal_code","enter_party_site_information","direccion_primaria","tipo_de_documento","actividad_economica","naturaleza","nombre","numero_de_identificacion","fiscal_pais","fiscal_numero_de_registro","cuenta_clase_de_cliente","cuenta_profile_class","cuenta_limite_de_credtio","cuenta_codigo_de_moneda","cuenta_check_de_credito","cuenta_termino_de_pago","country","address1","soporte_nof","distrito","salesperson","site_customer_category_code","finalidad","revenue_account","receivable_account","person_first_name","person_last_name","telefono_completo","email_address","responsibility_type","fiscal_class_code","tax_classification_code","subsidiary_id","id","_remediation_run_id"],"percent_metrics":[],"adhoc_filters":[{"clause":"WHERE","comparator":"No
+  filter","datasourceWarning":false,"expressionType":"SIMPLE","filterOptionName":"filter_izv7u9jnblk_8ltublwdxsk","isExtra":false,"isNew":false,"operator":"TEMPORAL_RANGE","sqlExpression":null,"subject":"_remediation_timestamp"}],"order_by_cols":[],"row_limit":"100000","table_timestamp_format":"smart_date","include_search":true,"allow_render_html":false,"show_cell_bars":false,"color_pn":false,"comparison_color_scheme":"Green","conditional_formatting":[],"extra_form_data":{},"dashboards":[49],"force":false,"result_format":"json","result_type":"full","include_time":false},"result_format":"json","result_type":"full"}'
+cache_timeout: null
+uuid: 59b11bbf-e437-4eb4-aac6-2457e263d03f
+version: 1.0.0
+dataset_uuid: fe3d2b49-9aa2-4f27-8cc2-975c751fb50d

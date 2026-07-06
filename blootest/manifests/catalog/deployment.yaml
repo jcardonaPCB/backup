@@ -1,0 +1,113 @@
+# =============================================================================
+# Deployment: catalog (blooquality-catalog)
+#
+# Python Flask service built with Google Cloud Functions Framework.
+# Acts as the rule-maker / schema audit service called by blooquality-api-j.
+#
+# Image: registry.localhost:5000/blooquality-catalog:test
+#   Built from: ../blooquality-catalog/Dockerfile
+#   Entrypoint: functions-framework --target=blooquality_catalog --port=8080
+#
+# Environment variables sourced from:
+#   - ConfigMap catalog-config  → non-sensitive config
+#   - Secret catalog-secrets    → DB credentials, GCP SA (created by setup.sh)
+#
+# Accessed internally at: http://catalog.bloo-test.svc.cluster.local:8080
+# Accessed from host at:  http://localhost:8082  (via k3d port mapping)
+# =============================================================================
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog
+  namespace: bloo-test
+  labels:
+    app: catalog
+    app.kubernetes.io/part-of: blooquality
+    app.kubernetes.io/component: rulemaker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: catalog
+  template:
+    metadata:
+      labels:
+        app: catalog
+        app.kubernetes.io/part-of: blooquality
+    spec:
+      containers:
+        - name: catalog
+          image: registry.localhost:5000/blooquality-catalog:test
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+              name: http
+
+          envFrom:
+            - configMapRef:
+                name: catalog-config
+            - secretRef:
+                name: catalog-secrets
+
+          # GCP SA key mounted for GCS access
+          env:
+            - name: GOOGLE_APPLICATION_CREDENTIALS
+              value: /etc/gcp/sa.json
+
+          volumeMounts:
+            - name: gcp-sa
+              mountPath: /etc/gcp
+              readOnly: true
+
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 300m
+              memory: 384Mi
+
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            failureThreshold: 5
+
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 20
+            periodSeconds: 20
+            failureThreshold: 3
+
+      volumes:
+        - name: gcp-sa
+          secret:
+            secretName: gcp-sa-key
+
+---
+# ── ConfigMap: catalog-config ─────────────────────────────────────────────────
+# Non-sensitive configuration. DB credentials come from catalog-secrets (secret).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: catalog-config
+  namespace: bloo-test
+  labels:
+    app: catalog
+data:
+  ENVIRONMENT: "test"
+  DEBUG: "false"
+  PORT: "8080"
+  CATALOG_SCHEMA: "bq_catalog"
+  # GCS paths for schema versioning (optional — requires GCS_BUCKET_NAME in secret)
+  GCS_PATH_NEW: "versionamiento/nuevos"
+  GCS_PATH_OLD: "versionamiento/antiguos"
+  # Direct PostgreSQL connection (no Cloud SQL proxy needed in test env)
+  # Hostname: K8s service DNS for the bitnami postgresql chart
+  TENANT_DB_HOST: "postgresql.bloo-test.svc.cluster.local"
+  TENANT_DB_PORT: "5432"
+  TENANT_DB_USER: "blooquality"

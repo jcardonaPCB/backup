@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gemma4-e2b-deployment
+  namespace: ml
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gemma4-e2b
+  template:
+    metadata:
+      labels:
+        app: gemma4-e2b
+    spec:
+      nodeSelector:
+        cloud.google.com/gke-nodepool: bloodev-pool-2
+        # cloud.google.com/gke-accelerator: nvidia-tesla-t4  # <-- NUEVO (opcional pero recomendado si conoces el tipo de GPU)
+      tolerations:
+        - key: nvidia.com/gpu
+          operator: Exists
+          effect: NoSchedule
+        - key: cloud.google.com/gke-spot
+          operator: Exists
+          effect: NoSchedule
+      containers:
+        - name: gemma4-e2b-container
+          image: us-east1-docker.pkg.dev/bloodev-proci/models/gemma4-e2b:v1  # <-- CAMBIO (evitar latest)
+          ports:
+            - containerPort: 11434
+          resources:
+            requests:
+              cpu: "2"
+              memory: "8Gi"
+              nvidia.com/gpu: "1"
+            limits:
+              cpu: "4"
+              memory: "12Gi"
+              nvidia.com/gpu: "1"
+          readinessProbe:
+            httpGet:
+              path: /api/tags
+              port: 11434
+            initialDelaySeconds: 60   # <-- CAMBIO (antes 30)
+            periodSeconds: 10
+            failureThreshold: 15      # <-- CAMBIO (antes 10)
+            timeoutSeconds: 5         # <-- NUEVO
+          livenessProbe:              # <-- NUEVO
+            httpGet:
+              path: /api/tags
+              port: 11434
+            initialDelaySeconds: 120
+            periodSeconds: 20
+          

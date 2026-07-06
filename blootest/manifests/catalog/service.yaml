@@ -1,0 +1,25 @@
+# =============================================================================
+# Service: catalog
+#
+# Exposes the catalog (blooquality-catalog) deployment.
+#   - ClusterIP port 8080: used by blooquality-api-j internally
+#     (QUARKUS_REST_CLIENT__BLOOQUALITY_RULEMAKER__URL: http://catalog.bloo-test.svc:8080)
+#   - NodePort 30082: forwarded by k3d to host port 8082 (k3d-config.yaml)
+# =============================================================================
+apiVersion: v1
+kind: Service
+metadata:
+  name: catalog
+  namespace: bloo-test
+  labels:
+    app: catalog
+    app.kubernetes.io/part-of: blooquality
+spec:
+  type: NodePort
+  selector:
+    app: catalog
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+      nodePort: 30082

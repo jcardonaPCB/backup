@@ -1,0 +1,180 @@
+slice_name: KPIs semanales
+description: null
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  datasource: 119__table
+  viz_type: table
+  slice_id: 463
+  query_mode: aggregate
+  groupby:
+  - Semana
+  - encargo_cuenta
+  temporal_columns_lookup:
+    Fecha_saldo: true
+    Semana: true
+  metrics:
+  - expressionType: SIMPLE
+    column:
+      advanced_data_type: null
+      certification_details: null
+      certified_by: null
+      column_name: Saldo_inicio_semana
+      description: null
+      expression: null
+      filterable: true
+      groupby: true
+      id: 8648
+      is_certified: false
+      is_dttm: false
+      python_date_format: null
+      type: FLOAT
+      type_generic: 0
+      verbose_name: null
+      warning_markdown: null
+    aggregate: MAX
+    sqlExpression: null
+    datasourceWarning: false
+    hasCustomLabel: false
+    label: MAX(Saldo_inicio_semana)
+    optionName: metric_c58myb2aasd_fvh4lufjj6p
+  - expressionType: SIMPLE
+    column:
+      advanced_data_type: null
+      certification_details: null
+      certified_by: null
+      column_name: Saldo_fin_semana
+      description: null
+      expression: null
+      filterable: true
+      groupby: true
+      id: 8649
+      is_certified: false
+      is_dttm: false
+      python_date_format: null
+      type: FLOAT
+      type_generic: 0
+      verbose_name: null
+      warning_markdown: null
+    aggregate: MAX
+    sqlExpression: null
+    datasourceWarning: false
+    hasCustomLabel: false
+    label: MAX(Saldo_fin_semana)
+    optionName: metric_mbzmileyje_7pjqqatmrl5
+  - expressionType: SIMPLE
+    column:
+      advanced_data_type: null
+      certification_details: null
+      certified_by: null
+      column_name: Delta_semana
+      description: null
+      expression: null
+      filterable: true
+      groupby: true
+      id: 8650
+      is_certified: false
+      is_dttm: false
+      python_date_format: null
+      type: FLOAT
+      type_generic: 0
+      verbose_name: null
+      warning_markdown: null
+    aggregate: MAX
+    sqlExpression: null
+    datasourceWarning: false
+    hasCustomLabel: false
+    label: MAX(Delta_semana)
+    optionName: metric_m99sg8t5odo_6v9f65k2hgn
+  all_columns: []
+  percent_metrics:
+  - aggregate: AVG
+    column:
+      advanced_data_type: null
+      changed_on: '2026-01-30T22:39:51.046463'
+      column_name: Delta_porcentual_semana
+      created_on: '2026-01-30T22:39:51.046461'
+      description: null
+      expression: null
+      extra: '{}'
+      filterable: true
+      groupby: true
+      id: 8651
+      is_active: true
+      is_dttm: false
+      python_date_format: null
+      type: FLOAT
+      type_generic: 0
+      uuid: 4e071d06-2195-45e6-963b-6671a89b43a6
+      verbose_name: null
+    datasourceWarning: false
+    expressionType: SIMPLE
+    hasCustomLabel: false
+    label: AVG(Delta_porcentual_semana)
+    optionName: metric_1hz9ewv8cbv_jcwcq0b74w8
+    sqlExpression: null
+  adhoc_filters:
+  - clause: WHERE
+    comparator: No filter
+    expressionType: SIMPLE
+    operator: TEMPORAL_RANGE
+    subject: Fecha_saldo
+  order_by_cols: []
+  row_limit: 1000
+  server_page_length: 10
+  table_timestamp_format: smart_date
+  page_length: '5'
+  allow_rearrange_columns: false
+  allow_render_html: false
+  column_config:
+    '%Promedio delta':
+      d3NumberFormat: .2%
+      d3SmallNumberFormat: .2%
+      horizontalAlign: left
+      showCellBars: false
+    Promedio delta:
+      horizontalAlign: left
+      showCellBars: false
+    MAX(Saldo_inicio_semana):
+      currencyFormat:
+        symbol: USD
+        symbolPosition: prefix
+      d3NumberFormat: ',d'
+      d3SmallNumberFormat: ',d'
+      horizontalAlign: left
+      showCellBars: false
+    MAX(Saldo_fin_semana):
+      currencyFormat:
+        symbol: USD
+        symbolPosition: prefix
+      d3NumberFormat: ',d'
+      d3SmallNumberFormat: ',d'
+      horizontalAlign: left
+      showCellBars: false
+    MAX(Delta_semana):
+      currencyFormat:
+        symbol: USD
+        symbolPosition: prefix
+      d3NumberFormat: ',d'
+      d3SmallNumberFormat: ',d'
+      horizontalAlign: left
+      showCellBars: false
+  show_cell_bars: false
+  color_pn: false
+  comparison_color_scheme: Green
+  conditional_formatting: []
+  comparison_type: values
+  extra_form_data: {}
+  dashboards:
+  - 51
+  - 29
+query_context: '{"datasource":{"id":119,"type":"table"},"force":false,"queries":[{"filters":[{"col":"Fecha_saldo","op":"TEMPORAL_RANGE","val":"No
+  filter"}],"extras":{"having":"","where":""},"applied_time_extras":{},"columns":["Semana","encargo_cuenta"],"metrics":[{"expressionType":"SIMPLE","column":{"advanced_data_type":null,"certification_details":null,"certified_by":null,"column_name":"Saldo_inicio_semana","description":null,"expression":null,"filterable":true,"groupby":true,"id":8648,"is_certified":false,"is_dttm":false,"python_date_format":null,"type":"FLOAT","type_generic":0,"verbose_name":null,"warning_markdown":null},"aggregate":"MAX","sqlExpression":null,"datasourceWarning":false,"hasCustomLabel":false,"label":"MAX(Saldo_inicio_semana)","optionName":"metric_c58myb2aasd_fvh4lufjj6p"},{"expressionType":"SIMPLE","column":{"advanced_data_type":null,"certification_details":null,"certified_by":null,"column_name":"Saldo_fin_semana","description":null,"expression":null,"filterable":true,"groupby":true,"id":8649,"is_certified":false,"is_dttm":false,"python_date_format":null,"type":"FLOAT","type_generic":0,"verbose_name":null,"warning_markdown":null},"aggregate":"MAX","sqlExpression":null,"datasourceWarning":false,"hasCustomLabel":false,"label":"MAX(Saldo_fin_semana)","optionName":"metric_mbzmileyje_7pjqqatmrl5"},{"expressionType":"SIMPLE","column":{"advanced_data_type":null,"certification_details":null,"certified_by":null,"column_name":"Delta_semana","description":null,"expression":null,"filterable":true,"groupby":true,"id":8650,"is_certified":false,"is_dttm":false,"python_date_format":null,"type":"FLOAT","type_generic":0,"verbose_name":null,"warning_markdown":null},"aggregate":"MAX","sqlExpression":null,"datasourceWarning":false,"hasCustomLabel":false,"label":"MAX(Delta_semana)","optionName":"metric_m99sg8t5odo_6v9f65k2hgn"},{"aggregate":"AVG","column":{"advanced_data_type":null,"changed_on":"2026-01-30T22:39:51.046463","column_name":"Delta_porcentual_semana","created_on":"2026-01-30T22:39:51.046461","description":null,"expression":null,"extra":"{}","filterable":true,"groupby":true,"id":8651,"is_active":true,"is_dttm":false,"python_date_format":null,"type":"FLOAT","type_generic":0,"uuid":"4e071d06-2195-45e6-963b-6671a89b43a6","verbose_name":null},"datasourceWarning":false,"expressionType":"SIMPLE","hasCustomLabel":false,"label":"AVG(Delta_porcentual_semana)","optionName":"metric_1hz9ewv8cbv_jcwcq0b74w8","sqlExpression":null}],"orderby":[[{"expressionType":"SIMPLE","column":{"advanced_data_type":null,"certification_details":null,"certified_by":null,"column_name":"Saldo_inicio_semana","description":null,"expression":null,"filterable":true,"groupby":true,"id":8648,"is_certified":false,"is_dttm":false,"python_date_format":null,"type":"FLOAT","type_generic":0,"verbose_name":null,"warning_markdown":null},"aggregate":"MAX","sqlExpression":null,"datasourceWarning":false,"hasCustomLabel":false,"label":"MAX(Saldo_inicio_semana)","optionName":"metric_c58myb2aasd_fvh4lufjj6p"},false]],"annotation_layers":[],"row_limit":1000,"series_limit":0,"order_desc":true,"url_params":{},"custom_params":{},"custom_form_data":{},"post_processing":[{"operation":"contribution","options":{"columns":["AVG(Delta_porcentual_semana)"],"rename_columns":["%AVG(Delta_porcentual_semana)"]}}],"time_offsets":[]}],"form_data":{"datasource":"119__table","viz_type":"table","slice_id":463,"query_mode":"aggregate","groupby":["Semana","encargo_cuenta"],"temporal_columns_lookup":{"Fecha_saldo":true,"Semana":true},"metrics":[{"expressionType":"SIMPLE","column":{"advanced_data_type":null,"certification_details":null,"certified_by":null,"column_name":"Saldo_inicio_semana","description":null,"expression":null,"filterable":true,"groupby":true,"id":8648,"is_certified":false,"is_dttm":false,"python_date_format":null,"type":"FLOAT","type_generic":0,"verbose_name":null,"warning_markdown":null},"aggregate":"MAX","sqlExpression":null,"datasourceWarning":false,"hasCustomLabel":false,"label":"MAX(Saldo_inicio_semana)","optionName":"metric_c58myb2aasd_fvh4lufjj6p"},{"expressionType":"SIMPLE","column":{"advanced_data_type":null,"certification_details":null,"certified_by":null,"column_name":"Saldo_fin_semana","description":null,"expression":null,"filterable":true,"groupby":true,"id":8649,"is_certified":false,"is_dttm":false,"python_date_format":null,"type":"FLOAT","type_generic":0,"verbose_name":null,"warning_markdown":null},"aggregate":"MAX","sqlExpression":null,"datasourceWarning":false,"hasCustomLabel":false,"label":"MAX(Saldo_fin_semana)","optionName":"metric_mbzmileyje_7pjqqatmrl5"},{"expressionType":"SIMPLE","column":{"advanced_data_type":null,"certification_details":null,"certified_by":null,"column_name":"Delta_semana","description":null,"expression":null,"filterable":true,"groupby":true,"id":8650,"is_certified":false,"is_dttm":false,"python_date_format":null,"type":"FLOAT","type_generic":0,"verbose_name":null,"warning_markdown":null},"aggregate":"MAX","sqlExpression":null,"datasourceWarning":false,"hasCustomLabel":false,"label":"MAX(Delta_semana)","optionName":"metric_m99sg8t5odo_6v9f65k2hgn"}],"all_columns":[],"percent_metrics":[{"aggregate":"AVG","column":{"advanced_data_type":null,"changed_on":"2026-01-30T22:39:51.046463","column_name":"Delta_porcentual_semana","created_on":"2026-01-30T22:39:51.046461","description":null,"expression":null,"extra":"{}","filterable":true,"groupby":true,"id":8651,"is_active":true,"is_dttm":false,"python_date_format":null,"type":"FLOAT","type_generic":0,"uuid":"4e071d06-2195-45e6-963b-6671a89b43a6","verbose_name":null},"datasourceWarning":false,"expressionType":"SIMPLE","hasCustomLabel":false,"label":"AVG(Delta_porcentual_semana)","optionName":"metric_1hz9ewv8cbv_jcwcq0b74w8","sqlExpression":null}],"adhoc_filters":[{"clause":"WHERE","comparator":"No
+  filter","expressionType":"SIMPLE","operator":"TEMPORAL_RANGE","subject":"Fecha_saldo"}],"order_by_cols":[],"row_limit":1000,"server_page_length":10,"table_timestamp_format":"smart_date","page_length":"5","allow_rearrange_columns":false,"allow_render_html":false,"column_config":{"%Promedio
+  delta":{"d3NumberFormat":".2%","d3SmallNumberFormat":".2%","horizontalAlign":"left","showCellBars":false},"Promedio
+  delta":{"horizontalAlign":"left","showCellBars":false},"MAX(Saldo_inicio_semana)":{"currencyFormat":{"symbol":"USD","symbolPosition":"prefix"},"d3NumberFormat":",d","d3SmallNumberFormat":",d","horizontalAlign":"left","showCellBars":false},"MAX(Saldo_fin_semana)":{"currencyFormat":{"symbol":"USD","symbolPosition":"prefix"},"d3NumberFormat":",d","d3SmallNumberFormat":",d","horizontalAlign":"left","showCellBars":false},"MAX(Delta_semana)":{"currencyFormat":{"symbol":"USD","symbolPosition":"prefix"},"d3NumberFormat":",d","d3SmallNumberFormat":",d","horizontalAlign":"left","showCellBars":false}},"show_cell_bars":false,"color_pn":false,"comparison_color_scheme":"Green","conditional_formatting":[],"comparison_type":"values","extra_form_data":{},"dashboards":[51,29],"force":false,"result_format":"json","result_type":"full"},"result_format":"json","result_type":"full"}'
+cache_timeout: null
+uuid: 4bf80982-6666-42a6-aab1-762e90d7b114
+version: 1.0.0
+dataset_uuid: 6ff27971-a52c-4336-abda-f92a5cb498c8

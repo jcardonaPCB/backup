@@ -1,0 +1,12 @@
+services:
+  postgres-test:
+    image: postgres:17
+    container_name: blooquality-postgres-test
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: test
+      POSTGRES_PASSWORD: test
+      POSTGRES_DB: test
+    ports:
+      - "5433:5432"
+

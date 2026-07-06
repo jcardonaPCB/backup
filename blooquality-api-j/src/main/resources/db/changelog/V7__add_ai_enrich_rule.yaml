@@ -1,0 +1,75 @@
+databaseChangeLog:
+  - changeSet:
+      id: add-ai-enrich-rule
+      author: ValentinaP
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE bq_internal.rule DROP CONSTRAINT IF EXISTS rule_application_type_check;
+              ALTER TABLE bq_internal.rule ADD CONSTRAINT rule_application_type_check
+              CHECK (application_type IN ('FieldRule', 'SourceRule', 'PythonFunRule', 'AIFunRule', 'AIEnrichRule'));
+        - addColumn:
+            schemaName: bq_internal
+            tableName: rule
+            columns:
+              - column:
+                  name: target_column
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+        - createTable:
+            tableName: ai_enrich_rule
+            schemaName: bq_internal
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+        - createTable:
+            tableName: ai_enrich_rule_source_field
+            schemaName: bq_internal
+            columns:
+              - column:
+                  name: ai_enrich_rule_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+              - column:
+                  name: source_fields_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+
+        - addForeignKeyConstraint:
+            baseTableSchemaName: bq_internal
+            referencedTableSchemaName: bq_internal
+            baseTableName: ai_enrich_rule
+            baseColumnNames: id
+            referencedTableName: rule
+            referencedColumnNames: id
+            constraintName: fk_ai_enrich_rule_rule
+            onDelete: CASCADE
+
+        - addForeignKeyConstraint:
+            baseTableSchemaName: bq_internal
+            referencedTableSchemaName: bq_internal
+            baseTableName: ai_enrich_rule_source_field
+            baseColumnNames: ai_enrich_rule_id
+            referencedTableName: ai_enrich_rule
+            referencedColumnNames: id
+            constraintName: fk_ai_enrich_rule_source_field_rule
+            onDelete: CASCADE
+
+        - addForeignKeyConstraint:
+            baseTableSchemaName: bq_internal
+            referencedTableSchemaName: bq_internal
+            baseTableName: ai_enrich_rule_source_field
+            baseColumnNames: source_fields_id
+            referencedTableName: source_field
+            referencedColumnNames: id
+            constraintName: fk_ai_enrich_rule_source_field_source_field
+            onDelete: CASCADE

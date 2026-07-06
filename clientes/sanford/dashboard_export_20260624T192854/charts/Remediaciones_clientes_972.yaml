@@ -1,0 +1,49 @@
+slice_name: Remediaciones clientes
+description: null
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  datasource: 236__table
+  viz_type: table
+  slice_id: 972
+  query_mode: raw
+  groupby:
+  - id
+  - rule_id
+  - rule_name
+  - rule_description
+  - column_name
+  - source_table
+  - old_value
+  - new_value
+  temporal_columns_lookup: {}
+  metrics:
+  - count
+  all_columns:
+  - id
+  - rule_id
+  - rule_name
+  - rule_description
+  - column_name
+  - source_table
+  - old_value
+  - new_value
+  percent_metrics: []
+  adhoc_filters: []
+  order_by_cols: []
+  row_limit: '100000'
+  table_timestamp_format: smart_date
+  page_length: 20
+  allow_render_html: true
+  show_cell_bars: false
+  color_pn: false
+  conditional_formatting: []
+  extra_form_data: {}
+  dashboards:
+  - 49
+query_context: '{"datasource":{"id":236,"type":"table"},"force":false,"queries":[{"filters":[],"extras":{"having":"","where":""},"applied_time_extras":{},"columns":["id","rule_id","rule_name","rule_description","column_name","source_table","old_value","new_value"],"orderby":[],"annotation_layers":[],"row_limit":100000,"series_limit":0,"order_desc":true,"url_params":{},"custom_params":{},"custom_form_data":{},"post_processing":[],"time_offsets":[]}],"form_data":{"datasource":"236__table","viz_type":"table","slice_id":972,"query_mode":"raw","groupby":["id","rule_id","rule_name","rule_description","column_name","source_table","old_value","new_value"],"temporal_columns_lookup":{},"metrics":["count"],"all_columns":["id","rule_id","rule_name","rule_description","column_name","source_table","old_value","new_value"],"percent_metrics":[],"adhoc_filters":[],"order_by_cols":[],"row_limit":"100000","table_timestamp_format":"smart_date","page_length":20,"allow_render_html":true,"show_cell_bars":false,"color_pn":false,"conditional_formatting":[],"extra_form_data":{},"dashboards":[49],"force":false,"result_format":"json","result_type":"full","include_time":false},"result_format":"json","result_type":"full"}'
+cache_timeout: null
+uuid: 0d5c3452-908f-44c9-91e5-7e48b88b258b
+version: 1.0.0
+dataset_uuid: ab227486-b3c0-4664-b453-acfbaa595dd3

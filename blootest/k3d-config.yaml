@@ -1,0 +1,74 @@
+# =============================================================================
+# k3d Cluster Configuration — blooquality-test
+# =============================================================================
+# Creates a lightweight K3s-based Kubernetes cluster inside Docker that
+# closely simulates GKE networking and workload behavior.
+#
+# Topology: 1 server node + 1 agent node (2-node cluster)
+#   - Server: runs k8s control plane (api-server, scheduler, etcd-k3s)
+#   - Agent : runs workloads (Spark pods, API, Catalog, infra)
+#
+# Local registry (registry.localhost:5000) is created automatically by k3d
+# and pre-configured in every node's containerd config, so image pulls
+# from it work without any extra credentials.
+#
+# Port mapping (host → k3d LoadBalancer → Service NodePort):
+#   8081  → blooquality-api  REST
+#   9000  → blooquality-api  Prometheus metrics
+#   8082  → catalog          REST
+#   18080 → keycloak         HTTP
+#   4040  → Spark driver UI  (ephemeral, forwarded by port-forward.sh)
+#
+# Usage: k3d cluster create --config k3d-config.yaml
+# =============================================================================
+
+apiVersion: k3d.io/v1alpha5
+kind: Simple
+
+metadata:
+  name: blooquality-test
+
+# 1 server (control plane) + 1 agent (workloads)
+servers: 1
+agents: 1
+
+# Local image registry — k3d manages this container and wires it into k3s
+registries:
+  create:
+    name: registry.localhost
+    host: "0.0.0.0"
+    hostPort: "5000"
+
+# Port mappings: host_port:container_port → forwarded via k3d's load balancer
+ports:
+  - port: 8081:30081    # blooquality-api REST
+    nodeFilters:
+      - loadbalancer
+  - port: 9000:30900    # blooquality-api Prometheus metrics
+    nodeFilters:
+      - loadbalancer
+  - port: 8082:30082    # blooquality-catalog REST
+    nodeFilters:
+      - loadbalancer
+  - port: 18080:30180   # Keycloak HTTP
+    nodeFilters:
+      - loadbalancer
+
+options:
+  k3s:
+    extraArgs:
+      # Disable traefik — we use NodePort Services + k3d port mapping instead
+      # (avoids Istio/Ingress complexity for a pure dev/test environment)
+      - arg: --disable=traefik
+        nodeFilters:
+          - server:*
+      # Allow Spark pods to schedule on both nodes (no taints needed for test)
+      - arg: --kubelet-arg=max-pods=110
+        nodeFilters:
+          - agent:*
+          - server:*
+
+  # Increase k3d load-balancer timeout (Spark driver takes time to start)
+  k3d:
+    wait: true
+    timeout: "180s"

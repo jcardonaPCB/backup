@@ -1,0 +1,25 @@
+databaseChangeLog:
+  - include:
+      file: V1__initial_schema.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: V2__add_python_fun_rule.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: V3__add_ai_fun_rule.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: V4__sandbox_users_table.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: V5__token_system.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: V6__add_metrics_to_token_transactions.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: V7__add_ai_enrich_rule.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: V8__add_balance_warning_column.yaml
+      relativeToChangelogFile: true

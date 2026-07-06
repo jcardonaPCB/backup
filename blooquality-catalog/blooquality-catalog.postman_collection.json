@@ -1,0 +1,119 @@
+{
+  "info": {
+    "_postman_id": "blooquality-catalog-local-001",
+    "name": "blooquality-catalog LOCAL",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Operaciones",
+      "item": [
+        {
+          "name": "proceso_bloo",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"proceso_bloo\": true,\n  \"schema_name\": \"bq_catalog\"\n}",
+              "options": {"raw": {"language": "json"}}
+            },
+            "url": {"raw": "http://localhost:9090", "protocol": "http", "host": ["localhost"], "port": "9090"},
+            "description": "Auditoria completa del schema bq_catalog"
+          },
+          "response": []
+        },
+        {
+          "name": "generar_schema_completo",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"generar_schema_completo\": \"true\",\n  \"schema_name\": \"bq_catalog\"\n}",
+              "options": {"raw": {"language": "json"}}
+            },
+            "url": {"raw": "http://localhost:9090", "protocol": "http", "host": ["localhost"], "port": "9090"},
+            "description": "Snapshot inicial de todos los campos del schema bq_catalog"
+          },
+          "response": []
+        },
+        {
+          "name": "field_tracking",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"field_tracking\": true,\n  \"schema_name\": \"bq_catalog\",\n  \"table_name\": \"catalog_changes\"\n}",
+              "options": {"raw": {"language": "json"}}
+            },
+            "url": {"raw": "http://localhost:9090", "protocol": "http", "host": ["localhost"], "port": "9090"},
+            "description": "Detectar cambios de campos en la tabla catalog_changes"
+          },
+          "response": []
+        },
+        {
+          "name": "get_registry",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"get_registry\": true\n}",
+              "options": {"raw": {"language": "json"}}
+            },
+            "url": {"raw": "http://localhost:9090", "protocol": "http", "host": ["localhost"], "port": "9090"},
+            "description": "Listar todas las tablas importadas en table_registry"
+          },
+          "response": []
+        },
+        {
+          "name": "import_table (PostgreSQL example)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"import_table\": true,\n  \"source\": {\n    \"engine_type\": \"postgresql\",\n    \"host\": \"CHANGE_ME\",\n    \"port\": 5432,\n    \"database\": \"CHANGE_ME\",\n    \"schema_name\": \"public\",\n    \"username\": \"CHANGE_ME\",\n    \"password\": \"CHANGE_ME\"\n  },\n  \"source_table\": \"CHANGE_ME\",\n  \"target_table\": \"CHANGE_ME_imported\"\n}",
+              "options": {"raw": {"language": "json"}}
+            },
+            "url": {"raw": "http://localhost:9090", "protocol": "http", "host": ["localhost"], "port": "9090"},
+            "description": "Importar tabla de un PostgreSQL externo a bq_catalog"
+          },
+          "response": []
+        },
+        {
+          "name": "update_status",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"update_status\": true,\n  \"target_table\": \"CHANGE_ME_imported\",\n  \"status\": \"VIEWED\"\n}",
+              "options": {"raw": {"language": "json"}}
+            },
+            "url": {"raw": "http://localhost:9090", "protocol": "http", "host": ["localhost"], "port": "9090"},
+            "description": "Actualizar estado de tabla importada a VIEWED"
+          },
+          "response": []
+        },
+        {
+          "name": "read_table",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schema_name\": \"bq_catalog\",\n  \"table_name\": \"catalog_changes\"\n}",
+              "options": {"raw": {"language": "json"}}
+            },
+            "url": {"raw": "http://localhost:9090", "protocol": "http", "host": ["localhost"], "port": "9090"},
+            "description": "Leer muestra de 10 filas de catalog_changes"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

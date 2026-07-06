@@ -1,0 +1,9 @@
+# Local secrets — never commit
+.env.test
+
+# Generated kubeconfig fragments
+kubeconfig-*.yaml
+*.kubeconfig
+
+.claude
+

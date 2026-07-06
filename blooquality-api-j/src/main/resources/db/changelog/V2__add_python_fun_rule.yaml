@@ -1,0 +1,66 @@
+databaseChangeLog:
+  - changeSet:
+      id: add-python-fun-rule
+      author: Santiago Z
+      changes:
+        # dropChekConstraint and addCheckConstraint are liquibase pro features, manual sql is required
+        - sql:
+            sql: |
+              ALTER TABLE bq_internal.rule DROP CONSTRAINT IF EXISTS rule_application_type_check;
+              ALTER TABLE bq_internal.rule ADD CONSTRAINT rule_application_type_check 
+              CHECK (application_type IN ('FieldRule', 'SourceRule', 'PythonFunRule'));
+        - createTable:
+            tableName: python_fun_rule
+            schemaName: bq_internal
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+        - createTable:
+            tableName: python_fun_rule_source_field
+            schemaName: bq_internal
+            columns:
+              - column:
+                  name: python_fun_rule_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+              - column:
+                  name: source_fields_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+
+        - addForeignKeyConstraint:
+            baseTableSchemaName: bq_internal
+            referencedTableSchemaName: bq_internal
+            baseTableName: python_fun_rule
+            baseColumnNames: id
+            referencedTableName: rule
+            referencedColumnNames: id
+            constraintName: fk_python_fun_rule_rule
+            onDelete: CASCADE
+
+        - addForeignKeyConstraint:
+            baseTableSchemaName: bq_internal
+            referencedTableSchemaName: bq_internal
+            baseTableName: python_fun_rule_source_field
+            baseColumnNames: python_fun_rule_id
+            referencedTableName: python_fun_rule
+            referencedColumnNames: id
+            constraintName: fk_python_fun_rule_source_field_rule
+            onDelete: CASCADE
+        - addForeignKeyConstraint:
+            baseTableSchemaName: bq_internal
+            referencedTableSchemaName: bq_internal
+            baseTableName: python_fun_rule_source_field
+            baseColumnNames: source_fields_id
+            referencedTableName: source_field
+            referencedColumnNames: id
+            constraintName: fk_python_fun_rule_source_field_source_field
+            onDelete: CASCADE

@@ -1,0 +1,126 @@
+# =============================================================================
+# Helm values — blooquality-api  (test environment override)
+# Chart: ../blooquality-api-j/chart
+#
+# Install:
+#   helm install blooquality-api ../blooquality-api-j/chart \
+#     -f values-test/api-values-test.yaml \
+#     -n bloo-test
+#
+# This file overrides the chart's defaults for the bloo-test k3d cluster.
+# Key differences from bloo-gitops/services/blooquality-api/values-dev.yaml:
+#   - image: local registry (registry.localhost:5000) instead of GCR
+#   - No Workload Identity (gcpServiceAccount annotation is kept but unused)
+#   - Istio: all disabled (no mTLS, no circuit breaker in test)
+#   - OIDC: Keycloak inside cluster (http://keycloak.bloo-test.svc:18080)
+#   - etcd:  local bitnami etcd (http://etcd.bloo-test.svc:2379)
+#   - JDBC:  local bitnami postgresql (jdbc:postgresql://postgresql.bloo-test.svc:5432/blooquality)
+#   - Spark job images: local registry
+#   - GCP vars: set from .env.test via setup.sh --set flags
+# =============================================================================
+
+replicaCount: 1
+
+image:
+  # setup.sh injects: --set image.name=registry.localhost:5000/blooquality-api
+  #                   --set image.tag=test
+  name: registry.localhost:5000/blooquality-api
+  tag: test
+  pullPolicy: IfNotPresent
+
+resources:
+  requests:
+    cpu: 200m
+    memory: 512Mi
+  limits:
+    cpu: 1000m
+    memory: 2Gi
+
+serviceAccount:
+  name: blooquality-api
+  # Annotation kept for compatibility with chart template, but Workload Identity
+  # is NOT active in k3d. GCP access uses the gcp-sa-key Secret instead.
+  gcpServiceAccount: blooquality-api@bloodev-proci.iam.gserviceaccount.com
+
+autoscaling:
+  enabled: false
+
+# SparkApplication CRDs are submitted to bloo-test (same namespace for simplicity)
+# The chart's role.yaml creates Role + RoleBinding in this namespace
+sparkjobs:
+  namespace: bloo-test
+
+configMap:
+  name: blooquality-api-config
+  values:
+    # ── OIDC (Keycloak inside cluster) ──────────────────────────────────────
+    QUARKUS_OIDC_AUTH_SERVER_URL: "http://keycloak.bloo-test.svc.cluster.local:18080/realms/BlooDev"
+    QUARKUS_OIDC_CLIENT_ID: "blooquality"
+
+    # ── PostgreSQL (bitnami postgresql inside cluster) ───────────────────────
+    # Password injected as a separate Secret (gcp-env Secret) to keep it out of
+    # ConfigMap. The setup.sh creates an api-db-secret and patches the deployment.
+    QUARKUS_DATASOURCE_DB_KIND: "postgresql"
+    # Postgres 17 runs outside k3d; host.k3d.internal resolves to the Docker host
+    QUARKUS_DATASOURCE_JDBC_URL: "jdbc:postgresql://host.k3d.internal:5432/blooquality"
+    QUARKUS_DATASOURCE_USERNAME: "blooquality"
+    # QUARKUS_DATASOURCE_PASSWORD is injected via Secret by setup.sh
+
+    # ── etcd (bitnami etcd inside cluster) ──────────────────────────────────
+    ETCD_HOST: "http://etcd.bloo-test.svc.cluster.local:2379"
+    ETCD_USER: ""
+    ETCD_PASS: ""
+
+    # ── Rule-maker service (catalog inside cluster) ──────────────────────────
+    QUARKUS_REST_CLIENT__BLOOQUALITY_RULEMAKER__URL: "http://catalog.bloo-test.svc.cluster.local:8080"
+
+    # ── Spark job images (local registry) ───────────────────────────────────
+    JOBS_PROFILING_IMAGE: "registry.localhost:5000/blooquality-profiling"
+    JOBS_PROFILING_TAG: "test"
+    JOBS_DIAGNOSIS_IMAGE: "registry.localhost:5000/blooquality-diagnosis"
+    JOBS_DIAGNOSIS_TAG: "test"
+    JOBS_REMEDIATION_IMAGE: "registry.localhost:5000/blooquality-remediation"
+    JOBS_REMEDIATION_TAG: "test"
+    JOBS_USE_YUNIKORN: "false"
+    JOBS_NAMESPACE: "bloo-test"
+    # JOBS_DB_IAM_USER set below (under GCP section) for test env clarity
+
+    # ── GCP (real credentials — values injected from .env.test by setup.sh) ─
+    # These placeholders are overridden by setup.sh with:
+    #   helm upgrade --set configMap.values.GCP_PROJECT=$GCP_PROJECT ...
+    GCP_PROJECT: "bloodev-proci"
+    GCP_REGION: "us-east1"
+    GCP_CLUSTER_NAME: "bloo-test"
+    GCP_BUCKET: "internal-infrab"
+    # GCP_IAMUSER injected by setup.sh: --set configMap.values.GCP_IAMUSER=$GCP_IAMUSER
+    GCP_IAMUSER: "blooquality-api@bloodev-proci.iam"
+
+    # ── Spark DB auth ───────────────────────────────────────────────────────
+    # In GKE: IAM auth to Cloud SQL via bloospark@bloodev-proci.iam
+    # In bloo-test: local postgres:17 uses password auth — JOBS_DB_IAM_USER is empty
+    # Value injected by setup.sh: --set configMap.values.JOBS_DB_IAM_USER=$JOBS_DB_IAM_USER
+    JOBS_DB_IAM_USER: ""
+
+    # ── Sandbox JWT (dev tokens without full OIDC flow) ─────────────────────
+    # SANDBOX_JWT_SECRET injected via Secret by setup.sh (not here — sensitive)
+    SANDBOX_JWT_EXPIRATION_HOURS: "8"
+
+# ── Istio: all disabled for test environment ──────────────────────────────────
+istio:
+  destinationRule:
+    enabled: false
+  virtualService:
+    enabled: false
+  authorizationPolicy:
+    enabled: false
+
+# ── Service: ClusterIP (unchanged from production)  ───────────────────────────
+# Host access is provided by manifests/api-nodeport-service.yaml (separate
+# NodePort service with explicit nodePort values matching k3d-config.yaml),
+# applied by setup.sh after helm install.
+service:
+  type: ClusterIP
+  port: 8080
+  targetPort: 8080
+  metricsPort: 9000
+  metricsTargetPort: 9000

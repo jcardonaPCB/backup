@@ -1,0 +1,22 @@
+gcloud container clusters list
+
+gcloud container clusters get-credentials CLUSTER_NAME --zone ZONE
+
+kubectl config current-context
+
+kubectl get nodes
+
+#bloodev
+NAME     LOCATION    MASTER_VERSION      MASTER_IP                                                                  MACHINE_TYPE    NODE_VERSION        NUM_NODES  STATUS   STACK_TYPE
+bloodev  us-east1-b  1.35.3-gke.1389000  gke-f6697847d99f488aa9fb7d16ba60a6bfc8b8-491988234394.us-east1-b.gke.goog  n2d-standard-2  1.35.3-gke.1389000  4          RUNNING  IPV4
+
+
+#blooprod
+NAME       LOCATION    MASTER_VERSION      MASTER_IP                                                                  MACHINE_TYPE    NODE_VERSION        NUM_NODES  STATUS   STACK_TYPE
+bloo-prod  us-east1-b  1.35.3-gke.1389000  gke-6e160a1e11b8464fa45f50e8bde8c42c0515-218643315630.us-east1-b.gke.goog  n2d-standard-2  1.35.3-gke.1389000  4          RUNNING  IPV4
+
+#namespaces
+kubectl get svc -A | grep -i prometheus
+
+#port forward
+kubectl port-forward svc/<service-name> -n <namespace> 9090

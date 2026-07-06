@@ -1,0 +1,78 @@
+slice_name: Remediaciones Proveedores
+description: null
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  datasource: 219__table
+  viz_type: table
+  slice_id: 918
+  query_mode: raw
+  groupby: []
+  temporal_columns_lookup:
+    _remediation_timestamp: true
+  all_columns:
+  - _remediation_timestamp
+  - cabecera_party_name1
+  - cabecera_corporate_website
+  - cabecera_tax_classification_code
+  - cabecera_rep_registration_number
+  - cabecera_territory_short_name
+  - cabecera_supplier_tax_payer_id
+  - site_bu_name
+  - site_supplier_notif_method
+  - site_email_address
+  - site_invoice_currency_code
+  - site_payment_currency_code
+  - site_payment_terms
+  - site_bancos_country
+  - site_bancos_masked_account_num
+  - site_bancos_bank_name
+  - site_bancos_currency_code
+  - site_bancos_bank_account_name
+  - site_bancos_delivery_method
+  - site_bancos_remit_advice_email
+  - direcciones_country
+  - direcciones_address1
+  - direcciones_city
+  - direcciones_postal_code
+  - direcciones_phone_number
+  - direcciones_email_address
+  - direcciones_document_type
+  - direcciones_soporte_nof
+  - contactos_person_first_name
+  - contactos_person_middle_name
+  - contactos_person_last_name
+  - contactos_job_title
+  - contactos_administrative_contact
+  - contactos_phone_number
+  - contactos_email_address
+  - contactos_flag_cert_retenc
+  - subsidiary_id
+  - id
+  - _remediation_run_id
+  percent_metrics: []
+  adhoc_filters:
+  - clause: WHERE
+    comparator: No filter
+    expressionType: SIMPLE
+    operator: TEMPORAL_RANGE
+    subject: _remediation_timestamp
+  order_by_cols: []
+  row_limit: 1000
+  table_timestamp_format: smart_date
+  include_search: true
+  allow_render_html: false
+  show_cell_bars: false
+  color_pn: false
+  conditional_formatting: []
+  extra_form_data: {}
+  dashboards:
+  - 49
+query_context: '{"datasource":{"id":219,"type":"table"},"force":false,"queries":[{"filters":[{"col":"_remediation_timestamp","op":"TEMPORAL_RANGE","val":"No
+  filter"}],"extras":{"having":"","where":""},"applied_time_extras":{},"columns":["_remediation_timestamp","cabecera_party_name1","cabecera_corporate_website","cabecera_tax_classification_code","cabecera_rep_registration_number","cabecera_territory_short_name","cabecera_supplier_tax_payer_id","site_bu_name","site_supplier_notif_method","site_email_address","site_invoice_currency_code","site_payment_currency_code","site_payment_terms","site_bancos_country","site_bancos_masked_account_num","site_bancos_bank_name","site_bancos_currency_code","site_bancos_bank_account_name","site_bancos_delivery_method","site_bancos_remit_advice_email","direcciones_country","direcciones_address1","direcciones_city","direcciones_postal_code","direcciones_phone_number","direcciones_email_address","direcciones_document_type","direcciones_soporte_nof","contactos_person_first_name","contactos_person_middle_name","contactos_person_last_name","contactos_job_title","contactos_administrative_contact","contactos_phone_number","contactos_email_address","contactos_flag_cert_retenc","subsidiary_id","id","_remediation_run_id"],"orderby":[],"annotation_layers":[],"row_limit":1000,"series_limit":0,"order_desc":true,"url_params":{},"custom_params":{},"custom_form_data":{},"post_processing":[],"time_offsets":[]}],"form_data":{"datasource":"219__table","viz_type":"table","slice_id":918,"query_mode":"raw","groupby":[],"temporal_columns_lookup":{"_remediation_timestamp":true},"all_columns":["_remediation_timestamp","cabecera_party_name1","cabecera_corporate_website","cabecera_tax_classification_code","cabecera_rep_registration_number","cabecera_territory_short_name","cabecera_supplier_tax_payer_id","site_bu_name","site_supplier_notif_method","site_email_address","site_invoice_currency_code","site_payment_currency_code","site_payment_terms","site_bancos_country","site_bancos_masked_account_num","site_bancos_bank_name","site_bancos_currency_code","site_bancos_bank_account_name","site_bancos_delivery_method","site_bancos_remit_advice_email","direcciones_country","direcciones_address1","direcciones_city","direcciones_postal_code","direcciones_phone_number","direcciones_email_address","direcciones_document_type","direcciones_soporte_nof","contactos_person_first_name","contactos_person_middle_name","contactos_person_last_name","contactos_job_title","contactos_administrative_contact","contactos_phone_number","contactos_email_address","contactos_flag_cert_retenc","subsidiary_id","id","_remediation_run_id"],"percent_metrics":[],"adhoc_filters":[{"clause":"WHERE","comparator":"No
+  filter","expressionType":"SIMPLE","operator":"TEMPORAL_RANGE","subject":"_remediation_timestamp"}],"order_by_cols":[],"row_limit":1000,"table_timestamp_format":"smart_date","include_search":true,"allow_render_html":false,"show_cell_bars":false,"color_pn":false,"conditional_formatting":[],"extra_form_data":{},"dashboards":[49],"force":false,"result_format":"json","result_type":"full","include_time":false},"result_format":"json","result_type":"full"}'
+cache_timeout: null
+uuid: 75ad983f-e591-4ffb-84f7-04ff362555c0
+version: 1.0.0
+dataset_uuid: 0604c92b-75a2-4cf7-9db7-3331006dffb3

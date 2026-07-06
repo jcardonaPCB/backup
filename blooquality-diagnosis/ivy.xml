@@ -1,0 +1,8 @@
+<ivy-module version="2.0">
+  <info organisation="local" module="spark-gcp-deps"/>
+  <dependencies>
+    <dependency org="com.google.cloud.sql" name="postgres-socket-factory" rev="1.27.0" transitive="true"/>
+    <dependency org="org.postgresql" name="postgresql" rev="42.7.7"/>
+    <dependency org="commons-logging" name="commons-logging" rev="1.3.5"/>
+  </dependencies>
+</ivy-module>

@@ -1,0 +1,46 @@
+slice_name: Resumen mensual
+description: Saldo de apertura y cierre por mes, con movimiento neto y variación %. Reemplaza a 'KPIs mensuales' (que estaba congelado a enero 2026 por fechas fijas en el SQL).
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  query_mode: aggregate
+  groupby:
+  - Mes
+  metrics:
+  - saldo_inicio_mes
+  - saldo_fin_mes
+  - movimiento_neto
+  - variacion_pct_mes
+  all_columns: []
+  percent_metrics: []
+  adhoc_filters:
+  - expressionType: SIMPLE
+    subject: Fecha
+    operator: TEMPORAL_RANGE
+    comparator: No filter
+    clause: WHERE
+    sqlExpression: null
+    isExtra: false
+    isNew: false
+    datasourceWarning: false
+    filterOptionName: filter_fecha_tr
+  order_desc: true
+  server_page_length: 10
+  row_limit: 200
+  table_timestamp_format: '%d-%m-%Y'
+  show_cell_bars: true
+  color_pn: true
+  comparison_type: values
+  conditional_formatting: []
+  column_config:
+    Mes:
+      d3TimeFormat: '%m-%Y'
+  datasource: 0__table
+  viz_type: table
+  extra_form_data: {}
+query_context: null
+cache_timeout: null
+uuid: cecd1e05-5cb8-5f46-a6ba-224be2e57487
+version: 1.0.0
+dataset_uuid: 34acd1f4-faf5-58f4-b984-4c4edb9dc521

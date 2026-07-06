@@ -1,0 +1,59 @@
+slice_name: Detalle de saldos y movimientos
+description: Registro cuenta×día que soporta todos los KPIs. Es_reportado=0 indica saldo arrastrado (la cuenta no reportó ese día). Exportable a CSV/Excel.
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  query_mode: raw
+  all_columns:
+  - Fecha
+  - Proyecto
+  - Etapa
+  - Cuenta
+  - Numero_cuenta
+  - Entidad_financiera
+  - Tipo_cuenta
+  - Origen
+  - Es_preventa
+  - Saldo_inicial
+  - Movimiento
+  - Saldo_final
+  - Es_reportado
+  - nombre_archivo
+  - observaciones
+  order_by_cols:
+  - '["Fecha", false]'
+  adhoc_filters:
+  - expressionType: SIMPLE
+    subject: Fecha
+    operator: TEMPORAL_RANGE
+    comparator: No filter
+    clause: WHERE
+    sqlExpression: null
+    isExtra: false
+    isNew: false
+    datasourceWarning: false
+    filterOptionName: filter_fecha_tr
+  row_limit: 100000
+  server_pagination: true
+  server_page_length: 25
+  table_timestamp_format: '%d-%m-%Y'
+  show_cell_bars: false
+  color_pn: true
+  include_search: true
+  allow_download: true
+  column_config:
+    Saldo_inicial:
+      d3NumberFormat: $,.2f
+    Movimiento:
+      d3NumberFormat: +$,.2f
+    Saldo_final:
+      d3NumberFormat: $,.2f
+  datasource: 0__table
+  viz_type: table
+  extra_form_data: {}
+query_context: null
+cache_timeout: null
+uuid: 74ca4a16-d286-5142-9565-393dc65bc05e
+version: 1.0.0
+dataset_uuid: 34acd1f4-faf5-58f4-b984-4c4edb9dc521

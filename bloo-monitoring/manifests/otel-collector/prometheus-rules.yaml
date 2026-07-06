@@ -1,0 +1,67 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: bloo-cost-estimation
+  namespace: bq-monitoring
+  labels:
+    app: bloo-monitoring
+    component: cost-estimation
+spec:
+  groups:
+    - name: bloo_cost_estimation
+      # Evaluates every 15 seconds to match kubeletstats collection_interval
+      interval: 15s
+      rules:
+        # Instantaneous cost rate per pod in USD/second
+        - record: bloo:pod:cpu_cost_usd_rate
+          expr: |
+            bloo_pod_cpu_usage * 0.000011
+          labels:
+            cost_dimension: cpu
+
+        - record: bloo:pod:ram_cost_usd_rate
+          expr: |
+            bloo_pod_memory_working_set_bytes / 1073741824 * 0.0000025
+          labels:
+            cost_dimension: ram
+
+        # Cumulative cost per tenant+job_type over a rolling 10-minute window.
+        # Use this in dashboards to track per-job running cost in near-real-time.
+        - record: bloo:job:estimated_cost_usd_10m
+          expr: |
+            sum by (bloo_tenant_id, bloo_job_type, spark_app_selector) (
+              increase(bloo:pod:cpu_cost_usd_rate[10m]) +
+              increase(bloo:pod:ram_cost_usd_rate[10m])
+            )
+
+        # Executor-only cost (pods with spark.role=executor)
+        - record: bloo:job:executor_cost_usd_10m
+          expr: |
+            sum by (bloo_tenant_id, bloo_job_type, spark_app_selector) (
+              (increase(bloo:pod:cpu_cost_usd_rate[10m]) + increase(bloo:pod:ram_cost_usd_rate[10m]))
+              * on(pod) group_left() (bloo_pod_spark_role == "executor")
+            )
+
+    - name: bloo_job_slos
+      interval: 30s
+      rules:
+        # Alert if any Spark job has been running for more than 2 hours
+        - alert: BlooJobRunningTooLong
+          expr: |
+            (time() - kube_job_status_start_time{namespace="bloo-spark"}) > 7200
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Spark job {{ $labels.job_name }} has been running for >2h"
+            description: "Job {{ $labels.job_name }} in namespace {{ $labels.namespace }} started at {{ $value | humanizeTimestamp }} and has exceeded the 2-hour SLO."
+
+        # Alert if monthly token balance for any tenant drops below 10%
+        - alert: BlooTokenBalanceCritical
+          expr: |
+            (bloo_tokens_remaining / bloo_tokens_allocated) < 0.10
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Tenant {{ $labels.tenant_id }} has <10% tokens remaining"

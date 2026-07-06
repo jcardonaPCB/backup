@@ -1,0 +1,102 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-spark-tokens-table
+      author: Copilot
+      changes:
+        - createTable:
+            schemaName: bq_internal
+            tableName: spark_tokens
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: balance
+                  type: decimal(18,4)
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+              - column:
+                  name: version
+                  type: bigint
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+      rollback:
+        - dropTable:
+            schemaName: bq_internal
+            tableName: spark_tokens
+
+  - changeSet:
+      id: create-token-transactions-table
+      author: Copilot
+      changes:
+        - createTable:
+            schemaName: bq_internal
+            tableName: token_transactions
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: job_name
+                  type: varchar(255)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: job_type
+                  type: varchar(50)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: transaction_type
+                  type: varchar(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: amount
+                  type: decimal(18,4)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: balance_after
+                  type: decimal(18,4)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: text
+                  constraints:
+                    nullable: true
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  defaultValueComputed: now()
+                  constraints:
+                    nullable: false
+        - sql:
+            sql: |
+              CREATE INDEX IF NOT EXISTS idx_token_transactions_created
+              ON bq_internal.token_transactions(created_at DESC);
+      rollback:
+        - dropTable:
+            schemaName: bq_internal
+            tableName: token_transactions

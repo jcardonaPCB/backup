@@ -1,0 +1,112 @@
+table_name: ospinas_delta_saldos
+main_dttm_col: Fecha
+description: null
+default_endpoint: null
+offset: 0
+cache_timeout: null
+catalog: ospinas-datalake
+schema: saldos_mov
+sql: "SELECT \r\n  Fecha_inicio,\r\n  Fecha_fin,\r\n  Saldo_inicial,\r\n  Saldo_final,\r\
+  \n  Delta_saldo,\r\n  Delta_porcentual\r\nFROM `saldos_mov.delta_saldos`(\r\n  '{{\
+  \ filter_values('fecha_inicio')[0] if filter_values('fecha_inicio')|length > 0 else\
+  \ \"0\" }}',\r\n  '{{ filter_values('fecha_fin')[0] if filter_values('fecha_fin')|length\
+  \ > 0 else \"0\" }}'\r\n)"
+params: null
+template_params: ''
+filter_select_enabled: true
+fetch_values_predicate: null
+extra: null
+normalize_columns: true
+always_filter_main_dttm: true
+uuid: 91dc688b-da94-4751-85a0-38bc0388b931
+metrics:
+- metric_name: count
+  verbose_name: COUNT(*)
+  metric_type: count
+  expression: COUNT(*)
+  description: null
+  d3format: null
+  currency: null
+  extra:
+    warning_markdown: ''
+  warning_text: null
+columns:
+- column_name: Delta_saldo
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: FLOAT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: ''
+  description: null
+  python_date_format: null
+  extra:
+    warning_markdown: null
+- column_name: Fecha_inicio
+  verbose_name: null
+  is_dttm: true
+  is_active: true
+  type: DATETIME
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra:
+    warning_markdown: null
+- column_name: Fecha_fin
+  verbose_name: null
+  is_dttm: true
+  is_active: true
+  type: DATETIME
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra:
+    warning_markdown: null
+- column_name: Saldo_inicial
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: FLOAT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra:
+    warning_markdown: null
+- column_name: Saldo_final
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: FLOAT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra:
+    warning_markdown: null
+- column_name: Delta_porcentual
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: FLOAT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: {}
+version: 1.0.0
+database_uuid: 604e0bcb-d19e-4217-bdd2-249e6adb0b60

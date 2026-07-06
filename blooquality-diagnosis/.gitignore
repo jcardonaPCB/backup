@@ -1,0 +1,26 @@
+# Dentro de librerias, ignorar __pycache__ y archivos compilados
+__pycache__/
+*.pyc
+*.pyo
+
+# Ignorar VSCode, artifacts, jar y demás directorios no deseados
+.vscode/
+artifacts/
+etcd/
+*.jar
+.env
+.venv
+venv/
+
+*.json
+
+.idea
+.python-version
+
+etcd_put.py
+rls.ts
+.claude/
+for_me.txt
+blooprod_dmemo_bq_internal_schemas.sql
+PROMPT_IMPLEMENTAR_AI_REMEDIACION.md
+manual_udf.py

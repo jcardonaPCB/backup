@@ -1,0 +1,106 @@
+slice_name: Remediaciones por regla (cant)
+description: null
+certified_by: null
+certification_details: null
+viz_type: echarts_timeseries_bar
+params:
+  datasource: 238__table
+  viz_type: echarts_timeseries_bar
+  slice_id: 598
+  x_axis: nombre_regla
+  x_axis_sort_series: name
+  x_axis_sort_series_ascending: true
+  metrics:
+  - expressionType: SIMPLE
+    column:
+      advanced_data_type: null
+      changed_on: '2026-06-24T18:59:35.865878'
+      column_name: campos_exitosos
+      created_on: '2026-06-24T18:59:35.865876'
+      description: null
+      expression: null
+      extra: null
+      filterable: true
+      groupby: true
+      id: 10328
+      is_active: true
+      is_dttm: false
+      python_date_format: null
+      type: INTEGER
+      type_generic: 0
+      uuid: c2a7c171-eabf-4309-b67c-4424bbe91475
+      verbose_name: null
+    aggregate: SUM
+    sqlExpression: null
+    datasourceWarning: false
+    hasCustomLabel: false
+    label: SUM(campos_exitosos)
+    optionName: metric_nyq8hau1jcp_wp9entlxo5
+  groupby:
+  - Filial
+  contributionMode: null
+  adhoc_filters:
+  - expressionType: SIMPLE
+    subject: Fecha_remediacion
+    operator: TEMPORAL_RANGE
+    comparator: No filter
+    clause: WHERE
+    sqlExpression: null
+    isExtra: false
+    isNew: false
+    datasourceWarning: false
+    filterOptionName: filter_k2exa3dqtwp_77v10q9hgru
+  - expressionType: SIMPLE
+    subject: subsidiary_id
+    operator: IS NOT NULL
+    operatorId: IS_NOT_NULL
+    clause: WHERE
+    sqlExpression: null
+    isExtra: false
+    isNew: false
+    datasourceWarning: false
+    filterOptionName: filter_389d79ice9h_9eawz0cthfh
+  limit: 10
+  row_limit: '100000'
+  truncate_metric: true
+  show_empty_columns: true
+  annotation_layers: []
+  orientation: horizontal
+  x_axis_title: ''
+  x_axis_title_margin: 15
+  y_axis_title: ''
+  y_axis_title_margin: 30
+  y_axis_title_position: Left
+  sort_series_type: sum
+  color_scheme: presetColors
+  time_shift_color: true
+  show_value: true
+  stack: Stack
+  only_total: true
+  show_legend: true
+  legendType: scroll
+  legendOrientation: top
+  x_axis_time_format: smart_date
+  y_axis_format: ',d'
+  currency_format: {}
+  logAxis: false
+  minorSplitLine: false
+  truncateYAxis: false
+  y_axis_bounds:
+  - null
+  - null
+  truncateXAxis: false
+  rich_tooltip: false
+  showTooltipTotal: true
+  tooltipTimeFormat: smart_date
+  extra_form_data: {}
+  dashboards:
+  - 49
+query_context: '{"datasource":{"id":238,"type":"table"},"force":false,"queries":[{"filters":[{"col":"Fecha_remediacion","op":"TEMPORAL_RANGE","val":"No
+  filter"},{"col":"subsidiary_id","op":"IS NOT NULL"}],"extras":{"having":"","where":""},"applied_time_extras":{},"columns":[{"columnType":"BASE_AXIS","sqlExpression":"nombre_regla","label":"nombre_regla","expressionType":"SQL"},"Filial"],"metrics":[{"expressionType":"SIMPLE","column":{"advanced_data_type":null,"changed_on":"2026-06-24T18:59:35.865878","column_name":"campos_exitosos","created_on":"2026-06-24T18:59:35.865876","description":null,"expression":null,"extra":null,"filterable":true,"groupby":true,"id":10328,"is_active":true,"is_dttm":false,"python_date_format":null,"type":"INTEGER","type_generic":0,"uuid":"c2a7c171-eabf-4309-b67c-4424bbe91475","verbose_name":null},"aggregate":"SUM","sqlExpression":null,"datasourceWarning":false,"hasCustomLabel":false,"label":"SUM(campos_exitosos)","optionName":"metric_nyq8hau1jcp_wp9entlxo5"}],"orderby":[[{"expressionType":"SIMPLE","column":{"advanced_data_type":null,"changed_on":"2026-06-24T18:59:35.865878","column_name":"campos_exitosos","created_on":"2026-06-24T18:59:35.865876","description":null,"expression":null,"extra":null,"filterable":true,"groupby":true,"id":10328,"is_active":true,"is_dttm":false,"python_date_format":null,"type":"INTEGER","type_generic":0,"uuid":"c2a7c171-eabf-4309-b67c-4424bbe91475","verbose_name":null},"aggregate":"SUM","sqlExpression":null,"datasourceWarning":false,"hasCustomLabel":false,"label":"SUM(campos_exitosos)","optionName":"metric_nyq8hau1jcp_wp9entlxo5"},false]],"annotation_layers":[],"row_limit":100000,"series_columns":["Filial"],"series_limit":0,"order_desc":true,"url_params":{},"custom_params":{},"custom_form_data":{},"time_offsets":[],"post_processing":[{"operation":"pivot","options":{"index":["nombre_regla"],"columns":["Filial"],"aggregates":{"SUM(campos_exitosos)":{"operator":"mean"}},"drop_missing_columns":false}},{"operation":"rename","options":{"columns":{"SUM(campos_exitosos)":null},"level":0,"inplace":true}},{"operation":"flatten"}]}],"form_data":{"datasource":"238__table","viz_type":"echarts_timeseries_bar","slice_id":598,"x_axis":"nombre_regla","x_axis_sort_series":"name","x_axis_sort_series_ascending":true,"metrics":[{"expressionType":"SIMPLE","column":{"advanced_data_type":null,"changed_on":"2026-06-24T18:59:35.865878","column_name":"campos_exitosos","created_on":"2026-06-24T18:59:35.865876","description":null,"expression":null,"extra":null,"filterable":true,"groupby":true,"id":10328,"is_active":true,"is_dttm":false,"python_date_format":null,"type":"INTEGER","type_generic":0,"uuid":"c2a7c171-eabf-4309-b67c-4424bbe91475","verbose_name":null},"aggregate":"SUM","sqlExpression":null,"datasourceWarning":false,"hasCustomLabel":false,"label":"SUM(campos_exitosos)","optionName":"metric_nyq8hau1jcp_wp9entlxo5"}],"groupby":["Filial"],"contributionMode":null,"adhoc_filters":[{"expressionType":"SIMPLE","subject":"Fecha_remediacion","operator":"TEMPORAL_RANGE","comparator":"No
+  filter","clause":"WHERE","sqlExpression":null,"isExtra":false,"isNew":false,"datasourceWarning":false,"filterOptionName":"filter_k2exa3dqtwp_77v10q9hgru"},{"expressionType":"SIMPLE","subject":"subsidiary_id","operator":"IS
+  NOT NULL","operatorId":"IS_NOT_NULL","clause":"WHERE","sqlExpression":null,"isExtra":false,"isNew":false,"datasourceWarning":false,"filterOptionName":"filter_389d79ice9h_9eawz0cthfh"}],"row_limit":"100000","truncate_metric":true,"show_empty_columns":true,"annotation_layers":[],"orientation":"horizontal","x_axis_title":"","x_axis_title_margin":15,"y_axis_title":"","y_axis_title_margin":30,"y_axis_title_position":"Left","sort_series_type":"sum","color_scheme":"supersetColors","time_shift_color":true,"show_value":true,"stack":"Stack","only_total":true,"show_legend":true,"legendType":"scroll","legendOrientation":"top","x_axis_time_format":"smart_date","y_axis_format":",d","currency_format":{},"logAxis":false,"minorSplitLine":false,"truncateYAxis":false,"y_axis_bounds":[null,null],"truncateXAxis":false,"rich_tooltip":false,"showTooltipTotal":true,"tooltipTimeFormat":"smart_date","extra_form_data":{},"dashboards":[49],"force":false,"result_format":"json","result_type":"full"},"result_format":"json","result_type":"full"}'
+cache_timeout: null
+uuid: 6efe6884-7386-4923-a02d-a28c531f2926
+version: 1.0.0
+dataset_uuid: aebd1b8e-1953-4280-b877-73c4810ef2ca

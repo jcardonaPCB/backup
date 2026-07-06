@@ -1,0 +1,105 @@
+# =============================================================================
+# etcd standalone deployment — uses official quay.io/coreos/etcd image
+# Replaces bitnami/etcd Helm chart (bitnami images removed from Docker Hub).
+#
+# Exposes:
+#   ClusterIP etcd:2379 — used by blooquality-api and Spark jobs
+#
+# Auth: disabled for test environment simplicity.
+# Data: stored in an emptyDir (ephemeral, wiped on pod restart).
+#       Change to a PVC for persistent test data.
+# =============================================================================
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: etcd
+  namespace: bloo-test
+
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: etcd
+  namespace: bloo-test
+  labels:
+    app: etcd
+    app.kubernetes.io/name: etcd
+    app.kubernetes.io/part-of: blooquality
+spec:
+  serviceName: etcd
+  replicas: 1
+  selector:
+    matchLabels:
+      app: etcd
+  template:
+    metadata:
+      labels:
+        app: etcd
+        app.kubernetes.io/name: etcd
+    spec:
+      serviceAccountName: etcd
+      containers:
+        - name: etcd
+          image: quay.io/coreos/etcd:v3.5.17
+          imagePullPolicy: IfNotPresent
+          command:
+            - /usr/local/bin/etcd
+          args:
+            - --data-dir=/etcd-data
+            - --name=etcd-0
+            - --initial-advertise-peer-urls=http://0.0.0.0:2380
+            - --listen-peer-urls=http://0.0.0.0:2380
+            - --advertise-client-urls=http://0.0.0.0:2379
+            - --listen-client-urls=http://0.0.0.0:2379
+            - --initial-cluster=etcd-0=http://0.0.0.0:2380
+            - --initial-cluster-state=new
+          ports:
+            - containerPort: 2379
+              name: client
+            - containerPort: 2380
+              name: peer
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 200m
+              memory: 256Mi
+          volumeMounts:
+            - name: etcd-data
+              mountPath: /etcd-data
+          readinessProbe:
+            exec:
+              command:
+                - /usr/local/bin/etcdctl
+                - endpoint
+                - health
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            failureThreshold: 5
+          env:
+            - name: ETCDCTL_API
+              value: "3"
+      volumes:
+        - name: etcd-data
+          emptyDir: {}
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: etcd
+  namespace: bloo-test
+  labels:
+    app: etcd
+    app.kubernetes.io/name: etcd
+spec:
+  selector:
+    app: etcd
+  ports:
+    - name: client
+      port: 2379
+      targetPort: 2379
+    - name: peer
+      port: 2380
+      targetPort: 2380

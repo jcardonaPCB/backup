@@ -1,0 +1,41 @@
+slice_name: Remediaciones proveedores
+description: null
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  datasource: 237__table
+  viz_type: table
+  slice_id: 920
+  query_mode: raw
+  groupby: []
+  temporal_columns_lookup: {}
+  all_columns:
+  - id
+  - rule_id
+  - rule_name
+  - rule_description
+  - column_name
+  - source_table
+  - old_value
+  - new_value
+  percent_metrics: []
+  adhoc_filters: []
+  order_by_cols: []
+  row_limit: '100000'
+  table_timestamp_format: smart_date
+  page_length: 20
+  include_search: true
+  allow_render_html: false
+  show_cell_bars: false
+  color_pn: false
+  comparison_color_scheme: Green
+  conditional_formatting: []
+  extra_form_data: {}
+  dashboards:
+  - 49
+query_context: '{"datasource":{"id":237,"type":"table"},"force":false,"queries":[{"filters":[],"extras":{"having":"","where":""},"applied_time_extras":{},"columns":["id","rule_id","rule_name","rule_description","column_name","source_table","old_value","new_value"],"orderby":[],"annotation_layers":[],"row_limit":100000,"series_limit":0,"order_desc":true,"url_params":{},"custom_params":{},"custom_form_data":{},"post_processing":[],"time_offsets":[]}],"form_data":{"datasource":"237__table","viz_type":"table","slice_id":920,"query_mode":"raw","groupby":[],"temporal_columns_lookup":{},"all_columns":["id","rule_id","rule_name","rule_description","column_name","source_table","old_value","new_value"],"percent_metrics":[],"adhoc_filters":[],"order_by_cols":[],"row_limit":"100000","table_timestamp_format":"smart_date","page_length":20,"include_search":true,"allow_render_html":false,"show_cell_bars":false,"color_pn":false,"comparison_color_scheme":"Green","conditional_formatting":[],"extra_form_data":{},"dashboards":[49],"force":false,"result_format":"json","result_type":"full","include_time":false},"result_format":"json","result_type":"full"}'
+cache_timeout: null
+uuid: 75223d53-1ad0-466d-8766-ce3947504ad0
+version: 1.0.0
+dataset_uuid: fee34ffe-a4ea-43fb-a1e4-f04c7a5d1f54

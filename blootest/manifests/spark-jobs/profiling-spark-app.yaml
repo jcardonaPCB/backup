@@ -1,0 +1,100 @@
+# =============================================================================
+# SparkApplication: blooquality-profiling-test
+#
+# Manual test submission for the profiling Spark job.
+# The blooquality-api-j normally submits this dynamically with a unique run-id.
+# This manifest lets you submit a test run manually via:
+#   make submit-profiling
+#   kubectl apply -f manifests/spark-jobs/profiling-spark-app.yaml -n bloo-test
+#
+# Image: registry.localhost:5000/blooquality-profiling:test
+#   Built from: ../blooquality-profiling/Dockerfile
+#   Base:        spark:3.5.7-java17-python3
+#
+# To watch the job:
+#   kubectl get sparkapplication -n bloo-test -w
+#   kubectl logs -n bloo-test -l spark-role=driver -f
+# =============================================================================
+apiVersion: sparkoperator.k8s.io/v1beta2
+kind: SparkApplication
+metadata:
+  name: blooquality-profiling-test
+  namespace: bloo-test
+  labels:
+    app.kubernetes.io/part-of: blooquality
+    component: profiling
+spec:
+  type: Python
+  mode: cluster
+  image: registry.localhost:5000/blooquality-profiling:test
+  imagePullPolicy: IfNotPresent
+  mainApplicationFile: local:///bloo/main.py
+
+  arguments:
+    - "--tenant"
+    - "demo"
+    # Required for autodiagnosis: set to a valid bq_internal.source ID for the demo tenant
+    - "--source_id"
+    - "1"
+    # Uncomment to restrict to a specific source table:
+    # - "--source_table"
+    # - "tenant_data.my_table"
+
+  sparkVersion: "3.5.7"
+
+  sparkConf:
+    spark.driver.extraJavaOptions: "-Dfile.encoding=UTF-8"
+
+  driver:
+    cores: 1
+    memory: "1g"
+    serviceAccount: spark-driver
+    env:
+      - name: ETCD_HOST
+        value: "http://etcd.bloo-test.svc.cluster.local:2379"
+      - name: ETCD_USER
+        value: ""
+      - name: ETCD_PASS
+        value: ""
+      - name: GOOGLE_APPLICATION_CREDENTIALS
+        value: /etc/gcp/sa.json
+      # Ollama LLM server running in ml namespace inside k3d
+      - name: LLM_SERVER_URL
+        value: "http://gemma4-e2b-service.ml.svc.cluster.local:11434"
+      - name: LLM_MODEL_NAME
+        value: "gemma4:e2b"
+
+    volumeMounts:
+      - name: gcp-sa
+        mountPath: /etc/gcp
+        readOnly: true
+
+  executor:
+    cores: 2
+    instances: 1
+    memory: "2g"
+    env:
+      - name: ETCD_HOST
+        value: "http://etcd.bloo-test.svc.cluster.local:2379"
+      - name: ETCD_USER
+        value: ""
+      - name: ETCD_PASS
+        value: ""
+      - name: GOOGLE_APPLICATION_CREDENTIALS
+        value: /etc/gcp/sa.json
+      - name: LLM_SERVER_URL
+        value: "http://host.k3d.internal:11434"
+      - name: LLM_MODEL_NAME
+        value: "gemma3:4b"
+    volumeMounts:
+      - name: gcp-sa
+        mountPath: /etc/gcp
+        readOnly: true
+
+  volumes:
+    - name: gcp-sa
+      secret:
+        secretName: gcp-sa-key
+
+  restartPolicy:
+    type: Never

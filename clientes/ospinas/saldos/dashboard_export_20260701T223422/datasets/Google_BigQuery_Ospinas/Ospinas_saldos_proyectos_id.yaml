@@ -1,0 +1,611 @@
+table_name: Ospinas_saldos_proyectos_id
+main_dttm_col: fecha_movimiento
+description: null
+default_endpoint: null
+offset: 0
+cache_timeout: null
+catalog: ospinas-datalake
+schema: ADP_DTM_DIM
+sql: "WITH saldos_base AS (\r\n  SELECT\r\n    'BLOO' AS origen,\r\n    log.filename\
+  \ AS nombre_archivo,\r\n    bd.total_balance AS saldo_final_cuenta,\r\n    pb.bank_name\
+  \ AS Banco,\r\n    NULL AS Intereses_corrientes,\r\n    NULL AS Intereses_Mora,\r\
+  \n    NULL AS Cupo_credito,\r\n    NULL AS Valor_canje,\r\n    NULL AS Movimientos,\r\
+  \n    bd.account_type AS Tipo_cuenta,\r\n    NULL AS Tipo_producto,\r\n    bd.account_number\
+  \ AS Numero_cuenta,\r\n    pb.balance_date AS Fecha_saldo,\r\n\r\n    cuenta.nro_encargo_cuenta\
+  \ AS encargo_cuenta,\r\n    cuenta.SkIdProyecto,\r\n    cuenta.encargo,\r\n\r\n\
+  \    proyectos.nombre AS proyecto_nombre,\r\n    proyectos.id_dbgenerales,\r\n \
+  \   proyectos.etapa AS etapa_proyecto,\r\n    p.Nombre_Proyecto,\r\n\r\n    DATE_TRUNC(pb.balance_date,\
+  \ MONTH) AS mes,\r\n    DATE_TRUNC(pb.balance_date, WEEK(MONDAY)) AS semana,\r\n\
+  \r\n    pb.bank_name AS Entidad_financiera\r\n\r\n  FROM `ospinas-datalake.extractos_saldos_bloo_prod.public_balance_detail`\
+  \ bd\r\n  JOIN `ospinas-datalake.extractos_saldos_bloo_prod.public_balance` pb\r\
+  \n    ON pb.id = bd.balance_id\r\n  LEFT JOIN `ospinas-datalake.extractos_saldos_bloo_prod.bc_internal_log`\
+  \ log\r\n    ON log.id = pb.log_id\r\n  LEFT JOIN `datalake_ospinas.param_Encargos_Cuentas`\
+  \ AS cuenta\r\n    ON bd.account_number = cuenta.nro_encargo_cuenta\r\n  LEFT JOIN\
+  \ `datalake_ospinas.param_proyectos_datos_gen` AS proyectos\r\n    ON cuenta.SkIdProyecto\
+  \ = proyectos.SkIdProyecto\r\n  LEFT JOIN `ADP_DTM_DIM.Proyecto` AS p\r\n    ON\
+  \ proyectos.SkIdProyecto = p.SkIdProyecto\r\n\r\n  UNION ALL\r\n\r\n  SELECT\r\n\
+  \    'SFTP' AS origen,\r\n    enca.ruta AS nombre_archivo,\r\n    enca.saldo_final\
+  \ AS saldo_final_cuenta,\r\n    enca.Banco,\r\n    enca.Intereses_corrientes,\r\n\
+  \    enca.Intereses_Mora,\r\n    enca.Cupo_credito,\r\n    enca.Valor_canje,\r\n\
+  \    enca.Movimientos,\r\n    enca.Tipo_cuenta,\r\n    enca.Tipo_producto,\r\n \
+  \   enca.Numero_Cuenta AS Numero_cuenta,\r\n    enca.fecha_movimiento AS Fecha_saldo,\r\
+  \n\r\n    cuenta.nro_encargo_cuenta AS encargo_cuenta,\r\n    cuenta.SkIdProyecto,\r\
+  \n    cuenta.encargo,\r\n    proyectos.nombre AS proyecto_nombre,\r\n    proyectos.id_dbgenerales,\r\
+  \n    proyectos.etapa AS etapa_proyecto,\r\n    p.Nombre_Proyecto,\r\n\r\n    DATE_TRUNC(enca.fecha_movimiento,\
+  \ MONTH) AS mes,\r\n    DATE_TRUNC(enca.fecha_movimiento, WEEK(MONDAY)) AS semana,\r\
+  \n\r\n    CASE \r\n      WHEN instituciones.nombre IS NULL THEN enca.Banco\r\n \
+  \     ELSE instituciones.nombre\r\n    END AS Entidad_financiera\r\n\r\n  FROM `ospinas-datalake.saldos_mov.dlo_saldos_mov_enca`\
+  \ AS enca\r\n  LEFT JOIN `datalake_ospinas.param_Encargos_Cuentas` AS cuenta\r\n\
+  \    ON enca.Encargo_Cuenta_Equivalente = cuenta.nro_encargo_cuenta\r\n  LEFT JOIN\
+  \ `datalake_ospinas.param_proyectos_datos_gen` AS proyectos\r\n    ON cuenta.SkIdProyecto\
+  \ = proyectos.SkIdProyecto\r\n  LEFT JOIN `ADP_DTM_DIM.Proyecto` AS p\r\n    ON\
+  \ proyectos.SkIdProyecto = p.SkIdProyecto\r\n  LEFT JOIN `datalake_ospinas.param_Instituciones_fin`\
+  \ AS instituciones\r\n    ON instituciones.codigo_plan_alianza = SAFE_CAST(enca.Banco\
+  \ AS INT64)\r\n  WHERE enca.origen != 'xlsx'\r\n),\r\n\r\n-- Saldo total por d\xED\
+  a\r\nsaldos_diarios AS (\r\n  SELECT\r\n    Fecha_saldo,\r\n    SUM(saldo_final_cuenta)\
+  \ AS saldo_total_dia\r\n  FROM saldos_base\r\n  GROUP BY Fecha_saldo\r\n),\r\n\r\
+  \n-- M\xE9tricas semanales\r\nmetricas_semanales AS (\r\n  SELECT\r\n    DATE_TRUNC(Fecha_saldo,\
+  \ WEEK(MONDAY)) AS semana,\r\n    \r\n    FIRST_VALUE(saldo_total_dia) OVER (\r\n\
+  \      PARTITION BY DATE_TRUNC(Fecha_saldo, WEEK(MONDAY)) \r\n      ORDER BY Fecha_saldo\
+  \ ASC\r\n      ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING\r\n    )\
+  \ AS saldo_inicio_semana,\r\n    \r\n    LAST_VALUE(saldo_total_dia) OVER (\r\n\
+  \      PARTITION BY DATE_TRUNC(Fecha_saldo, WEEK(MONDAY)) \r\n      ORDER BY Fecha_saldo\
+  \ ASC\r\n      ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING\r\n    )\
+  \ AS saldo_fin_semana,\r\n    \r\n    STDDEV(saldo_total_dia) OVER (\r\n      PARTITION\
+  \ BY DATE_TRUNC(Fecha_saldo, WEEK(MONDAY))\r\n    ) / NULLIF(ABS(AVG(saldo_total_dia)\
+  \ OVER (\r\n      PARTITION BY DATE_TRUNC(Fecha_saldo, WEEK(MONDAY))\r\n    )),\
+  \ 0) AS volatilidad_semanal\r\n    \r\n  FROM saldos_diarios\r\n),\r\n\r\nmetricas_semanales_unicas\
+  \ AS (\r\n  SELECT DISTINCT\r\n    semana,\r\n    saldo_inicio_semana,\r\n    saldo_fin_semana,\r\
+  \n    saldo_fin_semana - saldo_inicio_semana AS delta_saldo_semanal,\r\n    SAFE_DIVIDE(\r\
+  \n      saldo_fin_semana - saldo_inicio_semana,\r\n      NULLIF(ABS(saldo_inicio_semana),\
+  \ 0)\r\n    ) AS delta_saldo_pct_semanal,\r\n    volatilidad_semanal\r\n  FROM metricas_semanales\r\
+  \n),\r\n\r\n-- M\xE9tricas mensuales\r\nmetricas_mensuales AS (\r\n  SELECT\r\n\
+  \    DATE_TRUNC(Fecha_saldo, MONTH) AS mes,\r\n    \r\n    FIRST_VALUE(saldo_total_dia)\
+  \ OVER (\r\n      PARTITION BY DATE_TRUNC(Fecha_saldo, MONTH) \r\n      ORDER BY\
+  \ Fecha_saldo ASC\r\n      ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING\r\
+  \n    ) AS saldo_inicio_mes,\r\n    \r\n    LAST_VALUE(saldo_total_dia) OVER (\r\
+  \n      PARTITION BY DATE_TRUNC(Fecha_saldo, MONTH) \r\n      ORDER BY Fecha_saldo\
+  \ ASC\r\n      ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING\r\n    )\
+  \ AS saldo_fin_mes,\r\n    \r\n    STDDEV(saldo_total_dia) OVER (\r\n      PARTITION\
+  \ BY DATE_TRUNC(Fecha_saldo, MONTH)\r\n    ) / NULLIF(ABS(AVG(saldo_total_dia) OVER\
+  \ (\r\n      PARTITION BY DATE_TRUNC(Fecha_saldo, MONTH)\r\n    )), 0) AS volatilidad_mensual\r\
+  \n    \r\n  FROM saldos_diarios\r\n),\r\n\r\nmetricas_mensuales_unicas AS (\r\n\
+  \  SELECT DISTINCT\r\n    mes,\r\n    saldo_inicio_mes,\r\n    saldo_fin_mes,\r\n\
+  \    saldo_fin_mes - saldo_inicio_mes AS delta_saldo_mensual,\r\n    SAFE_DIVIDE(\r\
+  \n      saldo_fin_mes - saldo_inicio_mes,\r\n      NULLIF(ABS(saldo_inicio_mes),\
+  \ 0)\r\n    ) AS delta_saldo_pct_mensual,\r\n    volatilidad_mensual\r\n  FROM metricas_mensuales\r\
+  \n),\r\n\r\n-- M\xE9tricas diarias con promedio m\xF3vil 30 d\xEDas\r\nmetricas_diarias\
+  \ AS (\r\n  SELECT\r\n    Fecha_saldo,\r\n    saldo_total_dia,\r\n    \r\n    --\
+  \ Promedio m\xF3vil 30 d\xEDas\r\n    AVG(saldo_total_dia) OVER (\r\n      ORDER\
+  \ BY Fecha_saldo \r\n      ROWS BETWEEN 29 PRECEDING AND CURRENT ROW\r\n    ) AS\
+  \ promedio_movil_30d,\r\n    \r\n    -- Cambio diario\r\n    saldo_total_dia - LAG(saldo_total_dia)\
+  \ OVER (ORDER BY Fecha_saldo) AS cambio_diario_absoluto,\r\n    \r\n    SAFE_DIVIDE(\r\
+  \n      saldo_total_dia - LAG(saldo_total_dia) OVER (ORDER BY Fecha_saldo),\r\n\
+  \      NULLIF(ABS(LAG(saldo_total_dia) OVER (ORDER BY Fecha_saldo)), 0)\r\n    )\
+  \ AS cambio_diario_pct,\r\n    \r\n    -- Volatilidad 30 d\xEDas\r\n    STDDEV(saldo_total_dia)\
+  \ OVER (\r\n      ORDER BY Fecha_saldo \r\n      ROWS BETWEEN 29 PRECEDING AND CURRENT\
+  \ ROW\r\n    ) / NULLIF(ABS(AVG(saldo_total_dia) OVER (\r\n      ORDER BY Fecha_saldo\
+  \ \r\n      ROWS BETWEEN 29 PRECEDING AND CURRENT ROW\r\n    )), 0) AS volatilidad_30d\r\
+  \n    \r\n  FROM saldos_diarios\r\n),\r\n\r\n-- Calcular z-score primero (paso 1)\r\
+  \nmetricas_con_zscore AS (\r\n  SELECT\r\n    Fecha_saldo,\r\n    saldo_total_dia,\r\
+  \n    cambio_diario_absoluto,\r\n    cambio_diario_pct,\r\n    promedio_movil_30d,\r\
+  \n    volatilidad_30d,\r\n    \r\n    -- Z-score del cambio porcentual\r\n    SAFE_DIVIDE(\r\
+  \n      ABS(cambio_diario_pct),\r\n      NULLIF(STDDEV(cambio_diario_pct) OVER (\r\
+  \n        ORDER BY Fecha_saldo \r\n        ROWS BETWEEN 29 PRECEDING AND CURRENT\
+  \ ROW\r\n      ), 0)\r\n    ) AS z_score\r\n    \r\n  FROM metricas_diarias\r\n\
+  ),\r\n\r\n-- Detecci\xF3n de eventos (paso 2 - ahora puede usar z_score)\r\neventos\
+  \ AS (\r\n  SELECT\r\n    Fecha_saldo,\r\n    saldo_total_dia,\r\n    cambio_diario_absoluto,\r\
+  \n    cambio_diario_pct,\r\n    promedio_movil_30d,\r\n    volatilidad_30d,\r\n\
+  \    z_score,\r\n    \r\n    -- Detectar ruptura de promedio m\xF3vil (\xB110%)\r\
+  \n    CASE \r\n      WHEN saldo_total_dia > promedio_movil_30d * 1.1 THEN 'Rompi\xF3\
+  \ PM al alza'\r\n      WHEN saldo_total_dia < promedio_movil_30d * 0.9 THEN 'Rompi\xF3\
+  \ PM a la baja'\r\n      ELSE NULL\r\n    END AS ruptura_promedio_movil,\r\n   \
+  \ \r\n    -- Clasificaci\xF3n de severidad basada en volatilidad y cambios\r\n \
+  \   CASE\r\n      -- Eventos extremos: cambio >= 50% o z-score > 3\r\n      WHEN\
+  \ ABS(cambio_diario_pct) >= 0.50 OR z_score > 3 THEN '\U0001F534 EXTREMO'\r\n  \
+  \    \r\n      -- Eventos fuertes: cambio >= 20% o z-score > 2\r\n      WHEN ABS(cambio_diario_pct)\
+  \ >= 0.20 OR z_score > 2 THEN '\U0001F7E0 FUERTE'\r\n      \r\n      -- Eventos\
+  \ moderados: cambio >= 10% o z-score > 1.5\r\n      WHEN ABS(cambio_diario_pct)\
+  \ >= 0.10 OR z_score > 1.5 THEN '\u26A0\uFE0F MODERADO'\r\n      \r\n      -- Ruptura\
+  \ de PM con volatilidad alta (> 15%)\r\n      WHEN (saldo_total_dia > promedio_movil_30d\
+  \ * 1.1 OR saldo_total_dia < promedio_movil_30d * 0.9)\r\n           AND volatilidad_30d\
+  \ > 0.15 THEN '\U0001F7E1 RUPTURA PM + ALTA VOLATILIDAD'\r\n      \r\n      -- Ruptura\
+  \ de PM con volatilidad normal\r\n      WHEN (saldo_total_dia > promedio_movil_30d\
+  \ * 1.1 OR saldo_total_dia < promedio_movil_30d * 0.9) \r\n           THEN '\U0001F535\
+  \ RUPTURA PM'\r\n      \r\n      -- Alta volatilidad sostenida sin cambios bruscos\r\
+  \n      WHEN volatilidad_30d > 0.20 THEN '\U0001F7E3 ALTA VOLATILIDAD'\r\n     \
+  \ \r\n      ELSE NULL\r\n    END AS severidad_evento,\r\n    \r\n    -- Direcci\xF3\
+  n del evento\r\n    CASE\r\n      WHEN cambio_diario_pct > 0 THEN 'Subida'\r\n \
+  \     WHEN cambio_diario_pct < 0 THEN 'Ca\xEDda'\r\n      WHEN cambio_diario_pct\
+  \ IS NULL AND saldo_total_dia > promedio_movil_30d THEN 'Por encima PM'\r\n    \
+  \  WHEN cambio_diario_pct IS NULL AND saldo_total_dia < promedio_movil_30d THEN\
+  \ 'Por debajo PM'\r\n      ELSE NULL\r\n    END AS direccion_evento\r\n    \r\n\
+  \  FROM metricas_con_zscore\r\n  WHERE \r\n    -- Filtrar solo eventos significativos\r\
+  \n    ABS(cambio_diario_pct) >= 0.10  -- Cambios >= 10%\r\n    OR (saldo_total_dia\
+  \ > promedio_movil_30d * 1.1 OR saldo_total_dia < promedio_movil_30d * 0.9)  --\
+  \ Ruptura PM\r\n    OR volatilidad_30d > 0.20  -- Alta volatilidad\r\n    OR z_score\
+  \ > 1.5  -- Z-score significativo\r\n)\r\n\r\n-- SELECT FINAL\r\nSELECT \r\n  --\
+  \ Origen y archivo\r\n  sb.origen,\r\n  sb.nombre_archivo,\r\n  \r\n  -- Informaci\xF3\
+  n de cuenta\r\n  sb.Numero_cuenta,\r\n  sb.Tipo_cuenta,\r\n  sb.Tipo_producto,\r\
+  \n  sb.Entidad_financiera,\r\n  sb.Banco,\r\n  \r\n  -- Informaci\xF3n financiera\r\
+  \n  sb.saldo_final_cuenta,\r\n  sb.Intereses_corrientes,\r\n  sb.Intereses_Mora,\r\
+  \n  sb.Cupo_credito,\r\n  sb.Valor_canje,\r\n  sb.Movimientos,\r\n  \r\n  -- Informaci\xF3\
+  n de proyecto\r\n  sb.encargo_cuenta,\r\n  sb.encargo,\r\n  sb.SkIdProyecto,\r\n\
+  \  sb.proyecto_nombre,\r\n  sb.Nombre_Proyecto,\r\n  sb.etapa_proyecto,\r\n  sb.id_dbgenerales,\r\
+  \n  \r\n  -- Temporal\r\n  sb.Fecha_saldo,\r\n  sb.semana,\r\n  sb.mes,\r\n  \r\n\
+  \  -- M\xC9TRICAS SEMANALES\r\n  ms.delta_saldo_semanal,\r\n  ms.delta_saldo_pct_semanal,\r\
+  \n  ms.volatilidad_semanal,\r\n  \r\n  -- M\xC9TRICAS MENSUALES\r\n  mm.delta_saldo_mensual,\r\
+  \n  mm.delta_saldo_pct_mensual,\r\n  mm.volatilidad_mensual,\r\n  \r\n  -- EVENTOS\
+  \ Y DETECCI\xD3N DE ANOMAL\xCDAS\r\n  ev.cambio_diario_absoluto,\r\n  ev.cambio_diario_pct,\r\
+  \n  ev.promedio_movil_30d,\r\n  ev.volatilidad_30d,\r\n  ev.z_score,\r\n  ev.ruptura_promedio_movil,\r\
+  \n  ev.severidad_evento,\r\n  ev.direccion_evento\r\n\r\nFROM saldos_base AS sb\r\
+  \nLEFT JOIN metricas_semanales_unicas AS ms \r\n  ON sb.semana = ms.semana\r\nLEFT\
+  \ JOIN metricas_mensuales_unicas AS mm \r\n  ON sb.mes = mm.mes\r\nLEFT JOIN eventos\
+  \ AS ev \r\n  ON sb.Fecha_saldo = ev.Fecha_saldo\r\n\r\nORDER BY sb.Fecha_saldo\
+  \ DESC;"
+params: null
+template_params: null
+filter_select_enabled: true
+fetch_values_predicate: null
+extra: null
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: 26d906a0-2a88-46e4-a722-81c8229d16cc
+metrics:
+- metric_name: count
+  verbose_name: COUNT(*)
+  metric_type: count
+  expression: COUNT(*)
+  description: null
+  d3format: null
+  currency: null
+  extra:
+    warning_markdown: ''
+  warning_text: null
+columns:
+- column_name: promedio_movil_30d
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: FLOAT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: volatilidad_30d
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: FLOAT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: Fecha_saldo
+  verbose_name: null
+  is_dttm: true
+  is_active: true
+  type: DATETIME
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: semana
+  verbose_name: null
+  is_dttm: true
+  is_active: true
+  type: DATETIME
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: mes
+  verbose_name: null
+  is_dttm: true
+  is_active: true
+  type: DATETIME
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: delta_saldo_pct_semanal
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: FLOAT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: delta_saldo_pct_mensual
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: FLOAT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: delta_saldo_semanal
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: FLOAT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: cambio_diario_absoluto
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: FLOAT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: saldo_final_cuenta
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: FLOAT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: delta_saldo_mensual
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: FLOAT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: cambio_diario_pct
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: FLOAT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: volatilidad_semanal
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: FLOAT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: volatilidad_mensual
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: FLOAT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: z_score
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: FLOAT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: Banco
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: Cupo_credito
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: SkIdProyecto
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: Movimientos
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: INTEGER
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: Entidad_financiera
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: Intereses_Mora
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: Intereses_corrientes
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: Nombre_Proyecto
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: Numero_cuenta
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: Tipo_cuenta
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: Tipo_producto
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: Valor_canje
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: ruptura_promedio_movil
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: encargo_cuenta
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: etapa_proyecto
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: nombre_archivo
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: id_dbgenerales
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: severidad_evento
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: proyecto_nombre
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: direccion_evento
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: encargo
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: origen
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+version: 1.0.0
+database_uuid: 604e0bcb-d19e-4217-bdd2-249e6adb0b60

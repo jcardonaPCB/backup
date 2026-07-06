@@ -1,0 +1,151 @@
+slice_name: "Hallazgos por dimensi\xF3n"
+description: null
+certified_by: null
+certification_details: null
+viz_type: echarts_timeseries_bar
+params:
+  datasource: 217__table
+  viz_type: echarts_timeseries_bar
+  slice_id: 603
+  x_axis: Dimension
+  metrics:
+  - expressionType: SIMPLE
+    column:
+      advanced_data_type: null
+      column_name: campo_transformaciones_regla
+      description: null
+      expression: ''
+      filterable: true
+      groupby: true
+      is_dttm: false
+      type: INTEGER
+      type_generic: 0
+      verbose_name: null
+    aggregate: SUM
+    sqlExpression: null
+    datasourceWarning: false
+    hasCustomLabel: true
+    label: No conformes
+    optionName: metric_afect_dim_003
+  - expressionType: SIMPLE
+    column:
+      advanced_data_type: null
+      column_name: campo_transformaciones_exitosas
+      description: null
+      expression: ''
+      filterable: true
+      groupby: true
+      is_dttm: false
+      type: INTEGER
+      type_generic: 0
+      verbose_name: null
+    aggregate: SUM
+    sqlExpression: null
+    datasourceWarning: false
+    hasCustomLabel: true
+    label: Remediados
+    optionName: metric_remed_dim_003
+  - expressionType: SIMPLE
+    column:
+      advanced_data_type: null
+      column_name: campo_transformaciones_fallidas
+      description: null
+      expression: ''
+      filterable: true
+      groupby: true
+      is_dttm: false
+      type: INTEGER
+      type_generic: 0
+      verbose_name: null
+    aggregate: SUM
+    sqlExpression: null
+    datasourceWarning: false
+    hasCustomLabel: true
+    label: Sin remediar
+    optionName: metric_fall_dim_003
+  groupby: []
+  adhoc_filters:
+  - clause: WHERE
+    comparator: No filter
+    expressionType: SIMPLE
+    operator: TEMPORAL_RANGE
+    subject: Fecha_remediacion
+  limit: 10
+  row_limit: 10000
+  truncate_metric: true
+  show_empty_columns: true
+  comparison_type: values
+  annotation_layers: []
+  forecastPeriods: 10
+  forecastInterval: 0.8
+  orientation: vertical
+  x_axis_title_margin: 15
+  y_axis_title_margin: 30
+  y_axis_title_position: Left
+  sort_series_type: sum
+  color_scheme: presetColors
+  time_shift_color: true
+  show_value: true
+  only_total: false
+  minorTicks: false
+  zoomable: false
+  show_legend: true
+  legendType: scroll
+  legendOrientation: bottom
+  y_axis_format: ',d'
+  y_axis_bounds:
+  - null
+  - null
+  truncateXAxis: true
+  rich_tooltip: true
+  showTooltipTotal: true
+  showTooltipPercentage: false
+  tooltipSortByMetric: true
+  extra_form_data: {}
+  dashboards:
+  - 49
+query_context: '{"datasource": {"id": 217, "type": "table"}, "force": false, "queries":
+  [{"filters": [{"col": "Fecha_remediacion", "op": "TEMPORAL_RANGE", "val": "No filter"}],
+  "extras": {"having": "", "where": ""}, "applied_time_extras": {}, "columns": [{"columnType":
+  "BASE_AXIS", "sqlExpression": "Dimension", "label": "Dimension", "expressionType":
+  "SQL"}], "metrics": [{"expressionType": "SIMPLE", "column": {"advanced_data_type":
+  null, "column_name": "campo_transformaciones_regla", "description": null, "expression":
+  "", "filterable": true, "groupby": true, "is_dttm": false, "type": "INTEGER", "type_generic":
+  0, "verbose_name": null}, "aggregate": "SUM", "sqlExpression": null, "datasourceWarning":
+  false, "hasCustomLabel": true, "label": "No conformes", "optionName": "metric_afect_dim_003"},
+  {"expressionType": "SIMPLE", "column": {"advanced_data_type": null, "column_name":
+  "campo_transformaciones_exitosas", "description": null, "expression": "", "filterable":
+  true, "groupby": true, "is_dttm": false, "type": "INTEGER", "type_generic": 0, "verbose_name":
+  null}, "aggregate": "SUM", "sqlExpression": null, "datasourceWarning": false, "hasCustomLabel":
+  true, "label": "Remediados", "optionName": "metric_remed_dim_003"}, {"expressionType":
+  "SIMPLE", "column": {"advanced_data_type": null, "column_name": "campo_transformaciones_fallidas",
+  "description": null, "expression": "", "filterable": true, "groupby": true, "is_dttm":
+  false, "type": "INTEGER", "type_generic": 0, "verbose_name": null}, "aggregate":
+  "SUM", "sqlExpression": null, "datasourceWarning": false, "hasCustomLabel": true,
+  "label": "Sin remediar", "optionName": "metric_fall_dim_003"}], "orderby": [], "annotation_layers":
+  [], "row_limit": 10000, "series_columns": [], "series_limit": 0, "order_desc": true,
+  "url_params": {}, "custom_params": {}, "custom_form_data": {}, "time_offsets": [],
+  "post_processing": [{"operation": "pivot", "options": {"index": ["Dimension"], "columns":
+  [], "aggregates": {"No conformes": {"operator": "mean"}, "Remediados": {"operator":
+  "mean"}, "Sin remediar": {"operator": "mean"}}, "drop_missing_columns": true}}, {"operation":
+  "flatten"}]}], "form_data": {"datasource": "217__table", "viz_type": "echarts_timeseries_bar",
+  "slice_id": 603, "x_axis": "Dimension", "metrics": [{"expressionType": "SIMPLE",
+  "column": {"column_name": "campo_transformaciones_regla", "type": "INTEGER", "filterable":
+  true, "groupby": true, "is_dttm": false}, "aggregate": "SUM", "hasCustomLabel": true,
+  "label": "No conformes", "optionName": "metric_afect_dim_003"}, {"expressionType":
+  "SIMPLE", "column": {"column_name": "campo_transformaciones_exitosas", "type": "INTEGER",
+  "filterable": true, "groupby": true, "is_dttm": false}, "aggregate": "SUM", "hasCustomLabel":
+  true, "label": "Remediados", "optionName": "metric_remed_dim_003"}, {"expressionType":
+  "SIMPLE", "column": {"column_name": "campo_transformaciones_fallidas", "type": "INTEGER",
+  "filterable": true, "groupby": true, "is_dttm": false}, "aggregate": "SUM", "hasCustomLabel":
+  true, "label": "Sin remediar", "optionName": "metric_fall_dim_003"}], "groupby":
+  [], "adhoc_filters": [{"clause": "WHERE", "comparator": "No filter", "expressionType":
+  "SIMPLE", "operator": "TEMPORAL_RANGE", "subject": "Fecha_remediacion"}], "limit":
+  10, "row_limit": 10000, "orientation": "vertical", "sort_series_type": "sum", "color_scheme":
+  "presetColors", "show_value": true, "y_axis_format": ",d", "extra_form_data": {},
+  "dashboards": [49], "force": false, "result_format": "json", "result_type": "full"},
+  "result_format": "json", "result_type": "full"}'
+cache_timeout: null
+uuid: a1b2c3d4-1234-5678-abcd-000000000003
+version: 1.0.0
+dataset_uuid: 769efe34-ecdf-48b4-a6c1-097f65f4ece8

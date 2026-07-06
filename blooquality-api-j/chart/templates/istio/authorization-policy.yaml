@@ -1,0 +1,13 @@
+{{- if .Values.istio.authorizationPolicy.enabled }}
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: policy-{{ .Release.Name }}
+spec:
+  action: {{ .Values.istio.authorizationPolicy.action }}
+  selector:
+    matchLabels:
+      app: {{ .Chart.Name }}
+  rules:
+{{- toYaml .Values.istio.authorizationPolicy.rules | nindent 4 }}
+{{- end }}

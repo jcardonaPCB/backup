@@ -1,0 +1,63 @@
+# =============================================================================
+# Helm values — bitnami/postgresql  (chart >= 15.x)
+# Repo: https://charts.bitnami.com/bitnami
+# Add:  helm repo add bitnami https://charts.bitnami.com/bitnami
+# Install: helm install postgresql bitnami/postgresql -f helm/postgresql-values.yaml -n bloo-test
+#
+# Purpose: local PostgreSQL instance for the bloo-test environment.
+# Replaces the external postgres17 container used in docker-compose fullstack.
+#
+# Databases created by initdbScripts (mirrors config/postgres/01-create-databases.sh):
+#   blooquality        — API metadata (Quarkus/Hibernate multi-tenant master)
+#   blooquality_demo   — demo tenant data (quality results, bq_results schema)
+#   keycloak           — Keycloak metadata store
+# =============================================================================
+
+# Single user for all databases (test env simplicity)
+image:
+  tag: "17"   # pin to PostgreSQL 17 (bitnami floating major-version tag)
+
+auth:
+  username: blooquality
+  # Password injected from .env.test via setup.sh:
+  #   helm install ... --set auth.password=$POSTGRES_PASSWORD --set auth.postgresPassword=$POSTGRES_PASSWORD
+  password: ""            # overridden by --set in setup.sh
+  postgresPassword: ""    # postgres superuser password (same value in test)
+  database: blooquality   # default DB created automatically
+
+primary:
+  # Resource limits sized for 24 GB RAM machine with spare headroom
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+  # Persistent volume — keep data between pod restarts (not between cluster teardowns)
+  persistence:
+    enabled: true
+    size: 2Gi
+
+  # Init scripts: run once when the volume is first created
+  initdbScripts:
+    01-create-databases.sh: |
+      #!/bin/bash
+      # Creates extra databases not created by the default POSTGRES_DB setting.
+      set -e
+      psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<-EOSQL
+          -- Keycloak metadata
+          CREATE DATABASE keycloak;
+          GRANT ALL PRIVILEGES ON DATABASE keycloak TO "$POSTGRES_USER";
+
+          -- Demo tenant (quality results, bq_results schema)
+          CREATE DATABASE blooquality_demo;
+          GRANT ALL PRIVILEGES ON DATABASE blooquality_demo TO "$POSTGRES_USER";
+      EOSQL
+      echo "[postgres-init] Created: keycloak, blooquality_demo"
+
+# Service name used by other pods: postgresql.bloo-test.svc.cluster.local:5432
+service:
+  ports:
+    postgresql: 5432

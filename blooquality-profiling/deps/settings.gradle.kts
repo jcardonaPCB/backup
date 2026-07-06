@@ -1,0 +1,1 @@
+rootProject.name = "blooquality-jars-shaded"

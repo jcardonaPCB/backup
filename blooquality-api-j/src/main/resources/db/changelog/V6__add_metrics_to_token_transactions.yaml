@@ -1,0 +1,41 @@
+databaseChangeLog:
+  - changeSet:
+      id: add-metrics-columns-to-token-transactions
+      author: Copilot
+      comment: >
+        Stores the raw Spark resource metrics alongside every DEBIT transaction.
+        These values feed the regression that will replace the dummy cost formula.
+      changes:
+        - addColumn:
+            schemaName: bq_internal
+            tableName: token_transactions
+            columns:
+              - column:
+                  name: cpu_millicore_seconds
+                  type: bigint
+                  constraints:
+                    nullable: true
+              - column:
+                  name: mem_mib_seconds
+                  type: decimal(18,4)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: duration_seconds
+                  type: bigint
+                  constraints:
+                    nullable: true
+      rollback:
+        - dropColumn:
+            schemaName: bq_internal
+            tableName: token_transactions
+            columnName: cpu_millicore_seconds
+        - dropColumn:
+            schemaName: bq_internal
+            tableName: token_transactions
+            columnName: mem_mib_seconds
+        - dropColumn:
+            schemaName: bq_internal
+            tableName: token_transactions
+            columnName: duration_seconds
+

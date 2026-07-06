@@ -1,0 +1,43 @@
+slice_name: Resumen semanal
+description: Saldo de apertura y cierre por semana (lunes a domingo), con movimiento neto y variación %. Reemplaza a 'KPIs semanales'.
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  query_mode: aggregate
+  groupby:
+  - Semana
+  metrics:
+  - saldo_inicio_semana
+  - saldo_fin_semana
+  - movimiento_neto
+  - variacion_pct_semana
+  all_columns: []
+  percent_metrics: []
+  adhoc_filters:
+  - expressionType: SIMPLE
+    subject: Fecha
+    operator: TEMPORAL_RANGE
+    comparator: No filter
+    clause: WHERE
+    sqlExpression: null
+    isExtra: false
+    isNew: false
+    datasourceWarning: false
+    filterOptionName: filter_fecha_tr
+  order_desc: true
+  server_page_length: 10
+  row_limit: 200
+  table_timestamp_format: '%d-%m-%Y'
+  show_cell_bars: true
+  color_pn: true
+  comparison_type: values
+  conditional_formatting: []
+  datasource: 0__table
+  viz_type: table
+  extra_form_data: {}
+query_context: null
+cache_timeout: null
+uuid: 1f207a9c-492e-5d63-b344-b48ad7f7766e
+version: 1.0.0
+dataset_uuid: 34acd1f4-faf5-58f4-b984-4c4edb9dc521

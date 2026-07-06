@@ -1,0 +1,39 @@
+apiVersion: argocd-image-updater.argoproj.io/v1alpha1
+kind: ImageUpdater
+metadata:
+  name: blooquality-api-image-updater
+spec:
+  namespace: argocd
+  applicationRefs:
+    - namePattern: "blooquality-api-prod"
+      images:
+        - alias: "blooquality-api"
+          imageName: "us-east1-docker.pkg.dev/blooprod/blooquality/blooquality-api"
+          commonUpdateSettings:
+            updateStrategy: "alphabetical"
+            forceUpdate: true
+            allowTags: "regexp:^[0-9]{4}.[0-9]{2}.[0-9]{2}-[0-9]{2}.[0-9]{2}.[0-9]{2}$"
+      writeBackConfig:
+        method: "git"
+        gitConfig:
+          repository: "https://github.com/PCB-CODE/bloo-gitops"
+          branch: "master"
+          writeBackTarget: "helmvalues:/services/blooquality-api/values-prod.yaml"
+    - namePattern: "blooquality-api-dev"
+      images:
+        - alias: "blooquality-api"
+          imageName: "us-east1-docker.pkg.dev/bloodev-proci/blooquality/blooquality-api"
+          manifestTargets:
+            helm:
+              name: "image.name"
+              tag: "image.tag"
+          commonUpdateSettings:
+            updateStrategy: "alphabetical"
+            forceUpdate: true
+            allowTags: "regexp:^[0-9]{4}.[0-9]{2}.[0-9]{2}-[0-9]{2}.[0-9]{2}.[0-9]{2}$"
+      writeBackConfig:
+        method: "git"
+        gitConfig:
+          repository: "https://github.com/PCB-CODE/bloo-gitops"
+          branch: "master"
+          writeBackTarget: "helmvalues:/services/blooquality-api/values-dev.yaml"

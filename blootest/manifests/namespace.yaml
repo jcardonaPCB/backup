@@ -1,0 +1,13 @@
+# =============================================================================
+# Namespace: bloo-test
+# Mirrors the production 'bloo' namespace on GKE.
+# All Blooquality services, Spark jobs, and supporting infrastructure
+# (PostgreSQL, etcd, Keycloak, Spark Operator) run in this namespace.
+# =============================================================================
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: bloo-test
+  labels:
+    app.kubernetes.io/part-of: blooquality
+    environment: test

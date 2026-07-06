@@ -1,0 +1,14 @@
+database_name: Sanford bloo
+sqlalchemy_uri: postgresql+psycopg2://superset:XXXXXXXXXX@10.111.0.5:5432/sandford
+cache_timeout: null
+expose_in_sqllab: true
+allow_run_async: false
+allow_ctas: false
+allow_cvas: false
+allow_dml: false
+allow_file_upload: false
+extra:
+  allows_virtual_table_explore: true
+impersonate_user: false
+uuid: 21499346-2e48-495c-9930-7d129f2af220
+version: 1.0.0

@@ -1,0 +1,43 @@
+slice_name: Contribución a la variación por proyecto y etapa
+description: Qué proyectos explican la variación del período. Ordenado por movimiento neto.
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  query_mode: aggregate
+  groupby:
+  - Proyecto
+  - Etapa
+  metrics:
+  - movimiento_neto
+  - variacion_pct
+  all_columns: []
+  percent_metrics: []
+  adhoc_filters:
+  - expressionType: SIMPLE
+    subject: Fecha
+    operator: TEMPORAL_RANGE
+    comparator: No filter
+    clause: WHERE
+    sqlExpression: null
+    isExtra: false
+    isNew: false
+    datasourceWarning: false
+    filterOptionName: filter_fecha_tr
+  timeseries_limit_metric: movimiento_neto
+  order_desc: true
+  server_page_length: 25
+  row_limit: 1000
+  table_timestamp_format: smart_date
+  show_cell_bars: true
+  color_pn: true
+  comparison_type: values
+  conditional_formatting: []
+  datasource: 0__table
+  viz_type: table
+  extra_form_data: {}
+query_context: null
+cache_timeout: null
+uuid: 0d082342-8ddb-5b83-8153-04233b740709
+version: 1.0.0
+dataset_uuid: 34acd1f4-faf5-58f4-b984-4c4edb9dc521

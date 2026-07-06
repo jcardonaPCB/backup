@@ -1,0 +1,50 @@
+slice_name: Evolución del saldo total
+description: Serie diaria del saldo consolidado. Días sin reporte usan el último saldo conocido de cada cuenta.
+certified_by: null
+certification_details: null
+viz_type: echarts_timeseries_line
+params:
+  x_axis: Fecha
+  time_grain_sqla: P1D
+  x_axis_sort_asc: true
+  metrics:
+  - saldo_final_total
+  groupby: []
+  adhoc_filters:
+  - expressionType: SIMPLE
+    subject: Fecha
+    operator: TEMPORAL_RANGE
+    comparator: No filter
+    clause: WHERE
+    sqlExpression: null
+    isExtra: false
+    isNew: false
+    datasourceWarning: false
+    filterOptionName: filter_fecha_tr
+  order_desc: true
+  row_limit: 50000
+  truncate_metric: true
+  comparison_type: values
+  annotation_layers: []
+  color_scheme: supersetColors
+  show_value: false
+  only_total: true
+  opacity: 0.2
+  markerSize: 6
+  zoomable: true
+  show_legend: true
+  legendType: scroll
+  legendOrientation: top
+  x_axis_time_format: smart_date
+  rich_tooltip: true
+  tooltipTimeFormat: smart_date
+  y_axis_format: $,d
+  truncateYAxis: false
+  datasource: 0__table
+  viz_type: echarts_timeseries_line
+  extra_form_data: {}
+query_context: null
+cache_timeout: null
+uuid: 5b957f69-36bf-5549-bb3b-1230eb78956a
+version: 1.0.0
+dataset_uuid: 34acd1f4-faf5-58f4-b984-4c4edb9dc521

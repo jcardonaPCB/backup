@@ -1,0 +1,112 @@
+WITH saldos_base AS (
+  SELECT
+    'BLOO' AS origen,
+    log.filename AS nombre_archivo,
+    bd.total_balance AS saldo_final_cuenta,
+    bd.is_preventa,
+    bd.project_code,
+    pb.bank_name AS Banco,
+    NULL AS Intereses_corrientes,
+    NULL AS Intereses_Mora,
+    NULL AS Cupo_credito,
+    NULL AS Valor_canje,
+    NULL AS Movimientos,
+    bd.account_type AS Tipo_cuenta,
+    NULL AS Tipo_producto,
+    bd.account_number AS Numero_cuenta,
+    DATE_ADD(pb.balance_date, INTERVAL -1 DAY)   AS Fecha_saldo,/* se asume fecha al dia anterior de cierre Jorduz-09/02/2025 en reunion con LRiaño */
+    cuenta.nro_encargo_cuenta AS encargo_cuenta,
+    cuenta.SkIdProyecto,
+    cuenta.encargo,
+    cuenta.observaciones,
+    proyectos.SkIdProyecto AS proyecto_id,
+    proyectos.nombre AS proyecto_nombre,
+    proyectos.id_dbgenerales,
+    proyectos.etapa AS etapa_proyecto,
+    p.Nombre_Proyecto,
+    pb.bank_name AS Entidad_financiera
+  FROM `ospinas-datalake.extractos_saldos_bloo_prod.public_balance_detail` bd
+  JOIN `ospinas-datalake.extractos_saldos_bloo_prod.public_balance` pb
+    ON pb.id = bd.balance_id
+  LEFT JOIN `ospinas-datalake.extractos_saldos_bloo_prod.bc_internal_log` log
+    ON log.id = pb.log_id
+  LEFT JOIN `datalake_ospinas.param_Encargos_Cuentas` AS cuenta
+    ON bd.account_number = cuenta.nro_encargo_cuenta
+  LEFT JOIN `datalake_ospinas.param_proyectos_datos_gen` AS proyectos
+    ON cuenta.SkIdProyecto = proyectos.SkIdProyecto
+  LEFT JOIN `ADP_DTM_DIM.Proyecto` AS p
+    ON proyectos.SkIdProyecto = p.SkIdProyecto
+  UNION ALL
+  SELECT
+    'SFTP' AS origen,
+    enca.ruta AS nombre_archivo,
+    enca.saldo_final AS saldo_final_cuenta,
+    CAST(NULL AS BOOL)    AS is_preventa,
+    CAST(NULL AS STRING)  AS project_code,
+    enca.Banco,
+    enca.Intereses_corrientes,
+    enca.Intereses_Mora,
+    enca.Cupo_credito,
+    enca.Valor_canje,
+    enca.Movimientos,
+    enca.Tipo_cuenta,
+    enca.Tipo_producto,
+    enca.Numero_Cuenta AS Numero_cuenta,
+    CASE
+    WHEN EXTRACT(DAYOFWEEK FROM enca.fecha_movimiento) = 6 and banco in('01','14') /*para banco de bogota e itau se pasa para el lunes saldos del sabado*/
+      THEN DATE_ADD(enca.fecha_movimiento, INTERVAL 2 DAY)
+    ELSE  enca.fecha_movimiento
+    END AS Fecha_saldo,
+    cuenta.nro_encargo_cuenta AS encargo_cuenta,
+    cuenta.SkIdProyecto,
+    cuenta.encargo,
+    cuenta.observaciones,
+    proyectos.skidproyecto AS proyecto_id,
+    proyectos.nombre AS proyecto_nombre,
+    proyectos.id_dbgenerales,
+    proyectos.etapa AS etapa_proyecto,
+    p.Nombre_Proyecto,
+     CASE
+      WHEN instituciones.nombre IS NULL THEN enca.Banco
+      ELSE instituciones.nombre
+    END AS Entidad_financiera
+  FROM `ospinas-datalake.saldos_mov.dlo_saldos_mov_enca` AS enca
+  LEFT JOIN `datalake_ospinas.param_Encargos_Cuentas` AS cuenta
+    ON enca.Encargo_Cuenta_Equivalente = cuenta.nro_encargo_cuenta
+  LEFT JOIN `datalake_ospinas.param_proyectos_datos_gen` AS proyectos
+    ON cuenta.SkIdProyecto = proyectos.SkIdProyecto
+  LEFT JOIN `ADP_DTM_DIM.Proyecto` AS p
+    ON proyectos.SkIdProyecto = p.SkIdProyecto
+  LEFT JOIN `datalake_ospinas.param_Instituciones_fin` AS instituciones
+    ON instituciones.codigo_plan_alianza = SAFE_CAST(enca.Banco AS INT64)
+  WHERE enca.origen != 'xlsx'
+)
+-- SELECT FINAL CON TODA LA INFORMACIÓN
+SELECT
+  -- Información de cuenta y proyecto
+  sb.is_preventa AS Es_preventa,
+  sb.project_code AS Codigo_proyecto,
+  sb.Numero_cuenta,
+  sb.Entidad_financiera,
+  sb.Banco,
+  sb.Tipo_cuenta,
+  sb.Tipo_producto,
+  sb.encargo_cuenta,
+  sb.proyecto_nombre,
+  sb.Nombre_Proyecto,
+  sb.etapa_proyecto,
+  sb.id_dbgenerales,
+  sb.encargo,
+  sb.observaciones,
+  sb.Fecha_saldo AS fecha_inicio,
+  sb.Fecha_saldo AS fecha_fin,
+  sb.Fecha_saldo,
+  MIN(sb.Fecha_saldo) OVER () AS Fecha_min,  -- Cambio aquí: agregué OVER ()
+  EXTRACT(MONTH FROM sb.Fecha_saldo ) AS mes,
+  EXTRACT(WEEK FROM sb.Fecha_saldo ) AS semana,
+  EXTRACT(YEAR FROM sb.Fecha_saldo ) AS anio,
+  sb.saldo_final_cuenta AS Saldo_cuenta,
+  sb.origen,
+  sb.nombre_archivo
+FROM saldos_base AS sb
+ORDER BY sb.Fecha_saldo DESC

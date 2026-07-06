@@ -1,0 +1,39 @@
+# DEPRECATED — manifest moved to bloo-monitoring/manifests/cost-scraper/deployment.yaml
+# This file is kept for reference only. Use `make deploy-monitoring` from blootest instead.
+# manifests/cost-scraper-deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cost-scraper
+  namespace: bloo-test
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cost-scraper
+  template:
+    metadata:
+      labels:
+        app: cost-scraper
+    spec:
+      serviceAccountName: spark-driver   # already has pod read access
+      containers:
+        - name: scraper
+          image: registry.localhost:5000/cost-scraper:test
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: SPARK_NAMESPACE
+              value: "bloo-test"
+            - name: TOKEN_VALUE_USD
+              value: "0.011"
+            - name: TOKEN_DB_HOST
+              value: "35.231.68.220"
+            - name: TOKEN_DB_NAME
+              value: "spark_tokens"
+            - name: TOKEN_DB_USER
+              value: "spark-tokens"
+            - name: TOKEN_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: spark-tokens-db-secret
+                  key: password

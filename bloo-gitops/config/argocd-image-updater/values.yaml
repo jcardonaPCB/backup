@@ -1,0 +1,18 @@
+# THE SA NEEDS TO BE ANNOTATED AND HAVE WORKLOAD IDENTITY ENABLEDDDD
+# REF: https://github.com/argoproj-labs/argocd-image-updater/issues/319
+config:
+  git.user: argo-bloo
+  git.email: argo-bloo@blootech.co
+  registries:
+    - name: Google Artifacts Registry - us-east1
+      api_url: https://us-east1-docker.pkg.dev
+      prefix: us-east1-docker.pkg.dev
+      credentials: ext:/scripts/gke-workload-identity-auth.sh
+      credsexpire: 30m
+authScripts:
+  enabled: true
+  scripts:
+    gke-workload-identity-auth.sh: |
+      #!/bin/sh
+      ACCESS_TOKEN=$(wget --header 'Metadata-Flavor: Google' http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token -q -O - | grep -Eo '"access_token":.*?[^\\]",' | cut -d '"' -f 4)
+      echo "oauth2accesstoken:$ACCESS_TOKEN"

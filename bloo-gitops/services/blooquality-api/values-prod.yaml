@@ -1,0 +1,78 @@
+replicaCount: 1
+image:
+  name: us-east1-docker.pkg.dev/blooprod/blooquality/blooquality-api
+  tag: "2026.05.05-21.04.19"
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 1000m
+    memory: 2Gi
+serviceAccount:
+  name: blooquality-api
+  gcpServiceAccount: blooquality-api@blooprod.iam.gserviceaccount.com
+autoscaling:
+  enabled: true
+  minReplicas: 1
+  maxReplicas: 3
+  targetCPUUtilizationPercentage: 80
+sparkjobs:
+  namespace: bloo-spark
+configMap:
+  name: blooquality-api-config
+  values:
+    ETCD_HOST: http://etcd.blooinfra.svc:2379
+    GCP_BUCKET: blooprod-infra
+    GCP_IAMUSER: blooquality-api@blooprod.iam
+    GCP_PROJECT: blooprod
+    JOBS_DB_IAM_USER: bloospark@blooprod.iam
+    JOBS_DIAGNOSIS_IMAGE: us-east1-docker.pkg.dev/blooprod/blooquality/diagnosis
+    JOBS_DIAGNOSIS_TAG: dd6e6e7
+    JOBS_PROFILING_IMAGE: us-east1-docker.pkg.dev/blooprod/blooquality/profiling
+    JOBS_PROFILING_TAG: 5f7948d
+    JOBS_REMEDIATION_IMAGE: us-east1-docker.pkg.dev/blooprod/blooquality/remediation
+    JOBS_REMEDIATION_TAG: ed1fad8
+    QUARKUS_OIDC_AUTH_SERVER_URL: https://accounts.blootech.co/realms/Bloo
+    QUARKUS_REST_CLIENT__BLOOQUALITY_RULEMAKER__URL: http://blooquality-rulemaker.bloo.svc:8080
+istio:
+  destinationRule:
+    enabled: true
+    host: blooquality-api.bloo.svc.cluster.local
+    trafficPolicy:
+      connectionPool:
+        tcp:
+          maxConnections: 100
+        http:
+          http1MaxPendingRequests: 50
+          maxRequestsPerConnection: 100
+      outlierDetection:
+        consecutive5xxErrors: 2
+        interval: 5s
+        baseEjectionTime: 10s
+        maxEjectionPercent: 50
+      loadBalancer:
+        simple: ROUND_ROBIN
+      tls:
+        mode: ISTIO_MUTUAL
+  virtualService:
+    enabled: true
+    hosts: 
+      - blooquality-api
+    http:
+      - route:
+        - destination:
+            host: blooquality-api.bloo.svc.cluster.local
+            port:
+              number: 8080
+        retries:
+          attempts: 3
+          perTryTimeout: 2s
+          retryOn: gateway-error,connect-failure,refused-stream,5xx
+  authorizationPolicy:
+    enabled: true
+    action: ALLOW
+    rules:
+      - from:
+        - source:
+            principals: ["cluster.local/ns/bloo/sa/blooquality"]

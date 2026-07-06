@@ -1,0 +1,26 @@
+quarkus:
+  datasource:
+    username: test
+    password: test
+    jdbc:
+      url: jdbc:postgresql://localhost:5433/test
+  hibernate-orm:
+    multitenant: none
+    schema-management:
+      create-schemas: true
+      # drop-and-create guarantees a clean schema on every test run even if
+      # the previous run crashed before its shutdown hook ran.
+      strategy: create-drop
+      halt-on-error: false
+
+  liquibase:
+    migrate-at-start: true
+    change-log: db/changelog/master.yaml
+
+jobs:
+  diagnosis:
+    image: test
+  remediation:
+    image: test
+  profiling:
+    image: test

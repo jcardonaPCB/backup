@@ -1,0 +1,14 @@
+.venv
+.idea
+.env
+spark_remediation_app.egg-info/
+__pychache__
+*.pyc
+.pytest_cache/
+etcd_put.py
+.claude/
+for_me.txt
+bq_dashboards.sql
+*.json
+output.json
+run.ps1

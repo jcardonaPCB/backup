@@ -1,0 +1,92 @@
+# =============================================================================
+# SparkApplication: blooquality-remediation-test
+#
+# Manual test submission for the remediation Spark job.
+# Reads diagnosis results from bq_results, applies remediations, writes
+# versioned output to PostgreSQL and GCS bucket.
+#
+# Image: registry.localhost:5000/blooquality-remediation:test
+#   Built from: ../blooquality-remediation/Dockerfile
+#   Base:        spark:4.0.1-java21-python3
+#
+# Submit: make submit-remediation
+# Watch:  kubectl get sparkapplication -n bloo-test -w
+# Output: gs://$GCP_BUCKET_NAME/quality/process-output/{run_id}/output.json
+# =============================================================================
+apiVersion: sparkoperator.k8s.io/v1beta2
+kind: SparkApplication
+metadata:
+  name: blooquality-remediation-test
+  namespace: bloo-test
+  labels:
+    app.kubernetes.io/part-of: blooquality
+    component: remediation
+spec:
+  type: Python
+  mode: cluster
+  image: registry.localhost:5000/blooquality-remediation:test
+  imagePullPolicy: IfNotPresent
+  mainApplicationFile: local:///bloo/main.py
+
+  arguments:
+    - "--tenant"
+    - "demo"
+    # Sampling fraction (0.0–1.0). 1.0 = full dataset, 0.1 = 10% sample for testing
+    - "--sample-fraction"
+    - "1.0"
+
+  sparkVersion: "4.0.1"
+
+  driver:
+    cores: 1
+    memory: "1g"
+    serviceAccount: spark-driver
+    env:
+      - name: ETCD_HOST
+        value: "http://etcd.bloo-test.svc.cluster.local:2379"
+      - name: ETCD_USER
+        value: ""
+      - name: ETCD_PASS
+        value: ""
+      - name: GCP_PROJECT
+        valueFrom:
+          secretKeyRef:
+            name: gcp-env
+            key: GCP_PROJECT
+      - name: GCP_BUCKET_NAME
+        valueFrom:
+          secretKeyRef:
+            name: gcp-env
+            key: GCP_BUCKET_NAME
+      - name: GOOGLE_APPLICATION_CREDENTIALS
+        value: /etc/gcp/sa.json
+    volumeMounts:
+      - name: gcp-sa
+        mountPath: /etc/gcp
+        readOnly: true
+
+  executor:
+    cores: 2
+    instances: 1
+    memory: "2g"
+    env:
+      - name: ETCD_HOST
+        value: "http://etcd.bloo-test.svc.cluster.local:2379"
+      - name: ETCD_USER
+        value: ""
+      - name: ETCD_PASS
+        value: ""
+      - name: GOOGLE_APPLICATION_CREDENTIALS
+        value: /etc/gcp/sa.json
+    volumeMounts:
+      - name: gcp-sa
+        mountPath: /etc/gcp
+        readOnly: true
+
+  volumes:
+    - name: gcp-sa
+      secret:
+        secretName: gcp-sa-key
+
+  restartPolicy:
+    type: Never

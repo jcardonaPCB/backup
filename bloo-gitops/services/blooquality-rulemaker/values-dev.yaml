@@ -1,0 +1,31 @@
+image:
+  name: us-east1-docker.pkg.dev/bloodev-proci/blooquality/blooquality-rulemaker
+  tag: "2025.12.30-22.55.52"
+resources:
+  requests:
+    cpu: 20m
+    memory: 100Mi
+  limits:
+    cpu: 200m
+    memory: 256Mi
+autoscaling:
+  enabled: false
+configMap:
+  name: blooquality-rulemaker-config
+  values: 
+    QUARKUS_DATASOURCE_REACTIVE_TRUST_ALL: "true"
+    QUARKUS_DATASOURCE_REACTIVE_URL: postgresql://35.231.68.220:5432/rulemaker?sslmode=require
+    QUARKUS_DATASOURCE_USERNAME: rulemaker
+    QUARKUS_OIDC_AUTH_SERVER_URL: https://accounts.blootech.co/realms/BlooDev
+secrets:
+  name: blooquality-rulemaker-secrets
+  storeRef: bloo-store
+  remoteKey: GKE_ESO_BLOO_BLOOQUALITY_RULEMAKER
+
+istio:
+  destinationRule:
+    enabled: false
+  virtualService:
+    enabled: false
+  authorizationPolicy:
+    enabled: false

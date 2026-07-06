@@ -1,0 +1,727 @@
+dashboard_title: Ospinas Saldos — Ejecutivos de Desarrollo
+description: 'Evolución de saldos de encargos fiduciarios y cuentas bancarias. Fuente única: dev_saldos_mov.vw_saldos_test (deduplicada y densificada con arrastre de saldo).'
+css: ''
+slug: null
+certified_by: ''
+certification_details: ''
+published: true
+uuid: 04532fc6-67f2-5eb2-8b3a-10955d13b629
+position:
+  DASHBOARD_VERSION_KEY: v2
+  ROOT_ID:
+    type: ROOT
+    id: ROOT_ID
+    children:
+    - GRID_ID
+  HEADER_ID:
+    id: HEADER_ID
+    type: HEADER
+    meta:
+      text: Ospinas · Saldos
+  GRID_ID:
+    type: GRID
+    id: GRID_ID
+    children:
+    - HEADER-S1
+    - ROW-R2
+    - HEADER-S3
+    - ROW-R4
+    - ROW-R5
+    - ROW-R6
+    - HEADER-S7
+    - ROW-R8
+    - ROW-R9
+    - HEADER-S10
+    - ROW-R11
+    - HEADER-S12
+    - ROW-R13
+    parents:
+    - ROOT_ID
+  HEADER-S1:
+    type: HEADER
+    id: HEADER-S1
+    children: []
+    meta:
+      background: BACKGROUND_TRANSPARENT
+      headerSize: MEDIUM_HEADER
+      text: 1 · Resumen ejecutivo
+    parents:
+    - ROOT_ID
+    - GRID_ID
+  CHART-kpi_saldo_total:
+    type: CHART
+    id: CHART-kpi_saldo_total
+    children: []
+    meta:
+      chartId: 9001
+      uuid: 64a16ed7-ecff-5adc-ae04-5fa8222e846c
+      sliceName: Saldo total
+      width: 3
+      height: 22
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-R2
+  CHART-kpi_variacion_dia:
+    type: CHART
+    id: CHART-kpi_variacion_dia
+    children: []
+    meta:
+      chartId: 9002
+      uuid: 06ad7817-c50b-58ac-8446-d9e1902d8695
+      sliceName: Variación diaria ($)
+      width: 3
+      height: 22
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-R2
+  CHART-kpi_variacion_pct:
+    type: CHART
+    id: CHART-kpi_variacion_pct
+    children: []
+    meta:
+      chartId: 9003
+      uuid: 7bec7089-f5b2-55f2-853a-03a56841aede
+      sliceName: Variación diaria (%)
+      width: 3
+      height: 22
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-R2
+  CHART-kpi_mov_periodo:
+    type: CHART
+    id: CHART-kpi_mov_periodo
+    children: []
+    meta:
+      chartId: 9004
+      uuid: d26a0c75-1cd7-5125-98dd-d6927e9633ae
+      sliceName: Movimiento neto del período
+      width: 3
+      height: 22
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-R2
+  ROW-R2:
+    type: ROW
+    id: ROW-R2
+    children:
+    - CHART-kpi_saldo_total
+    - CHART-kpi_variacion_dia
+    - CHART-kpi_variacion_pct
+    - CHART-kpi_mov_periodo
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+  HEADER-S3:
+    type: HEADER
+    id: HEADER-S3
+    children: []
+    meta:
+      background: BACKGROUND_TRANSPARENT
+      headerSize: MEDIUM_HEADER
+      text: 2 · Tendencia temporal
+    parents:
+    - ROOT_ID
+    - GRID_ID
+  CHART-serie_saldo:
+    type: CHART
+    id: CHART-serie_saldo
+    children: []
+    meta:
+      chartId: 9005
+      uuid: 5b957f69-36bf-5549-bb3b-1230eb78956a
+      sliceName: Evolución del saldo total
+      width: 12
+      height: 50
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-R4
+  ROW-R4:
+    type: ROW
+    id: ROW-R4
+    children:
+    - CHART-serie_saldo
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+  CHART-serie_movimiento:
+    type: CHART
+    id: CHART-serie_movimiento
+    children: []
+    meta:
+      chartId: 9006
+      uuid: 24246f40-ccd5-5498-90ea-42a738d0bde2
+      sliceName: Movimiento neto diario
+      width: 12
+      height: 30
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-R5
+  ROW-R5:
+    type: ROW
+    id: ROW-R5
+    children:
+    - CHART-serie_movimiento
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+  CHART-resumen_semanal:
+    type: CHART
+    id: CHART-resumen_semanal
+    children: []
+    meta:
+      chartId: 9007
+      uuid: 1f207a9c-492e-5d63-b344-b48ad7f7766e
+      sliceName: Resumen semanal
+      width: 6
+      height: 38
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-R6
+  CHART-resumen_mensual:
+    type: CHART
+    id: CHART-resumen_mensual
+    children: []
+    meta:
+      chartId: 9008
+      uuid: cecd1e05-5cb8-5f46-a6ba-224be2e57487
+      sliceName: Resumen mensual
+      width: 6
+      height: 38
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-R6
+  ROW-R6:
+    type: ROW
+    id: ROW-R6
+    children:
+    - CHART-resumen_semanal
+    - CHART-resumen_mensual
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+  HEADER-S7:
+    type: HEADER
+    id: HEADER-S7
+    children: []
+    meta:
+      background: BACKGROUND_TRANSPARENT
+      headerSize: MEDIUM_HEADER
+      text: 3 · Desglose por dimensión
+    parents:
+    - ROOT_ID
+    - GRID_ID
+  CHART-area_proyecto:
+    type: CHART
+    id: CHART-area_proyecto
+    children: []
+    meta:
+      chartId: 9009
+      uuid: 461aac08-60f4-588d-aa0e-7e93cd72118e
+      sliceName: Composición del saldo por proyecto
+      width: 12
+      height: 42
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-R8
+  ROW-R8:
+    type: ROW
+    id: ROW-R8
+    children:
+    - CHART-area_proyecto
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+  CHART-tabla_contribucion:
+    type: CHART
+    id: CHART-tabla_contribucion
+    children: []
+    meta:
+      chartId: 9010
+      uuid: 0d082342-8ddb-5b83-8153-04233b740709
+      sliceName: Contribución a la variación por proyecto y etapa
+      width: 12
+      height: 38
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-R9
+  ROW-R9:
+    type: ROW
+    id: ROW-R9
+    children:
+    - CHART-tabla_contribucion
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+  HEADER-S10:
+    type: HEADER
+    id: HEADER-S10
+    children: []
+    meta:
+      background: BACKGROUND_TRANSPARENT
+      headerSize: MEDIUM_HEADER
+      text: 4 · Anomalías y puntos de atención
+    parents:
+    - ROOT_ID
+    - GRID_ID
+  CHART-serie_cobertura:
+    type: CHART
+    id: CHART-serie_cobertura
+    children: []
+    meta:
+      chartId: 9011
+      uuid: 91b72514-defe-513f-82e8-1ec3c37f4510
+      sliceName: Cobertura de reporte diario
+      width: 5
+      height: 38
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-R11
+  CHART-tabla_atipicos:
+    type: CHART
+    id: CHART-tabla_atipicos
+    children: []
+    meta:
+      chartId: 9012
+      uuid: 52ad6791-f800-55cb-8c0e-e8b978ba38e2
+      sliceName: Movimientos atípicos (Top 50 por magnitud)
+      width: 7
+      height: 38
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-R11
+  ROW-R11:
+    type: ROW
+    id: ROW-R11
+    children:
+    - CHART-serie_cobertura
+    - CHART-tabla_atipicos
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+  HEADER-S12:
+    type: HEADER
+    id: HEADER-S12
+    children: []
+    meta:
+      background: BACKGROUND_TRANSPARENT
+      headerSize: MEDIUM_HEADER
+      text: 5 · Detalle transaccional
+    parents:
+    - ROOT_ID
+    - GRID_ID
+  CHART-tabla_detalle:
+    type: CHART
+    id: CHART-tabla_detalle
+    children: []
+    meta:
+      chartId: 9013
+      uuid: 74ca4a16-d286-5142-9565-393dc65bc05e
+      sliceName: Detalle de saldos y movimientos
+      width: 12
+      height: 80
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-R13
+  ROW-R13:
+    type: ROW
+    id: ROW-R13
+    children:
+    - CHART-tabla_detalle
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+metadata:
+  color_scheme: supersetColors
+  refresh_frequency: 0
+  expanded_slices: {}
+  label_colors: {}
+  shared_label_colors: []
+  timed_refresh_immune_slices: []
+  cross_filters_enabled: true
+  default_filters: '{}'
+  chart_configuration: {}
+  native_filter_configuration:
+  - id: NATIVE_FILTER-periodo
+    name: Período (rango custom)
+    filterType: filter_time
+    targets:
+    - {}
+    controlValues: {}
+    defaultDataMask:
+      extraFormData:
+        time_range: '2025-11-13 : '
+      filterState:
+        value: '2025-11-13 : '
+      ownState: {}
+    cascadeParentIds: []
+    description: Rango de fechas libre (custom). Aplica a todo el tablero y se combina con los filtros de fecha por selección.
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded: []
+    type: NATIVE_FILTER
+    chartsInScope:
+    - 9001
+    - 9002
+    - 9003
+    - 9004
+    - 9005
+    - 9006
+    - 9007
+    - 9008
+    - 9009
+    - 9010
+    - 9011
+    - 9012
+    - 9013
+    tabsInScope: []
+  - id: NATIVE_FILTER-fecha-desde
+    name: Fecha de saldo — desde
+    filterType: filter_select
+    targets:
+    - column:
+        name: fecha_desde
+      datasetUuid: 34acd1f4-faf5-58f4-b984-4c4edb9dc521
+    controlValues:
+      defaultToFirstItem: false
+      enableEmptyFilter: false
+      inverseSelection: false
+      multiSelect: false
+      searchAllOptions: false
+      sortAscending: false
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    cascadeParentIds: []
+    description: Fechas con saldos reportados. Fija el inicio del rango (Fecha >= seleccionada).
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded: []
+    type: NATIVE_FILTER
+    chartsInScope:
+    - 9001
+    - 9002
+    - 9003
+    - 9004
+    - 9005
+    - 9006
+    - 9007
+    - 9008
+    - 9009
+    - 9010
+    - 9011
+    - 9012
+    - 9013
+    tabsInScope: []
+  - id: NATIVE_FILTER-fecha-hasta
+    name: Fecha de saldo — hasta
+    filterType: filter_select
+    targets:
+    - column:
+        name: fecha_hasta
+      datasetUuid: 34acd1f4-faf5-58f4-b984-4c4edb9dc521
+    controlValues:
+      defaultToFirstItem: false
+      enableEmptyFilter: false
+      inverseSelection: false
+      multiSelect: false
+      searchAllOptions: false
+      sortAscending: false
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    cascadeParentIds: []
+    description: Fechas con saldos reportados. Fija el corte del rango (Fecha <= seleccionada).
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded: []
+    type: NATIVE_FILTER
+    chartsInScope:
+    - 9001
+    - 9002
+    - 9003
+    - 9004
+    - 9005
+    - 9006
+    - 9007
+    - 9008
+    - 9009
+    - 9010
+    - 9011
+    - 9012
+    - 9013
+    tabsInScope: []
+  - id: NATIVE_FILTER-proyecto
+    name: Proyecto
+    filterType: filter_select
+    targets:
+    - column:
+        name: Proyecto
+      datasetUuid: 34acd1f4-faf5-58f4-b984-4c4edb9dc521
+    controlValues:
+      defaultToFirstItem: false
+      enableEmptyFilter: false
+      inverseSelection: false
+      multiSelect: true
+      searchAllOptions: false
+      sortAscending: true
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    cascadeParentIds: []
+    description: ''
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded: []
+    type: NATIVE_FILTER
+    chartsInScope:
+    - 9001
+    - 9002
+    - 9003
+    - 9004
+    - 9005
+    - 9006
+    - 9007
+    - 9008
+    - 9009
+    - 9010
+    - 9011
+    - 9012
+    - 9013
+    tabsInScope: []
+  - id: NATIVE_FILTER-etapa
+    name: Etapa
+    filterType: filter_select
+    targets:
+    - column:
+        name: Etapa
+      datasetUuid: 34acd1f4-faf5-58f4-b984-4c4edb9dc521
+    controlValues:
+      defaultToFirstItem: false
+      enableEmptyFilter: false
+      inverseSelection: false
+      multiSelect: true
+      searchAllOptions: false
+      sortAscending: true
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    cascadeParentIds: []
+    description: ''
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded: []
+    type: NATIVE_FILTER
+    chartsInScope:
+    - 9001
+    - 9002
+    - 9003
+    - 9004
+    - 9005
+    - 9006
+    - 9007
+    - 9008
+    - 9009
+    - 9010
+    - 9011
+    - 9012
+    - 9013
+    tabsInScope: []
+  - id: NATIVE_FILTER-cuenta
+    name: Cuenta de encargo
+    filterType: filter_select
+    targets:
+    - column:
+        name: Cuenta
+      datasetUuid: 34acd1f4-faf5-58f4-b984-4c4edb9dc521
+    controlValues:
+      defaultToFirstItem: false
+      enableEmptyFilter: false
+      inverseSelection: false
+      multiSelect: true
+      searchAllOptions: false
+      sortAscending: true
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    cascadeParentIds: []
+    description: ''
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded: []
+    type: NATIVE_FILTER
+    chartsInScope:
+    - 9001
+    - 9002
+    - 9003
+    - 9004
+    - 9005
+    - 9006
+    - 9007
+    - 9008
+    - 9009
+    - 9010
+    - 9011
+    - 9012
+    - 9013
+    tabsInScope: []
+  - id: NATIVE_FILTER-entidad
+    name: Entidad financiera
+    filterType: filter_select
+    targets:
+    - column:
+        name: Entidad_financiera
+      datasetUuid: 34acd1f4-faf5-58f4-b984-4c4edb9dc521
+    controlValues:
+      defaultToFirstItem: false
+      enableEmptyFilter: false
+      inverseSelection: false
+      multiSelect: true
+      searchAllOptions: false
+      sortAscending: true
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    cascadeParentIds: []
+    description: ''
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded: []
+    type: NATIVE_FILTER
+    chartsInScope:
+    - 9001
+    - 9002
+    - 9003
+    - 9004
+    - 9005
+    - 9006
+    - 9007
+    - 9008
+    - 9009
+    - 9010
+    - 9011
+    - 9012
+    - 9013
+    tabsInScope: []
+  - id: NATIVE_FILTER-origen
+    name: Origen
+    filterType: filter_select
+    targets:
+    - column:
+        name: Origen
+      datasetUuid: 34acd1f4-faf5-58f4-b984-4c4edb9dc521
+    controlValues:
+      defaultToFirstItem: false
+      enableEmptyFilter: false
+      inverseSelection: false
+      multiSelect: true
+      searchAllOptions: false
+      sortAscending: true
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    cascadeParentIds: []
+    description: ''
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded: []
+    type: NATIVE_FILTER
+    chartsInScope:
+    - 9001
+    - 9002
+    - 9003
+    - 9004
+    - 9005
+    - 9006
+    - 9007
+    - 9008
+    - 9009
+    - 9010
+    - 9011
+    - 9012
+    - 9013
+    tabsInScope: []
+  - id: NATIVE_FILTER-preventa
+    name: ¿Es preventa?
+    filterType: filter_select
+    targets:
+    - column:
+        name: Es_preventa
+      datasetUuid: 34acd1f4-faf5-58f4-b984-4c4edb9dc521
+    controlValues:
+      defaultToFirstItem: false
+      enableEmptyFilter: false
+      inverseSelection: false
+      multiSelect: true
+      searchAllOptions: false
+      sortAscending: true
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    cascadeParentIds: []
+    description: Solo aplica a cuentas BLOO; las cuentas SFTP no tienen esta marca.
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded: []
+    type: NATIVE_FILTER
+    chartsInScope:
+    - 9001
+    - 9002
+    - 9003
+    - 9004
+    - 9005
+    - 9006
+    - 9007
+    - 9008
+    - 9009
+    - 9010
+    - 9011
+    - 9012
+    - 9013
+    tabsInScope: []
+version: 1.0.0

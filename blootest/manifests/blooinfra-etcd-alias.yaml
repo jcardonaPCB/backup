@@ -1,0 +1,29 @@
+# =============================================================================
+# blooinfra namespace + etcd ExternalName alias
+#
+# The blooquality-api-j hardcodes ETCD_HOST=etcd.blooinfra.svc for Spark jobs.
+# In k3d, etcd runs in the bloo-test namespace. This manifest creates:
+#   - namespace "blooinfra"
+#   - ExternalName Service "etcd" in blooinfra → etcd.bloo-test.svc.cluster.local
+#
+# DNS resolution from any k3d pod:
+#   etcd.blooinfra.svc  →  etcd.blooinfra.svc.cluster.local
+#                       →  etcd.bloo-test.svc.cluster.local
+#                       →  etcd pod in bloo-test namespace (port 2379)
+# =============================================================================
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: blooinfra
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: etcd
+  namespace: blooinfra
+spec:
+  type: ExternalName
+  externalName: etcd.bloo-test.svc.cluster.local
+  ports:
+    - port: 2379
+      protocol: TCP

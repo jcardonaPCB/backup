@@ -1,0 +1,881 @@
+dashboard_title: Ospinas Saldos
+description: null
+css: ''
+slug: null
+certified_by: ''
+certification_details: ''
+published: false
+uuid: 82b144f8-a06e-4247-a418-e72798e0ef7c
+position:
+  CHART-explore-396-1:
+    children: []
+    id: CHART-explore-396-1
+    meta:
+      chartId: 396
+      height: 50
+      sliceName: Tendencia del saldo
+      uuid: b2756c34-b235-42f1-b98f-7748cc7cdeb0
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-zHq3u-b9hgEk8-xyykDRJ
+    - TAB-1ZndYMHD2zZB3jV0DoeGs
+    - ROW-7xo2Zd8G4JLCOlXTfRaX2
+    type: CHART
+  CHART-explore-405-1:
+    children: []
+    id: CHART-explore-405-1
+    meta:
+      chartId: 405
+      height: 25
+      sliceName: Delta de saldos %
+      uuid: 9504febe-a9e0-46ef-a0fe-8fc1431c674a
+      width: 2
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-zHq3u-b9hgEk8-xyykDRJ
+    - TAB-1ZndYMHD2zZB3jV0DoeGs
+    - ROW-XAjv5Dw0iq5k8M7fQKibK
+    - COLUMN-nZlbHKXb_GPIWFXT0aXdD
+    - ROW-3A_HJmOje7kcDR4s3cZnM
+    - COLUMN-_DiA4gPRl47fpoAaOOAWR
+    type: CHART
+  CHART-explore-408-1:
+    children: []
+    id: CHART-explore-408-1
+    meta:
+      chartId: 408
+      height: 25
+      sliceName: Saldo mas reciente
+      uuid: 20279f97-091b-41b2-8484-44d5f985f34b
+      width: 3
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-zHq3u-b9hgEk8-xyykDRJ
+    - TAB-1ZndYMHD2zZB3jV0DoeGs
+    - ROW-XAjv5Dw0iq5k8M7fQKibK
+    - COLUMN-ht2L1_5jE2JPCwlwpwhi-
+    type: CHART
+  CHART-explore-409-1:
+    children: []
+    id: CHART-explore-409-1
+    meta:
+      chartId: 409
+      height: 25
+      sliceName: Delta de saldos $
+      uuid: 9850dbf8-a507-4814-adcb-8e5ff7a489f4
+      width: 3
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-zHq3u-b9hgEk8-xyykDRJ
+    - TAB-1ZndYMHD2zZB3jV0DoeGs
+    - ROW-XAjv5Dw0iq5k8M7fQKibK
+    - COLUMN-nZlbHKXb_GPIWFXT0aXdD
+    - ROW-3A_HJmOje7kcDR4s3cZnM
+    - COLUMN-MLreIJu8qDK-oPH1l2yUq
+    type: CHART
+  CHART-explore-462-1:
+    children: []
+    id: CHART-explore-462-1
+    meta:
+      chartId: 462
+      height: 25
+      sliceName: Saldo mas antiguo
+      uuid: fb865416-0c22-4e3c-b033-36f8641bb387
+      width: 4
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-zHq3u-b9hgEk8-xyykDRJ
+    - TAB-1ZndYMHD2zZB3jV0DoeGs
+    - ROW-XAjv5Dw0iq5k8M7fQKibK
+    - COLUMN-ht2L1_5jE2JPCwlwpwhi-
+    - ROW-zz1qdlONS_00JJmP4f6va
+    type: CHART
+  CHART-explore-816-1:
+    children: []
+    id: CHART-explore-816-1
+    meta:
+      chartId: 816
+      height: 96
+      sliceName: Tabla saldos
+      uuid: e9e4becc-7b64-4f5f-8d5e-420a72c813a2
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-zHq3u-b9hgEk8-xyykDRJ
+    - TAB-U2NS3XZV6bHmhbLbHynTF
+    - ROW-4I2ewiWJofidtmCAQqRVI
+    type: CHART
+  CHART-explore-817-1:
+    children: []
+    id: CHART-explore-817-1
+    meta:
+      chartId: 817
+      height: 25
+      sliceName: Delta de saldos agrupado
+      uuid: de4bc7ee-6a1f-4bf8-9768-0f586fd2bc09
+      width: 8
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-zHq3u-b9hgEk8-xyykDRJ
+    - TAB-1ZndYMHD2zZB3jV0DoeGs
+    - ROW-XAjv5Dw0iq5k8M7fQKibK
+    - COLUMN-nZlbHKXb_GPIWFXT0aXdD
+    type: CHART
+  CHART-explore-858-1:
+    children: []
+    id: CHART-explore-858-1
+    meta:
+      chartId: 858
+      height: 21
+      sliceName: Total saldo
+      uuid: 9f21dd3e-81c9-4d42-86b3-c9260b54c7b4
+      width: 3
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-zHq3u-b9hgEk8-xyykDRJ
+    - TAB-U2NS3XZV6bHmhbLbHynTF
+    - ROW-uH95abCqFhwfPIuRZKlUy
+    type: CHART
+  CHART-explore-859-1:
+    children: []
+    id: CHART-explore-859-1
+    meta:
+      chartId: 859
+      height: 25
+      sliceName: Total saldo fecha corte
+      uuid: c2fff999-56f8-4408-a39a-7b7858c0ff59
+      width: 3
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-zHq3u-b9hgEk8-xyykDRJ
+    - TAB-1ZndYMHD2zZB3jV0DoeGs
+    - ROW-XAjv5Dw0iq5k8M7fQKibK
+    - COLUMN-nZlbHKXb_GPIWFXT0aXdD
+    - ROW-3A_HJmOje7kcDR4s3cZnM
+    - COLUMN-HHdoM9kXMR3gf4RvW0cxW
+    type: CHART
+  CHART-f1FHgqgcadSQ4EBtccVXQ:
+    children: []
+    id: CHART-f1FHgqgcadSQ4EBtccVXQ
+    meta:
+      chartId: 751
+      height: 51
+      sliceName: KPIs mensuales
+      uuid: eb6aea6a-f41c-4ce2-81b1-c8dde721551f
+      width: 6
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-zHq3u-b9hgEk8-xyykDRJ
+    - TAB-1ZndYMHD2zZB3jV0DoeGs
+    - ROW-2C3NCUUPW5kKBYg69JMbQ
+    type: CHART
+  CHART-yzNkl1723objsXuPFSgqH:
+    children: []
+    id: CHART-yzNkl1723objsXuPFSgqH
+    meta:
+      chartId: 463
+      height: 47
+      sliceName: KPIs semanales
+      uuid: 4bf80982-6666-42a6-aab1-762e90d7b114
+      width: 6
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-zHq3u-b9hgEk8-xyykDRJ
+    - TAB-1ZndYMHD2zZB3jV0DoeGs
+    - ROW-2C3NCUUPW5kKBYg69JMbQ
+    type: CHART
+  COLUMN-HHdoM9kXMR3gf4RvW0cxW:
+    children:
+    - CHART-explore-859-1
+    id: COLUMN-HHdoM9kXMR3gf4RvW0cxW
+    meta:
+      background: BACKGROUND_TRANSPARENT
+      width: 3
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-zHq3u-b9hgEk8-xyykDRJ
+    - TAB-1ZndYMHD2zZB3jV0DoeGs
+    - ROW-XAjv5Dw0iq5k8M7fQKibK
+    - COLUMN-nZlbHKXb_GPIWFXT0aXdD
+    - ROW-3A_HJmOje7kcDR4s3cZnM
+    type: COLUMN
+  COLUMN-MLreIJu8qDK-oPH1l2yUq:
+    children:
+    - CHART-explore-409-1
+    id: COLUMN-MLreIJu8qDK-oPH1l2yUq
+    meta:
+      background: BACKGROUND_TRANSPARENT
+      width: 3
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-zHq3u-b9hgEk8-xyykDRJ
+    - TAB-1ZndYMHD2zZB3jV0DoeGs
+    - ROW-XAjv5Dw0iq5k8M7fQKibK
+    - COLUMN-nZlbHKXb_GPIWFXT0aXdD
+    - ROW-3A_HJmOje7kcDR4s3cZnM
+    type: COLUMN
+  COLUMN-_DiA4gPRl47fpoAaOOAWR:
+    children:
+    - CHART-explore-405-1
+    id: COLUMN-_DiA4gPRl47fpoAaOOAWR
+    meta:
+      background: BACKGROUND_TRANSPARENT
+      width: 2
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-zHq3u-b9hgEk8-xyykDRJ
+    - TAB-1ZndYMHD2zZB3jV0DoeGs
+    - ROW-XAjv5Dw0iq5k8M7fQKibK
+    - COLUMN-nZlbHKXb_GPIWFXT0aXdD
+    - ROW-3A_HJmOje7kcDR4s3cZnM
+    type: COLUMN
+  COLUMN-ht2L1_5jE2JPCwlwpwhi-:
+    children:
+    - CHART-explore-408-1
+    - ROW-zz1qdlONS_00JJmP4f6va
+    id: COLUMN-ht2L1_5jE2JPCwlwpwhi-
+    meta:
+      background: BACKGROUND_TRANSPARENT
+      width: 4
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-zHq3u-b9hgEk8-xyykDRJ
+    - TAB-1ZndYMHD2zZB3jV0DoeGs
+    - ROW-XAjv5Dw0iq5k8M7fQKibK
+    type: COLUMN
+  COLUMN-nZlbHKXb_GPIWFXT0aXdD:
+    children:
+    - ROW-3A_HJmOje7kcDR4s3cZnM
+    - CHART-explore-817-1
+    id: COLUMN-nZlbHKXb_GPIWFXT0aXdD
+    meta:
+      background: BACKGROUND_TRANSPARENT
+      width: 8
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-zHq3u-b9hgEk8-xyykDRJ
+    - TAB-1ZndYMHD2zZB3jV0DoeGs
+    - ROW-XAjv5Dw0iq5k8M7fQKibK
+    type: COLUMN
+  DASHBOARD_VERSION_KEY: v2
+  GRID_ID:
+    children:
+    - HEADER-eR8EBZKlQFyY5boAuRUR1
+    - TABS-zHq3u-b9hgEk8-xyykDRJ
+    id: GRID_ID
+    parents:
+    - ROOT_ID
+    type: GRID
+  HEADER-eR8EBZKlQFyY5boAuRUR1:
+    children: []
+    id: HEADER-eR8EBZKlQFyY5boAuRUR1
+    meta:
+      background: BACKGROUND_TRANSPARENT
+      headerSize: MEDIUM_HEADER
+      text: Saldos
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    type: HEADER
+  HEADER-o9cIuSB9OcqtxhfwUz1V1:
+    children: []
+    id: HEADER-o9cIuSB9OcqtxhfwUz1V1
+    meta:
+      background: BACKGROUND_TRANSPARENT
+      headerSize: MEDIUM_HEADER
+      text: Canje proceso
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-zHq3u-b9hgEk8-xyykDRJ
+    - TAB-1ZndYMHD2zZB3jV0DoeGs
+    type: HEADER
+  HEADER_ID:
+    id: HEADER_ID
+    meta:
+      text: Ospinas Saldos
+    type: HEADER
+  ROOT_ID:
+    children:
+    - GRID_ID
+    id: ROOT_ID
+    type: ROOT
+  ROW-2C3NCUUPW5kKBYg69JMbQ:
+    children:
+    - CHART-yzNkl1723objsXuPFSgqH
+    - CHART-f1FHgqgcadSQ4EBtccVXQ
+    id: ROW-2C3NCUUPW5kKBYg69JMbQ
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-zHq3u-b9hgEk8-xyykDRJ
+    - TAB-1ZndYMHD2zZB3jV0DoeGs
+    type: ROW
+  ROW-3A_HJmOje7kcDR4s3cZnM:
+    children:
+    - COLUMN-HHdoM9kXMR3gf4RvW0cxW
+    - COLUMN-MLreIJu8qDK-oPH1l2yUq
+    - COLUMN-_DiA4gPRl47fpoAaOOAWR
+    id: ROW-3A_HJmOje7kcDR4s3cZnM
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-zHq3u-b9hgEk8-xyykDRJ
+    - TAB-1ZndYMHD2zZB3jV0DoeGs
+    - ROW-XAjv5Dw0iq5k8M7fQKibK
+    - COLUMN-nZlbHKXb_GPIWFXT0aXdD
+    type: ROW
+  ROW-4I2ewiWJofidtmCAQqRVI:
+    children:
+    - CHART-explore-816-1
+    id: ROW-4I2ewiWJofidtmCAQqRVI
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-zHq3u-b9hgEk8-xyykDRJ
+    - TAB-U2NS3XZV6bHmhbLbHynTF
+    type: ROW
+  ROW-7xo2Zd8G4JLCOlXTfRaX2:
+    children:
+    - CHART-explore-396-1
+    id: ROW-7xo2Zd8G4JLCOlXTfRaX2
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-zHq3u-b9hgEk8-xyykDRJ
+    - TAB-1ZndYMHD2zZB3jV0DoeGs
+    type: ROW
+  ROW-XAjv5Dw0iq5k8M7fQKibK:
+    children:
+    - COLUMN-ht2L1_5jE2JPCwlwpwhi-
+    - COLUMN-nZlbHKXb_GPIWFXT0aXdD
+    id: ROW-XAjv5Dw0iq5k8M7fQKibK
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-zHq3u-b9hgEk8-xyykDRJ
+    - TAB-1ZndYMHD2zZB3jV0DoeGs
+    type: ROW
+  ROW-uH95abCqFhwfPIuRZKlUy:
+    children:
+    - CHART-explore-858-1
+    id: ROW-uH95abCqFhwfPIuRZKlUy
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-zHq3u-b9hgEk8-xyykDRJ
+    - TAB-U2NS3XZV6bHmhbLbHynTF
+    type: ROW
+  ROW-zz1qdlONS_00JJmP4f6va:
+    children:
+    - CHART-explore-462-1
+    id: ROW-zz1qdlONS_00JJmP4f6va
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-zHq3u-b9hgEk8-xyykDRJ
+    - TAB-1ZndYMHD2zZB3jV0DoeGs
+    - ROW-XAjv5Dw0iq5k8M7fQKibK
+    - COLUMN-ht2L1_5jE2JPCwlwpwhi-
+    type: ROW
+  TAB-1ZndYMHD2zZB3jV0DoeGs:
+    children:
+    - ROW-XAjv5Dw0iq5k8M7fQKibK
+    - HEADER-o9cIuSB9OcqtxhfwUz1V1
+    - ROW-2C3NCUUPW5kKBYg69JMbQ
+    - ROW-7xo2Zd8G4JLCOlXTfRaX2
+    id: TAB-1ZndYMHD2zZB3jV0DoeGs
+    meta:
+      defaultText: Tab title
+      placeholder: Tab title
+      text: General
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-zHq3u-b9hgEk8-xyykDRJ
+    type: TAB
+  TAB-U2NS3XZV6bHmhbLbHynTF:
+    children:
+    - ROW-uH95abCqFhwfPIuRZKlUy
+    - ROW-4I2ewiWJofidtmCAQqRVI
+    id: TAB-U2NS3XZV6bHmhbLbHynTF
+    meta:
+      defaultText: Tab title
+      placeholder: Tab title
+      text: Detalle
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-zHq3u-b9hgEk8-xyykDRJ
+    type: TAB
+  TABS-zHq3u-b9hgEk8-xyykDRJ:
+    children:
+    - TAB-1ZndYMHD2zZB3jV0DoeGs
+    - TAB-U2NS3XZV6bHmhbLbHynTF
+    id: TABS-zHq3u-b9hgEk8-xyykDRJ
+    meta: {}
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    type: TABS
+metadata:
+  chart_configuration:
+    '396':
+      id: 396
+      crossFilters:
+        scope: global
+        chartsInScope:
+        - 405
+        - 408
+        - 409
+        - 462
+        - 463
+        - 751
+        - 817
+        - 859
+    '463':
+      id: 463
+      crossFilters:
+        scope: global
+        chartsInScope:
+        - 396
+        - 405
+        - 408
+        - 409
+        - 462
+        - 751
+        - 817
+        - 859
+    '751':
+      id: 751
+      crossFilters:
+        scope: global
+        chartsInScope:
+        - 396
+        - 405
+        - 408
+        - 409
+        - 462
+        - 463
+        - 817
+        - 859
+    '816':
+      id: 816
+      crossFilters:
+        scope: global
+        chartsInScope:
+        - 396
+        - 405
+        - 408
+        - 409
+        - 462
+        - 463
+        - 751
+        - 817
+        - 859
+    '817':
+      id: 817
+      crossFilters:
+        scope: global
+        chartsInScope:
+        - 396
+        - 405
+        - 408
+        - 409
+        - 462
+        - 463
+        - 751
+        - 859
+  global_chart_configuration:
+    scope:
+      rootPath:
+      - TAB-1ZndYMHD2zZB3jV0DoeGs
+      excluded:
+      - 403
+      - 404
+      - 410
+      - 411
+      - 412
+      - 413
+    chartsInScope:
+    - 396
+    - 405
+    - 408
+    - 409
+    - 462
+    - 463
+    - 751
+    - 817
+    - 859
+  map_label_colors:
+    Saldo cuenta: '#1FA8C9'
+  color_scheme: ''
+  refresh_frequency: 0
+  color_scheme_domain: []
+  expanded_slices: {}
+  label_colors: {}
+  shared_label_colors: []
+  timed_refresh_immune_slices: []
+  cross_filters_enabled: true
+  default_filters: '{}'
+  native_filter_configuration:
+  - cascadeParentIds: []
+    chartsInScope:
+    - 463
+    - 751
+    - 859
+    - 816
+    - 396
+    - 405
+    - 409
+    - 817
+    - 858
+    controlValues:
+      defaultToFirstItem: false
+      enableEmptyFilter: false
+      inverseSelection: false
+      multiSelect: false
+      searchAllOptions: false
+      sortAscending: false
+    defaultDataMask:
+      extraFormData:
+        filters:
+        - col: fecha_inicio
+          op: IN
+          val:
+          - 1767225600000
+      filterState:
+        label: '2026-01-01'
+        validateMessage: false
+        validateStatus: false
+        value:
+        - 1767225600000
+    description: ''
+    filterType: filter_select
+    id: NATIVE_FILTER-YN8gawOER_l9RxrShyGmF
+    name: Fecha saldo inicial
+    scope:
+      excluded:
+      - 408
+      - 462
+      rootPath:
+      - TAB-1ZndYMHD2zZB3jV0DoeGs
+      - TAB-U2NS3XZV6bHmhbLbHynTF
+    tabsInScope:
+    - TAB-1ZndYMHD2zZB3jV0DoeGs
+    - TAB-U2NS3XZV6bHmhbLbHynTF
+    targets:
+    - column:
+        name: fecha_inicio
+      datasetUuid: 3256fd8a-2333-4e4f-9971-6e7542db6fd8
+    type: NATIVE_FILTER
+  - cascadeParentIds: []
+    chartsInScope:
+    - 463
+    - 751
+    - 405
+    - 409
+    - 817
+    controlValues:
+      defaultToFirstItem: false
+      enableEmptyFilter: false
+      inverseSelection: false
+      multiSelect: false
+      searchAllOptions: false
+      sortAscending: false
+    defaultDataMask:
+      extraFormData:
+        filters:
+        - col: fecha_fin
+          op: IN
+          val:
+          - 1769731200000
+      filterState:
+        label: '2026-01-30'
+        validateMessage: false
+        validateStatus: false
+        value:
+        - 1769731200000
+    description: ''
+    filterType: filter_select
+    id: NATIVE_FILTER-yhgWoIqtX4skEYFVcA5Zo
+    name: Fecha saldo fin
+    scope:
+      excluded:
+      - 396
+      - 408
+      - 462
+      - 859
+      rootPath:
+      - TAB-1ZndYMHD2zZB3jV0DoeGs
+    tabsInScope:
+    - TAB-1ZndYMHD2zZB3jV0DoeGs
+    targets:
+    - column:
+        name: fecha_fin
+      datasetUuid: 3256fd8a-2333-4e4f-9971-6e7542db6fd8
+    type: NATIVE_FILTER
+  - cascadeParentIds:
+    - NATIVE_FILTER-YN8gawOER_l9RxrShyGmF
+    controlValues:
+      defaultToFirstItem: false
+      enableEmptyFilter: false
+      inverseSelection: false
+      multiSelect: true
+      searchAllOptions: false
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    description: ''
+    filterType: filter_select
+    id: NATIVE_FILTER-aZNOJ_or-fWVqbmlPzSAs
+    name: Proyecto
+    scope:
+      excluded:
+      - 396
+      - 405
+      - 409
+      - 462
+      - 817
+      - 751
+      - 463
+      rootPath:
+      - TAB-1ZndYMHD2zZB3jV0DoeGs
+      - TAB-U2NS3XZV6bHmhbLbHynTF
+    targets:
+    - column:
+        name: Nombre_Proyecto
+      datasetUuid: 3256fd8a-2333-4e4f-9971-6e7542db6fd8
+    type: NATIVE_FILTER
+    chartsInScope:
+    - 859
+    - 816
+    - 408
+    - 858
+    tabsInScope:
+    - TAB-1ZndYMHD2zZB3jV0DoeGs
+    - TAB-U2NS3XZV6bHmhbLbHynTF
+  - cascadeParentIds:
+    - NATIVE_FILTER-YN8gawOER_l9RxrShyGmF
+    chartsInScope:
+    - 462
+    - 816
+    - 408
+    - 858
+    controlValues:
+      defaultToFirstItem: false
+      enableEmptyFilter: false
+      inverseSelection: false
+      multiSelect: true
+      searchAllOptions: false
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    description: ''
+    filterType: filter_select
+    id: NATIVE_FILTER-r8-wRhseoldxG3xGsHXdb
+    name: Etapa
+    scope:
+      excluded:
+      - 396
+      - 403
+      - 405
+      - 409
+      - 463
+      - 751
+      - 817
+      rootPath:
+      - ROOT_ID
+    tabsInScope:
+    - TAB-1ZndYMHD2zZB3jV0DoeGs
+    - TAB-U2NS3XZV6bHmhbLbHynTF
+    targets:
+    - column:
+        name: etapa_proyecto
+      datasetUuid: 3256fd8a-2333-4e4f-9971-6e7542db6fd8
+    type: NATIVE_FILTER
+  - cascadeParentIds:
+    - NATIVE_FILTER-YN8gawOER_l9RxrShyGmF
+    controlValues:
+      defaultToFirstItem: false
+      enableEmptyFilter: false
+      inverseSelection: false
+      multiSelect: true
+      searchAllOptions: false
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    description: ''
+    filterType: filter_select
+    id: NATIVE_FILTER-nNhsVp5mKD3us_DcnVwtb
+    name: Entidad financiera
+    scope:
+      excluded:
+      - 396
+      - 405
+      - 409
+      - 462
+      - 817
+      - 751
+      - 463
+      rootPath:
+      - TAB-1ZndYMHD2zZB3jV0DoeGs
+      - TAB-U2NS3XZV6bHmhbLbHynTF
+    targets:
+    - column:
+        name: Entidad_financiera
+      datasetUuid: 3256fd8a-2333-4e4f-9971-6e7542db6fd8
+    type: NATIVE_FILTER
+    chartsInScope:
+    - 859
+    - 816
+    - 408
+    - 858
+    tabsInScope:
+    - TAB-1ZndYMHD2zZB3jV0DoeGs
+    - TAB-U2NS3XZV6bHmhbLbHynTF
+  - cascadeParentIds:
+    - NATIVE_FILTER-YN8gawOER_l9RxrShyGmF
+    controlValues:
+      defaultToFirstItem: false
+      enableEmptyFilter: false
+      inverseSelection: false
+      multiSelect: true
+      searchAllOptions: false
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    description: ''
+    filterType: filter_select
+    id: NATIVE_FILTER-oDvd-TAdC5fRJ3heCSMOZ
+    name: Cuenta
+    scope:
+      excluded:
+      - 405
+      - 409
+      - 462
+      - 817
+      rootPath:
+      - TAB-1ZndYMHD2zZB3jV0DoeGs
+      - TAB-U2NS3XZV6bHmhbLbHynTF
+    targets:
+    - column:
+        name: encargo_cuenta
+      datasetUuid: 3256fd8a-2333-4e4f-9971-6e7542db6fd8
+    type: NATIVE_FILTER
+    chartsInScope:
+    - 463
+    - 751
+    - 859
+    - 816
+    - 396
+    - 408
+    - 858
+    tabsInScope:
+    - TAB-1ZndYMHD2zZB3jV0DoeGs
+    - TAB-U2NS3XZV6bHmhbLbHynTF
+  - cascadeParentIds:
+    - NATIVE_FILTER-YN8gawOER_l9RxrShyGmF
+    controlValues:
+      defaultToFirstItem: false
+      enableEmptyFilter: false
+      inverseSelection: false
+      multiSelect: true
+      searchAllOptions: false
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    description: ''
+    filterType: filter_select
+    id: NATIVE_FILTER-_Q_qGN7r6uU9FrTXnns85
+    name: Origen
+    scope:
+      excluded: []
+      rootPath:
+      - TAB-U2NS3XZV6bHmhbLbHynTF
+    targets:
+    - column:
+        name: origen
+      datasetUuid: 3256fd8a-2333-4e4f-9971-6e7542db6fd8
+    type: NATIVE_FILTER
+    chartsInScope:
+    - 816
+    - 858
+    tabsInScope:
+    - TAB-U2NS3XZV6bHmhbLbHynTF
+  - id: NATIVE_FILTER-bJQZxfV7HtcOKc6siQvdA
+    controlValues:
+      enableEmptyFilter: false
+      defaultToFirstItem: false
+      multiSelect: true
+      searchAllOptions: false
+      inverseSelection: false
+    name: Cuentas es Preventa?
+    filterType: filter_select
+    targets:
+    - column:
+        name: Es_preventa
+      datasetUuid: 3256fd8a-2333-4e4f-9971-6e7542db6fd8
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    cascadeParentIds: []
+    scope:
+      excluded:
+      - 396
+      - 405
+      - 409
+      - 462
+      - 463
+      - 751
+      - 817
+      rootPath:
+      - ROOT_ID
+    type: NATIVE_FILTER
+    description: ''
+    chartsInScope:
+    - 859
+    - 816
+    - 408
+    - 858
+    tabsInScope:
+    - TAB-1ZndYMHD2zZB3jV0DoeGs
+    - TAB-U2NS3XZV6bHmhbLbHynTF
+version: 1.0.0

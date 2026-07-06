@@ -1,0 +1,56 @@
+slice_name: Filas remediadas
+description: null
+certified_by: null
+certification_details: null
+viz_type: big_number_total
+params:
+  datasource: 216__table
+  viz_type: big_number_total
+  slice_id: 585
+  metric:
+    aggregate: SUM
+    column:
+      advanced_data_type: null
+      changed_on: '2026-02-26T12:52:59.891406'
+      column_name: registros_remediados
+      created_on: '2026-02-26T12:52:59.891404'
+      description: null
+      expression: null
+      extra: null
+      filterable: true
+      groupby: true
+      id: 9393
+      is_active: true
+      is_dttm: false
+      python_date_format: null
+      type: INTEGER
+      type_generic: 0
+      uuid: 06c47949-7d87-4382-a9ef-62ca48d7fb3d
+      verbose_name: null
+    datasourceWarning: false
+    expressionType: SIMPLE
+    hasCustomLabel: false
+    label: SUM(registros_remediados)
+    optionName: metric_82zno2kl4t7_7tri91r9q46
+    sqlExpression: null
+  adhoc_filters:
+  - clause: WHERE
+    subject: fecha_remediacion
+    operator: TEMPORAL_RANGE
+    comparator: No filter
+    expressionType: SIMPLE
+  header_font_size: 0.5
+  subheader_font_size: 0.2
+  y_axis_format: ',d'
+  time_format: '%d/%m/%Y'
+  conditional_formatting: []
+  extra_form_data: {}
+  dashboards:
+  - 49
+query_context: '{"datasource":{"id":216,"type":"table"},"force":false,"queries":[{"filters":[{"col":"fecha_remediacion","op":"TEMPORAL_RANGE","val":"No
+  filter"}],"extras":{"having":"","where":""},"applied_time_extras":{},"columns":[],"metrics":[{"aggregate":"SUM","column":{"advanced_data_type":null,"changed_on":"2026-02-26T12:52:59.891406","column_name":"registros_remediados","created_on":"2026-02-26T12:52:59.891404","description":null,"expression":null,"extra":null,"filterable":true,"groupby":true,"id":9393,"is_active":true,"is_dttm":false,"python_date_format":null,"type":"INTEGER","type_generic":0,"uuid":"06c47949-7d87-4382-a9ef-62ca48d7fb3d","verbose_name":null},"datasourceWarning":false,"expressionType":"SIMPLE","hasCustomLabel":false,"label":"SUM(registros_remediados)","optionName":"metric_82zno2kl4t7_7tri91r9q46","sqlExpression":null}],"annotation_layers":[],"series_limit":0,"order_desc":true,"url_params":{},"custom_params":{},"custom_form_data":{}}],"form_data":{"datasource":"216__table","viz_type":"big_number_total","slice_id":585,"metric":{"aggregate":"SUM","column":{"advanced_data_type":null,"changed_on":"2026-02-26T12:52:59.891406","column_name":"registros_remediados","created_on":"2026-02-26T12:52:59.891404","description":null,"expression":null,"extra":null,"filterable":true,"groupby":true,"id":9393,"is_active":true,"is_dttm":false,"python_date_format":null,"type":"INTEGER","type_generic":0,"uuid":"06c47949-7d87-4382-a9ef-62ca48d7fb3d","verbose_name":null},"datasourceWarning":false,"expressionType":"SIMPLE","hasCustomLabel":false,"label":"SUM(registros_remediados)","optionName":"metric_82zno2kl4t7_7tri91r9q46","sqlExpression":null},"adhoc_filters":[{"clause":"WHERE","subject":"fecha_remediacion","operator":"TEMPORAL_RANGE","comparator":"No
+  filter","expressionType":"SIMPLE"}],"header_font_size":0.5,"subheader_font_size":0.2,"y_axis_format":",d","time_format":"%d/%m/%Y","conditional_formatting":[],"extra_form_data":{},"dashboards":[49],"force":false,"result_format":"json","result_type":"full"},"result_format":"json","result_type":"full"}'
+cache_timeout: null
+uuid: 0545d2e3-2d8f-4b7b-a190-aa96c55ac759
+version: 1.0.0
+dataset_uuid: f1328864-fa48-4295-8b6f-cc6d0e72725a

@@ -1,0 +1,57 @@
+name: Blooquality front CI pipeline
+on:
+  push:
+    paths-ignore:
+      - 'chart/**'
+    branches:
+      - master
+      - develop
+
+env:
+  REPO_NAME: blooquality
+  IMAGE_NAME: blooquality
+
+jobs:
+  ci:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')" # skip commits with [skip ci]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: 'read'
+      id-token: 'write'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up GCP credentials
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/491988234394/locations/global/workloadIdentityPools/github/providers/pcb-code
+          service_account: github@bloodev-proci.iam.gserviceaccount.com
+          
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v3
+        with:
+          project_id: 'bloodev-proci'
+
+      - name: Configure Docker for Artifact Registry
+        run: gcloud auth configure-docker us-east1-docker.pkg.dev --quiet
+
+      - name: Set IMAGE_TAG
+        run: |
+          IMAGE_TAG=$(date -u +%Y.%m.%d-%H.%M.%S)
+          echo "IMAGE_TAG=$IMAGE_TAG" >> $GITHUB_ENV
+
+      - name: Run tests (mock)
+        run: echo "Running tests... TODO"
+
+      - name: Build and push Docker image
+        run: |
+          if [ "${GITHUB_REF##*/}" = "master" ]; then
+            PROJECT=blooprod
+          else
+            PROJECT=bloodev-proci
+          fi
+
+          IMAGE_PATH=us-east1-docker.pkg.dev/$PROJECT/$REPO_NAME/$IMAGE_NAME:$IMAGE_TAG
+          docker build -t $IMAGE_PATH .
+          docker push $IMAGE_PATH

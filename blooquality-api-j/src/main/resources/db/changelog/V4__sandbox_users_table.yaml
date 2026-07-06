@@ -1,0 +1,18 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-sandbox-users-table
+      author: blooquality
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE IF NOT EXISTS bq_internal.sandbox_users (
+                user_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                email VARCHAR(255) NOT NULL,
+                created_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL
+              );
+              CREATE INDEX idx_sandbox_users_email ON bq_internal.sandbox_users(email);
+      rollback:
+        - sql:
+            sql: |
+              DROP TABLE IF EXISTS bq_internal.sandbox_users;
+

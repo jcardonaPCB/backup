@@ -1,0 +1,382 @@
+2026-05-20 10:07:53,173 [INFO] Blooquality Target Tables — 2026-05-20T15:07:53.173503
+2026-05-20 10:07:53,173 [INFO] Tablas: ['inventarios', 'construccion']  |  Dry-run: True
+2026-05-20 10:07:53,173 [INFO] Output: /home/jcardonaPCB/Documents/tablas-pruebas-blooquality/output_tables
+2026-05-20 10:07:53,173 [INFO] ═══ TABLA INVENTARIOS (1 000 000 × 50) ═══
+2026-05-20 10:07:53,173 [INFO] [DRY-RUN] Fuentes: Instacart (Kaggle) + Contoso (HuggingFace)
+2026-05-20 10:07:53,173 [INFO] [DRY-RUN] Target: 1,000,000 filas × 50 columnas
+2026-05-20 10:07:53,174 [INFO] ═══ TABLA CONSTRUCCIÓN (5 000 000 × 50) ═══
+2026-05-20 10:07:53,174 [INFO] [DRY-RUN] Fuente: USASpending.gov bulk contracts NAICS 236/237/238
+2026-05-20 10:07:53,174 [INFO] [DRY-RUN] Target: 5,000,000 filas × 50 columnas
+2026-05-20 10:07:53,174 [INFO] [DRY-RUN] Años: 2024 → 2010 (hasta alcanzar el target)
+2026-05-20 10:07:53,174 [INFO] Pipeline completado.
+2026-05-20 10:07:53,174 [INFO] Salida en: /home/jcardonaPCB/Documents/tablas-pruebas-blooquality/output_tables
+2026-05-20 10:15:14,497 [INFO] Blooquality Target Tables — 2026-05-20T15:15:14.497390
+2026-05-20 10:15:14,497 [INFO] Tablas: ['inventarios', 'construccion']  |  Dry-run: False
+2026-05-20 10:15:14,497 [INFO] Output: /home/jcardonaPCB/Documents/tablas-pruebas-blooquality/output_tables
+2026-05-20 10:15:14,497 [INFO] ═══ TABLA INVENTARIOS (1 000 000 × 50) ═══
+2026-05-20 10:15:14,497 [INFO]   Intentando descarga automática via kaggle CLI...
+2026-05-20 10:15:14,499 [ERROR] Instacart no disponible. Abortando.
+2026-05-20 10:15:14,499 [INFO] ═══ TABLA CONSTRUCCIÓN (5 000 000 × 50) ═══
+2026-05-20 10:15:15,271 [INFO]   Descargando: FY2024_Contracts_Full_20250101.zip (2024)
+2026-05-20 10:15:16,067 [WARNING]   Intento 1/5: 404 Client Error: Not Found for url: https://files.usaspending.gov/award_data_archive/FY2024_Contracts_Full_20250101.zip
+2026-05-20 10:15:26,847 [WARNING]   Intento 2/5: 404 Client Error: Not Found for url: https://files.usaspending.gov/award_data_archive/FY2024_Contracts_Full_20250101.zip
+2026-05-20 10:16:46,476 [INFO] Blooquality Target Tables — 2026-05-20T15:16:46.476958
+2026-05-20 10:16:46,477 [INFO] Tablas: ['inventarios', 'construccion']  |  Dry-run: False
+2026-05-20 10:16:46,477 [INFO] Output: /home/jcardonaPCB/Documents/tablas-pruebas-blooquality/output_tables
+2026-05-20 10:16:46,477 [INFO] ═══ TABLA INVENTARIOS (1 000 000 × 50) ═══
+2026-05-20 10:16:46,477 [INFO]   Intentando descarga automática via kaggle CLI...
+2026-05-20 10:16:47,202 [ERROR] Instacart no disponible. Abortando.
+2026-05-20 10:16:47,202 [INFO] ═══ TABLA CONSTRUCCIÓN (5 000 000 × 50) ═══
+2026-05-20 10:16:47,941 [INFO]   Descargando: FY2024_Contracts_Full_20250101.zip (2024)
+2026-05-20 10:16:48,747 [WARNING]   Intento 1/5: 404 Client Error: Not Found for url: https://files.usaspending.gov/award_data_archive/FY2024_Contracts_Full_20250101.zip
+2026-05-20 10:16:59,524 [WARNING]   Intento 2/5: 404 Client Error: Not Found for url: https://files.usaspending.gov/award_data_archive/FY2024_Contracts_Full_20250101.zip
+2026-05-20 10:17:20,287 [WARNING]   Intento 3/5: 404 Client Error: Not Found for url: https://files.usaspending.gov/award_data_archive/FY2024_Contracts_Full_20250101.zip
+2026-05-20 10:17:51,051 [WARNING]   Intento 4/5: 404 Client Error: Not Found for url: https://files.usaspending.gov/award_data_archive/FY2024_Contracts_Full_20250101.zip
+2026-05-20 10:18:31,848 [WARNING]   Intento 5/5: 404 Client Error: Not Found for url: https://files.usaspending.gov/award_data_archive/FY2024_Contracts_Full_20250101.zip
+2026-05-20 10:18:31,848 [WARNING]   No disponible 2024: No se pudo descargar: https://files.usaspending.gov/award_data_archive/FY2024_Contracts_Full_20250101.zip
+2026-05-20 10:18:32,557 [INFO]   Descargando: FY2023_Contracts_Full_20250101.zip (2023)
+2026-05-20 10:18:33,299 [WARNING]   Intento 1/5: 404 Client Error: Not Found for url: https://files.usaspending.gov/award_data_archive/FY2023_Contracts_Full_20250101.zip
+2026-05-20 10:18:44,101 [WARNING]   Intento 2/5: 404 Client Error: Not Found for url: https://files.usaspending.gov/award_data_archive/FY2023_Contracts_Full_20250101.zip
+2026-05-20 10:19:04,897 [WARNING]   Intento 3/5: 404 Client Error: Not Found for url: https://files.usaspending.gov/award_data_archive/FY2023_Contracts_Full_20250101.zip
+2026-05-20 10:19:35,675 [WARNING]   Intento 4/5: 404 Client Error: Not Found for url: https://files.usaspending.gov/award_data_archive/FY2023_Contracts_Full_20250101.zip
+2026-05-20 10:20:16,468 [WARNING]   Intento 5/5: 404 Client Error: Not Found for url: https://files.usaspending.gov/award_data_archive/FY2023_Contracts_Full_20250101.zip
+2026-05-20 10:20:16,468 [WARNING]   No disponible 2023: No se pudo descargar: https://files.usaspending.gov/award_data_archive/FY2023_Contracts_Full_20250101.zip
+2026-05-20 10:20:17,193 [INFO]   Descargando: FY2022_Contracts_Full_20250101.zip (2022)
+2026-05-20 10:20:17,930 [WARNING]   Intento 1/5: 404 Client Error: Not Found for url: https://files.usaspending.gov/award_data_archive/FY2022_Contracts_Full_20250101.zip
+2026-05-20 10:20:28,759 [WARNING]   Intento 2/5: 404 Client Error: Not Found for url: https://files.usaspending.gov/award_data_archive/FY2022_Contracts_Full_20250101.zip
+2026-05-20 10:20:49,548 [WARNING]   Intento 3/5: 404 Client Error: Not Found for url: https://files.usaspending.gov/award_data_archive/FY2022_Contracts_Full_20250101.zip
+2026-05-20 10:21:20,773 [WARNING]   Intento 4/5: 404 Client Error: Not Found for url: https://files.usaspending.gov/award_data_archive/FY2022_Contracts_Full_20250101.zip
+2026-05-20 10:22:01,549 [WARNING]   Intento 5/5: 404 Client Error: Not Found for url: https://files.usaspending.gov/award_data_archive/FY2022_Contracts_Full_20250101.zip
+2026-05-20 10:22:01,549 [WARNING]   No disponible 2022: No se pudo descargar: https://files.usaspending.gov/award_data_archive/FY2022_Contracts_Full_20250101.zip
+2026-05-20 10:22:02,293 [INFO]   Descargando: FY2021_Contracts_Full_20250101.zip (2021)
+2026-05-20 10:22:03,018 [WARNING]   Intento 1/5: 404 Client Error: Not Found for url: https://files.usaspending.gov/award_data_archive/FY2021_Contracts_Full_20250101.zip
+2026-05-20 10:22:13,785 [WARNING]   Intento 2/5: 404 Client Error: Not Found for url: https://files.usaspending.gov/award_data_archive/FY2021_Contracts_Full_20250101.zip
+2026-05-20 10:22:34,547 [WARNING]   Intento 3/5: 404 Client Error: Not Found for url: https://files.usaspending.gov/award_data_archive/FY2021_Contracts_Full_20250101.zip
+2026-05-20 10:23:05,318 [WARNING]   Intento 4/5: 404 Client Error: Not Found for url: https://files.usaspending.gov/award_data_archive/FY2021_Contracts_Full_20250101.zip
+2026-05-20 10:23:46,154 [WARNING]   Intento 5/5: 404 Client Error: Not Found for url: https://files.usaspending.gov/award_data_archive/FY2021_Contracts_Full_20250101.zip
+2026-05-20 10:23:46,156 [WARNING]   No disponible 2021: No se pudo descargar: https://files.usaspending.gov/award_data_archive/FY2021_Contracts_Full_20250101.zip
+2026-05-20 10:23:46,880 [INFO]   Descargando: FY2020_Contracts_Full_20250101.zip (2020)
+2026-05-20 10:23:47,627 [WARNING]   Intento 1/5: 404 Client Error: Not Found for url: https://files.usaspending.gov/award_data_archive/FY2020_Contracts_Full_20250101.zip
+2026-05-20 10:23:58,421 [WARNING]   Intento 2/5: 404 Client Error: Not Found for url: https://files.usaspending.gov/award_data_archive/FY2020_Contracts_Full_20250101.zip
+2026-05-20 10:24:19,208 [WARNING]   Intento 3/5: 404 Client Error: Not Found for url: https://files.usaspending.gov/award_data_archive/FY2020_Contracts_Full_20250101.zip
+2026-05-20 10:24:49,977 [WARNING]   Intento 4/5: 404 Client Error: Not Found for url: https://files.usaspending.gov/award_data_archive/FY2020_Contracts_Full_20250101.zip
+2026-05-20 10:25:30,792 [WARNING]   Intento 5/5: 404 Client Error: Not Found for url: https://files.usaspending.gov/award_data_archive/FY2020_Contracts_Full_20250101.zip
+2026-05-20 10:25:30,793 [WARNING]   No disponible 2020: No se pudo descargar: https://files.usaspending.gov/award_data_archive/FY2020_Contracts_Full_20250101.zip
+2026-05-20 10:25:31,513 [INFO]   Descargando: FY2019_Contracts_Full_20250101.zip (2019)
+2026-05-20 10:25:32,257 [WARNING]   Intento 1/5: 404 Client Error: Not Found for url: https://files.usaspending.gov/award_data_archive/FY2019_Contracts_Full_20250101.zip
+2026-05-20 10:25:43,085 [WARNING]   Intento 2/5: 404 Client Error: Not Found for url: https://files.usaspending.gov/award_data_archive/FY2019_Contracts_Full_20250101.zip
+2026-05-20 10:26:03,858 [WARNING]   Intento 3/5: 404 Client Error: Not Found for url: https://files.usaspending.gov/award_data_archive/FY2019_Contracts_Full_20250101.zip
+2026-05-20 10:28:18,742 [INFO] Blooquality Target Tables — 2026-05-20T15:28:18.742209
+2026-05-20 10:28:18,742 [INFO] Tablas: ['inventarios', 'construccion']  |  Dry-run: False
+2026-05-20 10:28:18,742 [INFO] Output: /home/jcardonaPCB/Documents/tablas-pruebas-blooquality/output_tables
+2026-05-20 10:28:18,742 [INFO] ═══ TABLA INVENTARIOS (1 000 000 × 50) ═══
+2026-05-20 10:28:18,742 [INFO]   Intentando descarga automática via kaggle CLI...
+2026-05-20 10:28:19,457 [ERROR] Instacart no disponible. Abortando.
+2026-05-20 10:28:19,457 [INFO] ═══ TABLA CONSTRUCCIÓN (5 000 000 × 50) ═══
+2026-05-20 10:28:20,218 [INFO]   Descargando: FY2024_Contracts_Full_20250101.zip (2024)
+2026-05-20 10:28:21,052 [WARNING]   Intento 1/5: 404 Client Error: Not Found for url: https://files.usaspending.gov/award_data_archive/FY2024_Contracts_Full_20250101.zip
+2026-05-20 10:28:31,857 [WARNING]   Intento 2/5: 404 Client Error: Not Found for url: https://files.usaspending.gov/award_data_archive/FY2024_Contracts_Full_20250101.zip
+2026-05-20 10:28:52,683 [WARNING]   Intento 3/5: 404 Client Error: Not Found for url: https://files.usaspending.gov/award_data_archive/FY2024_Contracts_Full_20250101.zip
+2026-05-20 10:29:23,632 [WARNING]   Intento 4/5: 404 Client Error: Not Found for url: https://files.usaspending.gov/award_data_archive/FY2024_Contracts_Full_20250101.zip
+2026-05-20 10:30:04,514 [WARNING]   Intento 5/5: 404 Client Error: Not Found for url: https://files.usaspending.gov/award_data_archive/FY2024_Contracts_Full_20250101.zip
+2026-05-20 10:30:04,516 [WARNING]   No disponible 2024: No se pudo descargar: https://files.usaspending.gov/award_data_archive/FY2024_Contracts_Full_20250101.zip
+2026-05-20 10:30:05,271 [INFO]   Descargando: FY2023_Contracts_Full_20250101.zip (2023)
+2026-05-20 10:30:05,993 [WARNING]   Intento 1/5: 404 Client Error: Not Found for url: https://files.usaspending.gov/award_data_archive/FY2023_Contracts_Full_20250101.zip
+2026-05-20 10:30:16,802 [WARNING]   Intento 2/5: 404 Client Error: Not Found for url: https://files.usaspending.gov/award_data_archive/FY2023_Contracts_Full_20250101.zip
+2026-05-20 10:30:37,596 [WARNING]   Intento 3/5: 404 Client Error: Not Found for url: https://files.usaspending.gov/award_data_archive/FY2023_Contracts_Full_20250101.zip
+2026-05-20 10:31:08,415 [WARNING]   Intento 4/5: 404 Client Error: Not Found for url: https://files.usaspending.gov/award_data_archive/FY2023_Contracts_Full_20250101.zip
+2026-05-20 10:33:22,268 [INFO] Blooquality Target Tables — 2026-05-20T15:33:22.268449
+2026-05-20 10:33:22,268 [INFO] Tablas: ['inventarios', 'construccion']  |  Dry-run: False
+2026-05-20 10:33:22,268 [INFO] Output: /home/jcardonaPCB/Documents/tablas-pruebas-blooquality/output_tables
+2026-05-20 10:33:22,268 [INFO] ═══ TABLA INVENTARIOS (1 000 000 × 50) ═══
+2026-05-20 10:33:22,268 [INFO]   Intentando descarga automática via kaggle CLI...
+2026-05-20 10:33:22,963 [ERROR] Instacart no disponible. Abortando.
+2026-05-20 10:33:22,963 [INFO] ═══ TABLA CONSTRUCCIÓN (5 000 000 × 50) ═══
+2026-05-20 10:33:23,697 [INFO]   Descargando: FY2024_Contracts_Full_20250101.zip (2024)
+2026-05-20 10:33:24,492 [WARNING]   Intento 1/5: 404 Client Error: Not Found for url: https://files.usaspending.gov/award_data_archive/FY2024_Contracts_Full_20250101.zip
+2026-05-20 10:33:35,444 [INFO] Blooquality Target Tables — 2026-05-20T15:33:35.444318
+2026-05-20 10:33:35,444 [INFO] Tablas: ['inventarios']  |  Dry-run: False
+2026-05-20 10:33:35,444 [INFO] Output: /home/jcardonaPCB/Documents/tablas-pruebas-blooquality/output_tables
+2026-05-20 10:33:35,444 [INFO] ═══ TABLA INVENTARIOS (1 000 000 × 50) ═══
+2026-05-20 10:33:35,444 [INFO]   Intentando descarga automática via kaggle CLI...
+2026-05-20 10:33:36,090 [ERROR] Instacart no disponible. Abortando.
+2026-05-20 10:33:36,090 [INFO] Pipeline completado.
+2026-05-20 10:33:36,090 [INFO] Salida en: /home/jcardonaPCB/Documents/tablas-pruebas-blooquality/output_tables
+2026-05-20 10:38:37,571 [INFO] Blooquality Target Tables — 2026-05-20T15:38:37.571506
+2026-05-20 10:38:37,573 [INFO] Tablas: ['inventarios']  |  Dry-run: False
+2026-05-20 10:38:37,573 [INFO] Output: /home/jcardonaPCB/Documents/tablas-pruebas-blooquality/output_tables
+2026-05-20 10:38:37,573 [INFO] ═══ TABLA INVENTARIOS (1 000 000 × 50) ═══
+2026-05-20 10:38:37,573 [INFO]   Cargando tablas de referencia Instacart...
+2026-05-20 10:38:41,503 [INFO]   Calculando stats de producto desde order_products__prior.csv...
+2026-05-20 10:39:30,877 [INFO]   Calculando stats de producto desde order_products__train.csv...
+2026-05-20 10:39:34,204 [INFO]   Calculando stats por usuario...
+2026-05-20 10:39:37,957 [INFO]   Calculando unique_products y reorder_rate por usuario (prior)...
+2026-05-20 10:45:55,040 [INFO]   Calculando stats por pasillo/departamento...
+2026-05-20 10:46:36,923 [WARNING]   Contoso no disponible (No module named 'datasets'). Se usarán métricas derivadas de Instacart.
+2026-05-20 10:46:36,923 [INFO]   Construyendo tabla final...
+2026-05-20 10:46:39,376 [INFO]   Progreso: 200,000/1,000,000
+2026-05-20 10:46:41,766 [INFO]   Progreso: 400,000/1,000,000
+2026-05-20 10:46:44,162 [INFO]   Progreso: 600,000/1,000,000
+2026-05-20 10:46:46,517 [INFO]   Progreso: 800,000/1,000,000
+2026-05-20 10:46:48,979 [INFO]   Progreso: 1,000,000/1,000,000
+2026-05-20 10:46:49,335 [INFO]   FINAL inventarios: 1,000,000 filas × 50 columnas
+2026-05-20 10:47:12,827 [INFO]   Guardado: output_tables/inventarios/tabla_inventarios_1M.csv  (268.9 MB)
+2026-05-20 10:47:13,192 [INFO] Pipeline completado.
+2026-05-20 10:47:13,193 [INFO] Salida en: /home/jcardonaPCB/Documents/tablas-pruebas-blooquality/output_tables
+2026-05-20 10:55:38,791 [INFO] Blooquality Target Tables — 2026-05-20T15:55:38.791533
+2026-05-20 10:55:38,791 [INFO] Tablas: ['construccion']  |  Dry-run: False
+2026-05-20 10:55:38,791 [INFO] Output: /home/jcardonaPCB/Documents/tablas-pruebas-blooquality/output_tables
+2026-05-20 10:55:38,791 [INFO] ═══ TABLA CONSTRUCCIÓN (5 000 000 × 50) ═══
+2026-05-20 10:55:50,380 [INFO]   Índice S3 USASpending: 20 años disponibles
+2026-05-20 10:55:50,382 [INFO]   Descargando: FY2024_All_Contracts_Full_20260506.zip (2024)
+2026-05-20 10:57:57,675 [WARNING]   Intento 1/5: ('Connection broken: IncompleteRead(596688157 bytes read, 1349354946 more expected)', IncompleteRead(596688157 bytes read, 1349354946 more expected))
+2026-05-20 11:10:37,154 [WARNING]   Intento 2/5: ('Connection broken: IncompleteRead(1050647988 bytes read, 895395115 more expected)', IncompleteRead(1050647988 bytes read, 895395115 more expected))
+2026-05-20 11:19:21,743 [WARNING]   Intento 3/5: HTTPSConnectionPool(host='files.usaspending.gov', port=443): Max retries exceeded with url: /award_data_archive/FY2024_All_Contracts_Full_20260506.zip (Caused by NameResolutionError("HTTPSConnection(host='files.usaspending.gov', port=443): Failed to resolve 'files.usaspending.gov' ([Errno -3] Temporary failure in name resolution)"))
+2026-05-20 11:21:15,855 [INFO]   Descargado: FY2024_All_Contracts_Full_20260506.zip
+2026-05-20 11:21:15,856 [INFO]   Procesando: FY2024_All_Contracts_Full_20260506_1.csv
+2026-05-20 11:21:32,377 [INFO]   Progreso: 7,187/5,000,000
+2026-05-20 11:21:49,645 [INFO]   Progreso: 11,536/5,000,000
+2026-05-20 11:22:06,686 [INFO]   Progreso: 15,266/5,000,000
+2026-05-20 11:22:23,986 [INFO]   Progreso: 18,834/5,000,000
+2026-05-20 11:22:40,578 [INFO]   Progreso: 22,101/5,000,000
+2026-05-20 11:22:40,578 [INFO]   Procesando: FY2024_All_Contracts_Full_20260506_2.csv
+2026-05-20 11:22:57,483 [INFO]   Progreso: 25,179/5,000,000
+2026-05-20 11:23:14,301 [INFO]   Progreso: 28,548/5,000,000
+2026-05-20 11:23:30,868 [INFO]   Progreso: 31,891/5,000,000
+2026-05-20 11:23:47,244 [INFO]   Progreso: 35,109/5,000,000
+2026-05-20 11:24:03,909 [INFO]   Progreso: 38,391/5,000,000
+2026-05-20 11:24:03,910 [INFO]   Procesando: FY2024_All_Contracts_Full_20260506_3.csv
+2026-05-20 11:24:20,575 [INFO]   Progreso: 41,270/5,000,000
+2026-05-20 11:24:37,256 [INFO]   Progreso: 44,299/5,000,000
+2026-05-20 11:24:53,869 [INFO]   Progreso: 47,209/5,000,000
+2026-05-20 11:25:10,521 [INFO]   Progreso: 49,935/5,000,000
+2026-05-20 11:25:26,969 [INFO]   Progreso: 52,659/5,000,000
+2026-05-20 11:25:26,970 [INFO]   Procesando: FY2024_All_Contracts_Full_20260506_4.csv
+2026-05-20 11:25:43,958 [INFO]   Progreso: 55,224/5,000,000
+2026-05-20 11:26:00,526 [INFO]   Progreso: 57,871/5,000,000
+2026-05-20 11:26:16,887 [INFO]   Progreso: 60,767/5,000,000
+2026-05-20 11:26:33,125 [INFO]   Progreso: 63,468/5,000,000
+2026-05-20 11:26:49,437 [INFO]   Progreso: 66,078/5,000,000
+2026-05-20 11:26:49,438 [INFO]   Procesando: FY2024_All_Contracts_Full_20260506_5.csv
+2026-05-20 11:27:05,857 [INFO]   Progreso: 68,656/5,000,000
+2026-05-20 11:27:22,216 [INFO]   Progreso: 71,090/5,000,000
+2026-05-20 11:27:38,328 [INFO]   Progreso: 73,550/5,000,000
+2026-05-20 11:27:54,699 [INFO]   Progreso: 76,086/5,000,000
+2026-05-20 11:28:10,999 [INFO]   Progreso: 78,432/5,000,000
+2026-05-20 11:28:10,999 [INFO]   Procesando: FY2024_All_Contracts_Full_20260506_6.csv
+2026-05-20 11:28:27,262 [INFO]   Progreso: 80,948/5,000,000
+2026-05-20 11:28:43,584 [INFO]   Progreso: 83,637/5,000,000
+2026-05-20 11:28:59,941 [INFO]   Progreso: 86,048/5,000,000
+2026-05-20 11:29:16,290 [INFO]   Progreso: 88,355/5,000,000
+2026-05-20 11:29:32,522 [INFO]   Progreso: 90,931/5,000,000
+2026-05-20 11:29:32,522 [INFO]   Procesando: FY2024_All_Contracts_Full_20260506_7.csv
+2026-05-20 11:29:48,675 [INFO]   Progreso: 93,307/5,000,000
+2026-05-20 11:30:04,899 [INFO]   Progreso: 95,465/5,000,000
+2026-05-20 11:30:21,169 [INFO]   Progreso: 97,610/5,000,000
+2026-05-20 11:30:28,363 [INFO]   Progreso: 98,327/5,000,000
+2026-05-20 11:30:28,363 [INFO]   Descargando: FY2023_All_Contracts_Full_20260506.zip (2023)
+2026-05-20 11:39:07,253 [INFO]   Descargado: FY2023_All_Contracts_Full_20260506.zip
+2026-05-20 11:39:07,255 [INFO]   Procesando: FY2023_All_Contracts_Full_20260506_1.csv
+2026-05-20 11:39:23,910 [INFO]   Progreso: 104,795/5,000,000
+2026-05-20 11:39:40,152 [INFO]   Progreso: 109,633/5,000,000
+2026-05-20 11:39:56,530 [INFO]   Progreso: 113,827/5,000,000
+2026-05-20 11:40:12,907 [INFO]   Progreso: 117,411/5,000,000
+2026-05-20 11:40:29,198 [INFO]   Progreso: 120,666/5,000,000
+2026-05-20 11:40:29,198 [INFO]   Procesando: FY2023_All_Contracts_Full_20260506_2.csv
+2026-05-20 11:40:45,655 [INFO]   Progreso: 124,009/5,000,000
+2026-05-20 11:41:02,243 [INFO]   Progreso: 127,291/5,000,000
+2026-05-20 11:41:18,823 [INFO]   Progreso: 130,832/5,000,000
+2026-05-20 11:41:36,102 [INFO]   Progreso: 134,497/5,000,000
+2026-05-20 11:41:53,068 [INFO]   Progreso: 138,305/5,000,000
+2026-05-20 11:41:53,068 [INFO]   Procesando: FY2023_All_Contracts_Full_20260506_3.csv
+2026-05-20 11:42:09,702 [INFO]   Progreso: 141,952/5,000,000
+2026-05-20 11:42:26,467 [INFO]   Progreso: 145,141/5,000,000
+2026-05-20 11:42:43,347 [INFO]   Progreso: 148,180/5,000,000
+2026-05-20 11:47:07,409 [INFO] Blooquality Target Tables — 2026-05-20T16:47:07.409864
+2026-05-20 11:47:07,410 [INFO] Tablas: ['construccion']  |  Dry-run: False
+2026-05-20 11:47:07,410 [INFO] Output: /home/jcardonaPCB/Documents/tablas-pruebas-blooquality/output_tables
+2026-05-20 11:47:07,410 [INFO] ═══ TABLA CONSTRUCCIÓN (5 000 000 × 50) ═══
+2026-05-20 11:47:07,410 [INFO]   Solicitando download 2007-2013 (2007-10-01 → 2013-09-30)...
+2026-05-20 11:47:08,930 [INFO]   Archivo solicitado. Esperando generación...
+2026-05-20 11:47:09,620 [INFO]   Generando archivo... (running)
+2026-05-20 11:47:25,416 [INFO]   Generando archivo... (running)
+2026-05-20 11:47:41,146 [INFO]   Generando archivo... (running)
+2026-05-20 11:47:56,923 [INFO]   Generando archivo... (running)
+2026-05-20 11:48:12,659 [INFO]   Generando archivo... (running)
+2026-05-20 11:48:28,414 [INFO]   Generando archivo... (running)
+2026-05-20 11:48:44,162 [INFO]   Generando archivo... (running)
+2026-05-20 11:48:59,893 [INFO]   Generando archivo... (running)
+2026-05-20 11:49:15,619 [INFO]   Generando archivo... (running)
+2026-05-20 11:49:31,364 [INFO]   Generando archivo... (running)
+2026-05-20 11:49:47,112 [INFO]   Generando archivo... (running)
+2026-05-20 11:50:02,823 [INFO]   Generando archivo... (running)
+2026-05-20 11:50:18,555 [INFO]   Generando archivo... (running)
+2026-05-20 11:50:34,299 [INFO]   Generando archivo... (running)
+2026-05-20 11:50:50,022 [INFO]   Generando archivo... (running)
+2026-05-20 11:51:05,794 [INFO]   Generando archivo... (running)
+2026-05-20 11:51:21,530 [INFO]   Generando archivo... (running)
+2026-05-20 11:51:37,254 [INFO]   Generando archivo... (running)
+2026-05-20 11:51:53,030 [INFO]   Generando archivo... (running)
+2026-05-20 11:52:08,768 [INFO]   Generando archivo... (running)
+2026-05-20 11:52:24,500 [INFO]   Generando archivo... (running)
+2026-05-20 11:52:40,236 [INFO]   Generando archivo... (running)
+2026-05-20 11:52:55,957 [INFO]   Generando archivo... (running)
+2026-05-20 11:53:11,704 [INFO]   Generando archivo... (running)
+2026-05-20 11:53:29,383 [INFO]   Generando archivo... (running)
+2026-05-20 11:53:45,112 [INFO]   Generando archivo... (running)
+2026-05-20 11:54:00,856 [INFO]   Generando archivo... (running)
+2026-05-20 11:54:16,624 [INFO]   Generando archivo... (running)
+2026-05-20 11:54:32,341 [INFO]   Generando archivo... (running)
+2026-05-20 11:54:48,054 [INFO]   Generando archivo... (running)
+2026-05-20 11:55:03,793 [INFO]   Generando archivo... (running)
+2026-05-20 11:55:19,488 [INFO]   Generando archivo... (running)
+2026-05-20 11:55:35,214 [INFO]   Generando archivo... (running)
+2026-05-20 11:55:50,918 [INFO]   Generando archivo... (running)
+2026-05-20 11:56:06,642 [INFO]   Generando archivo... (running)
+2026-05-20 11:56:22,375 [INFO]   Generando archivo... (running)
+2026-05-20 11:56:38,080 [INFO]   Generando archivo... (running)
+2026-05-20 11:56:53,824 [INFO]   Generando archivo... (running)
+2026-05-20 11:57:09,545 [INFO]   Generando archivo... (running)
+2026-05-20 11:57:25,286 [INFO]   Generando archivo... (running)
+2026-05-20 11:57:41,030 [INFO]   Generando archivo... (running)
+2026-05-20 11:57:56,773 [INFO]   Generando archivo... (running)
+2026-05-20 11:58:12,462 [INFO]   Generando archivo... (running)
+2026-05-20 11:58:28,187 [INFO]   Generando archivo... (running)
+2026-05-20 11:58:43,912 [INFO]   Generando archivo... (running)
+2026-05-20 11:58:59,648 [INFO]   Generando archivo... (running)
+2026-05-20 11:59:15,386 [INFO]   Generando archivo... (running)
+2026-05-20 11:59:31,181 [INFO]   Generando archivo... (running)
+2026-05-20 11:59:46,900 [INFO]   Generando archivo... (running)
+2026-05-20 12:00:02,633 [INFO]   Generando archivo... (running)
+2026-05-20 12:00:18,358 [INFO]   Generando archivo... (running)
+2026-05-20 12:00:34,083 [INFO]   Generando archivo... (running)
+2026-05-20 12:00:49,811 [INFO]   Generando archivo... (running)
+2026-05-20 12:01:05,573 [INFO]   Generando archivo... (running)
+2026-05-20 12:01:21,305 [INFO]   Generando archivo... (running)
+2026-05-20 12:01:37,039 [INFO]   Generando archivo... (running)
+2026-05-20 12:01:52,781 [INFO]   Generando archivo... (running)
+2026-05-20 12:02:08,505 [INFO]   Generando archivo... (running)
+2026-05-20 12:02:24,239 [INFO]   Generando archivo... (running)
+2026-05-20 12:02:39,945 [INFO]   Generando archivo... (running)
+2026-05-20 12:02:55,682 [INFO]   Generando archivo... (running)
+2026-05-20 12:03:11,413 [INFO]   Generando archivo... (running)
+2026-05-20 12:03:27,150 [INFO]   Generando archivo... (running)
+2026-05-20 12:03:42,871 [INFO]   Generando archivo... (running)
+2026-05-20 12:03:58,620 [INFO]   Generando archivo... (running)
+2026-05-20 12:04:14,344 [INFO]   Generando archivo... (running)
+2026-05-20 12:04:30,070 [INFO]   Generando archivo... (running)
+2026-05-20 12:04:45,795 [INFO]   Generando archivo... (running)
+2026-05-20 12:05:01,836 [INFO]   Generando archivo... (running)
+2026-05-20 12:05:17,528 [INFO]   Generando archivo... (running)
+2026-05-20 12:05:33,255 [INFO]   Generando archivo... (running)
+2026-05-20 12:05:48,984 [INFO]   Generando archivo... (running)
+2026-05-20 12:06:04,689 [INFO]   Generando archivo... (running)
+2026-05-20 12:06:20,407 [INFO]   Generando archivo... (running)
+2026-05-20 12:06:36,133 [INFO]   Generando archivo... (running)
+2026-05-20 12:06:51,868 [INFO]   Generando archivo... (running)
+2026-05-20 12:07:07,649 [INFO]   Generando archivo... (running)
+2026-05-20 12:07:23,368 [INFO]   Generando archivo... (running)
+2026-05-20 12:07:39,101 [INFO]   Generando archivo... (running)
+2026-05-20 12:07:54,795 [INFO]   Generando archivo... (running)
+2026-05-20 12:08:10,493 [INFO]   Generando archivo... (running)
+2026-05-20 12:08:26,226 [INFO]   Generando archivo... (running)
+2026-05-20 12:08:41,944 [INFO]   Generando archivo... (running)
+2026-05-20 12:08:57,692 [INFO]   Generando archivo... (running)
+2026-05-20 12:09:13,429 [INFO]   Generando archivo... (running)
+2026-05-20 12:09:29,167 [INFO]   Generando archivo... (running)
+2026-05-20 12:09:44,901 [INFO]   Generando archivo... (running)
+2026-05-20 12:10:00,604 [INFO]   Generando archivo... (running)
+2026-05-20 12:10:16,408 [INFO]   Generando archivo... (running)
+2026-05-20 12:10:32,135 [INFO]   Generando archivo... (running)
+2026-05-20 12:10:47,875 [INFO]   Generando archivo... (running)
+2026-05-20 12:11:03,615 [INFO]   Generando archivo... (running)
+2026-05-20 12:11:19,309 [INFO]   Generando archivo... (running)
+2026-05-20 12:11:35,054 [INFO]   Generando archivo... (running)
+2026-05-20 12:11:50,742 [INFO]   Generando archivo... (running)
+2026-05-20 12:12:06,469 [INFO]   Generando archivo... (running)
+2026-05-20 12:12:22,179 [INFO]   Generando archivo... (running)
+2026-05-20 12:12:37,904 [INFO]   Generando archivo... (running)
+2026-05-20 12:12:53,711 [INFO]   Generando archivo... (running)
+2026-05-20 12:13:09,433 [INFO]   Generando archivo... (running)
+2026-05-20 12:13:25,184 [INFO]   Generando archivo... (running)
+2026-05-20 12:13:40,932 [INFO]   Generando archivo... (running)
+2026-05-20 12:13:56,673 [INFO]   Generando archivo... (running)
+2026-05-20 12:14:12,387 [INFO]   Generando archivo... (running)
+2026-05-20 12:14:28,109 [INFO]   Generando archivo... (running)
+2026-05-20 12:14:43,848 [INFO]   Generando archivo... (running)
+2026-05-20 12:14:59,593 [INFO]   Generando archivo... (running)
+2026-05-20 12:15:15,327 [INFO]   Generando archivo... (running)
+2026-05-20 12:15:31,073 [INFO]   Generando archivo... (running)
+2026-05-20 12:15:46,806 [INFO]   Generando archivo... (running)
+2026-05-20 12:16:02,547 [INFO]   Generando archivo... (running)
+2026-05-20 12:16:18,279 [INFO]   Generando archivo... (running)
+2026-05-20 12:16:34,004 [INFO]   Generando archivo... (running)
+2026-05-20 12:16:49,774 [INFO]   Generando archivo... (running)
+2026-05-20 12:17:05,509 [INFO]   Generando archivo... (running)
+2026-05-20 12:17:20,510 [ERROR]   Timeout esperando el archivo de USASpending.
+2026-05-20 12:17:20,513 [WARNING]   Saltando rango 2007-2013
+2026-05-20 12:17:20,515 [INFO]   Solicitando download 2013-2019 (2013-10-01 → 2019-09-30)...
+2026-05-20 12:17:21,875 [INFO]   Archivo solicitado. Esperando generación...
+2026-05-20 12:17:22,535 [INFO]   Generando archivo... (running)
+2026-05-20 12:17:38,273 [INFO]   Generando archivo... (running)
+2026-05-20 12:17:53,979 [INFO]   Generando archivo... (running)
+2026-05-20 12:18:09,774 [INFO]   Generando archivo... (running)
+2026-05-20 12:18:25,482 [INFO]   Generando archivo... (running)
+2026-05-20 12:18:41,310 [INFO]   Generando archivo... (running)
+2026-05-20 12:18:57,035 [INFO]   Generando archivo... (running)
+2026-05-20 12:19:12,792 [INFO]   Generando archivo... (running)
+2026-05-20 12:19:28,524 [INFO]   Generando archivo... (running)
+2026-05-20 12:19:44,232 [INFO]   Generando archivo... (running)
+2026-05-20 12:20:00,012 [INFO]   Generando archivo... (running)
+2026-05-20 12:20:15,749 [INFO]   Generando archivo... (running)
+2026-05-20 12:20:31,486 [INFO]   Generando archivo... (running)
+2026-05-20 12:20:47,220 [INFO]   Generando archivo... (running)
+2026-05-20 12:21:02,968 [INFO]   Generando archivo... (running)
+2026-05-20 12:21:18,709 [INFO]   Generando archivo... (running)
+2026-05-20 12:21:34,470 [INFO]   Generando archivo... (running)
+2026-05-20 12:21:50,235 [INFO]   Generando archivo... (running)
+2026-05-20 12:22:05,968 [INFO]   Generando archivo... (running)
+2026-05-20 12:22:21,688 [INFO]   Generando archivo... (running)
+2026-05-20 12:22:37,422 [INFO]   Generando archivo... (running)
+2026-05-20 12:22:53,154 [INFO]   Generando archivo... (running)
+2026-05-20 12:23:08,891 [INFO]   Generando archivo... (running)
+2026-05-20 12:23:24,627 [INFO]   Generando archivo... (running)
+2026-05-20 12:23:40,357 [INFO]   Generando archivo... (running)
+2026-05-20 12:23:56,133 [INFO]   Generando archivo... (running)
+2026-05-20 12:24:11,869 [INFO]   Generando archivo... (running)
+2026-05-20 12:24:27,586 [INFO]   Generando archivo... (running)
+2026-05-20 12:24:43,392 [INFO]   Generando archivo... (running)
+2026-05-20 12:24:59,150 [INFO]   Generando archivo... (running)
+2026-05-20 12:25:14,904 [INFO]   Generando archivo... (running)
+2026-05-20 12:25:30,639 [INFO]   Generando archivo... (running)
+2026-05-20 12:25:46,392 [INFO]   Generando archivo... (running)
+2026-05-20 12:26:02,126 [INFO]   Generando archivo... (running)
+2026-05-20 12:26:17,833 [INFO]   Generando archivo... (running)
+2026-05-20 12:26:33,583 [INFO]   Generando archivo... (running)
+2026-05-20 12:26:49,343 [INFO]   Generando archivo... (running)
+2026-05-20 12:27:05,097 [INFO]   Generando archivo... (running)
+2026-05-20 12:27:20,880 [INFO]   Generando archivo... (running)
+2026-05-20 12:27:36,620 [INFO]   Generando archivo... (running)
+2026-05-20 12:27:52,347 [INFO]   Generando archivo... (running)
+2026-05-20 12:28:08,102 [INFO]   Generando archivo... (running)
+2026-05-20 12:28:23,844 [INFO]   Generando archivo... (running)
+2026-05-20 12:28:39,579 [INFO]   Descargando: PrimeAwardSummariesAndSubawards_2026-05-20_H16M48S16532444.zip
+2026-05-20 12:28:55,786 [INFO]   Descargado: PrimeAwardSummariesAndSubawards_2026-05-20_H16M48S16532444.zip
+2026-05-20 12:28:55,791 [INFO]   Procesando: Contracts_PrimeAwardSummaries_2026-05-20_H16M51S27_1.csv
+2026-05-20 12:29:32,581 [INFO]   Procesando: Contracts_Subawards_2026-05-20_H17M27S31_1.csv
+2026-05-20 12:29:43,513 [INFO]   2013-2019: 558,640 filas reales → caché guardada
+2026-05-20 12:29:43,516 [INFO]   Solicitando download 2019-2026 (2019-10-01 → 2026-05-20)...
+2026-05-20 12:29:45,053 [INFO]   Archivo solicitado. Esperando generación...
+2026-05-20 12:29:45,733 [INFO]   Descargando: PrimeAwardSummariesAndSubawards_2026-05-20_H16M48S16532444.zip
+2026-05-20 12:30:16,653 [WARNING]   Intento 1/5: ("Connection broken: ConnectionResetError(104, 'Connection reset by peer')", ConnectionResetError(104, 'Connection reset by peer'))
+2026-05-20 12:30:48,171 [INFO]   Descargado: PrimeAwardSummariesAndSubawards_2026-05-20_H16M48S16532444.zip
+2026-05-20 12:30:48,216 [INFO]   Procesando: Contracts_PrimeAwardSummaries_2026-05-20_H16M51S27_1.csv
+2026-05-20 12:31:25,812 [INFO]   Procesando: Contracts_Subawards_2026-05-20_H17M27S31_1.csv
+2026-05-20 12:31:37,277 [INFO]   2019-2026: 558,640 filas reales → caché guardada
+2026-05-20 12:31:37,546 [INFO]   Total filas reales acumuladas: 1,117,280
+2026-05-20 12:31:37,546 [INFO]   Datos reales: 1,117,280. Re-muestreando 3,882,720 filas adicionales...
+2026-05-20 12:31:50,342 [INFO]   Total tras re-muestreo: 5,000,000
+2026-05-20 12:31:51,186 [INFO]   FINAL construccion: 5,000,000 filas × 50 columnas
+2026-05-20 12:33:35,724 [INFO]   Guardado: output_tables/construccion/tabla_construccion_5M.csv  (2490.4 MB)
+2026-05-20 12:33:36,853 [INFO] Pipeline completado.
+2026-05-20 12:33:36,853 [INFO] Salida en: /home/jcardonaPCB/Documents/tablas-pruebas-blooquality/output_tables

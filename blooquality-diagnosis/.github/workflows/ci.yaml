@@ -1,0 +1,99 @@
+name: Blooquality diagnosis CI pipeline
+on:
+  push:
+    paths-ignore:
+      - 'chart/**'
+    branches:
+      - master
+      - develop
+
+env:
+  REPO_NAME: blooquality
+  IMAGE_NAME: diagnosis
+ 
+  PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION: python
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          enable-cache: true
+          python-version: "3.11"
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --dev --frozen
+
+      - name: Run init tests
+        run: uv run pytest tests/ -m "not e2e" -v --tb=short
+
+  ci:
+    #needs: test
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: 'write'
+      id-token: 'write'
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install etcd3 google-cloud-storage injector loguru pydantic-settings \
+                      pyspark==3.5.0 pyyaml sqlglot unidecode psutil \
+                      prometheus-client pandas psycopg2-binary soda-core-spark-df \
+                      pytest pytest-mock
+          
+      - name: Run unit tests
+        run: |
+          export PYTHONPATH=$PYTHONPATH:$(pwd)
+          export PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python
+          pytest --noconftest \
+            tests/unit/test_diagnosis_utils.py \
+            tests/unit/test_write_results.py
+
+      - name: Set up GCP credentials
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/491988234394/locations/global/workloadIdentityPools/github/providers/pcb-code
+          service_account: github@bloodev-proci.iam.gserviceaccount.com
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v3
+        with:
+          project_id: 'bloodev-proci'
+
+      - name: Configure Docker for Artifact Registry
+        run: gcloud auth configure-docker us-east1-docker.pkg.dev --quiet
+
+      - name: Set IMAGE_TAG
+        run: echo "IMAGE_TAG=${GITHUB_SHA::7}" >> $GITHUB_ENV
+
+      - name: Build and push Docker image
+        run: |
+          if [ "${GITHUB_REF##*/}" = "master" ]; then
+            PROJECT=blooprod
+          else
+            PROJECT=bloodev-proci
+          fi
+
+          IMAGE_PATH=us-east1-docker.pkg.dev/$PROJECT/$REPO_NAME/$IMAGE_NAME:$IMAGE_TAG
+          docker build -t $IMAGE_PATH .
+          docker push $IMAGE_PATH

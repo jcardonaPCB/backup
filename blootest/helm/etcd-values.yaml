@@ -1,0 +1,43 @@
+# =============================================================================
+# Helm values — bitnami/etcd  (chart >= 9.x)
+# Repo: https://charts.bitnami.com/bitnami
+# Install: helm install etcd bitnami/etcd -f helm/etcd-values.yaml -n bloo-test
+#
+# Purpose: tenant configuration store used by blooquality-api-j and all Spark jobs.
+# Keys populated by scripts/setup.sh via etcd-init.sh logic.
+#
+# Key schema (populated during setup):
+#   /blooquality/config_db/{tenant}   → JSON: host, user, pass, name, port
+#   /blooquality/dashboards/{tenant}  → JSON: profiling, diagnosis, remediation, catalog URLs
+#
+# In-cluster DNS: etcd.bloo-test.svc.cluster.local:2379
+# =============================================================================
+
+# Auth disabled for test environment simplicity.
+# If you need auth, set auth.rbac.create: true and provide rootPassword via --set.
+auth:
+  rbac:
+    create: false   # set to true + provide auth.rbac.rootPassword if you want etcd auth
+
+replicaCount: 1   # single node is sufficient for test
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 128Mi
+  limits:
+    cpu: 200m
+    memory: 256Mi
+
+persistence:
+  enabled: true
+  size: 1Gi
+
+# Service exposed inside the cluster
+service:
+  ports:
+    client: 2379
+
+# Disable peer port (single-node cluster doesn't need Raft)
+startFromSnapshot:
+  enabled: false

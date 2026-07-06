@@ -1,0 +1,10 @@
+{{- if .Values.istio.destinationRule.enabled }}
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  host: {{ .Values.istio.destinationRule.host }}
+  trafficPolicy:
+{{- toYaml .Values.istio.destinationRule.trafficPolicy | nindent 4 }}
+{{- end }}

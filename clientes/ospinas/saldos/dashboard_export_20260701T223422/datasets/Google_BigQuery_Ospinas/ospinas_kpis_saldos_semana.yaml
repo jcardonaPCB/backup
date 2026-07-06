@@ -1,0 +1,145 @@
+table_name: ospinas_kpis_saldos_semana
+main_dttm_col: Fecha_saldo
+description: null
+default_endpoint: null
+offset: 0
+cache_timeout: null
+catalog: ospinas-datalake
+schema: saldos_mov
+sql: "SELECT \r\n  Fecha_saldo,\r\n  Semana,\r\n  Tipo_saldo,\r\n  encargo_cuenta,\r\
+  \n  Saldo,\r\n  Saldo_inicio_semana,\r\n  Saldo_fin_semana,\r\n  Delta_semana,\r\
+  \n  Delta_porcentual_semana\r\nFROM saldos_mov.delta_saldos_semanales(\r\n  '{{\
+  \ filter_values('fecha_inicio')[0] if filter_values('fecha_inicio')|length > 0 else\
+  \ \"1703980800000\" }}',\r\n  '{{ filter_values('fecha_fin')[0] if filter_values('fecha_fin')|length\
+  \ > 0 else \"1769731200000\" }}',\r\n  '{{ filter_values('encargo_cuenta')[0] if\
+  \ filter_values('encargo_cuenta')|length > 0 else \"\" }}'\r\n)"
+params: null
+template_params: null
+filter_select_enabled: true
+fetch_values_predicate: null
+extra: null
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: 6ff27971-a52c-4336-abda-f92a5cb498c8
+metrics:
+- metric_name: count
+  verbose_name: COUNT(*)
+  metric_type: count
+  expression: COUNT(*)
+  description: null
+  d3format: null
+  currency: null
+  extra:
+    warning_markdown: ''
+  warning_text: null
+columns:
+- column_name: Fecha_saldo
+  verbose_name: null
+  is_dttm: true
+  is_active: true
+  type: DATETIME
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: {}
+- column_name: Semana
+  verbose_name: null
+  is_dttm: true
+  is_active: true
+  type: DATETIME
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: {}
+- column_name: Delta_porcentual_semana
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: FLOAT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: {}
+- column_name: Delta_semana
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: FLOAT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: {}
+- column_name: Saldo_inicio_semana
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: FLOAT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: {}
+- column_name: Saldo_fin_semana
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: FLOAT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: {}
+- column_name: Saldo
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: FLOAT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: {}
+- column_name: Tipo_saldo
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: {}
+- column_name: encargo_cuenta
+  verbose_name: null
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: {}
+version: 1.0.0
+database_uuid: 604e0bcb-d19e-4217-bdd2-249e6adb0b60

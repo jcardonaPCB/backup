@@ -1,0 +1,74 @@
+slice_name: Saldo mas antiguo
+description: null
+certified_by: null
+certification_details: null
+viz_type: big_number
+params:
+  datasource: 120__table
+  viz_type: big_number
+  slice_id: 462
+  x_axis: Fecha_min
+  metric:
+    expressionType: SIMPLE
+    column:
+      advanced_data_type: null
+      changed_on: '2026-01-28T19:09:05.711021'
+      column_name: Saldo_cuenta
+      created_on: '2026-01-28T19:09:05.711020'
+      description: null
+      expression: null
+      extra: '{}'
+      filterable: true
+      groupby: true
+      id: 8575
+      is_active: true
+      is_dttm: false
+      python_date_format: null
+      type: FLOAT
+      type_generic: 0
+      uuid: 208f6f62-edb1-410a-8654-d3b1a294a45e
+      verbose_name: null
+    aggregate: SUM
+    sqlExpression: null
+    datasourceWarning: false
+    hasCustomLabel: false
+    label: SUM(Saldo_cuenta)
+    optionName: metric_q3u3ti9449d_u4qasp97jw
+  adhoc_filters:
+  - expressionType: SIMPLE
+    subject: Fecha_min
+    operator: TEMPORAL_RANGE
+    comparator: No filter
+    clause: WHERE
+    sqlExpression: null
+    isExtra: false
+    isNew: false
+    datasourceWarning: false
+    filterOptionName: filter_e8yv0d2pl7t_w1x0wnu298o
+  show_timestamp: true
+  show_trend_line: false
+  start_y_axis_at_zero: true
+  color_picker:
+    a: 1
+    b: 135
+    g: 122
+    r: 0
+  header_font_size: 0.3
+  subheader_font_size: 0.15
+  y_axis_format: ',d'
+  currency_format:
+    symbol: USD
+    symbolPosition: prefix
+  time_format: '%Y-%m-%d'
+  rolling_type: None
+  extra_form_data: {}
+  dashboards:
+  - 29
+  - 51
+query_context: '{"datasource":{"id":120,"type":"table"},"force":false,"queries":[{"filters":[{"col":"Fecha_min","op":"TEMPORAL_RANGE","val":"No
+  filter"}],"extras":{"having":"","where":""},"applied_time_extras":{},"columns":[{"columnType":"BASE_AXIS","sqlExpression":"Fecha_min","label":"Fecha_min","expressionType":"SQL"}],"metrics":[{"expressionType":"SIMPLE","column":{"advanced_data_type":null,"changed_on":"2026-01-28T19:09:05.711021","column_name":"Saldo_cuenta","created_on":"2026-01-28T19:09:05.711020","description":null,"expression":null,"extra":"{}","filterable":true,"groupby":true,"id":8575,"is_active":true,"is_dttm":false,"python_date_format":null,"type":"FLOAT","type_generic":0,"uuid":"208f6f62-edb1-410a-8654-d3b1a294a45e","verbose_name":null},"aggregate":"SUM","sqlExpression":null,"datasourceWarning":false,"hasCustomLabel":false,"label":"SUM(Saldo_cuenta)","optionName":"metric_q3u3ti9449d_u4qasp97jw"}],"annotation_layers":[],"series_limit":0,"order_desc":true,"url_params":{},"custom_params":{},"custom_form_data":{},"post_processing":[{"operation":"pivot","options":{"index":["Fecha_min"],"columns":[],"aggregates":{"SUM(Saldo_cuenta)":{"operator":"mean"}},"drop_missing_columns":true}},{"operation":"flatten"}]}],"form_data":{"datasource":"120__table","viz_type":"big_number","slice_id":462,"x_axis":"Fecha_min","metric":{"expressionType":"SIMPLE","column":{"advanced_data_type":null,"changed_on":"2026-01-28T19:09:05.711021","column_name":"Saldo_cuenta","created_on":"2026-01-28T19:09:05.711020","description":null,"expression":null,"extra":"{}","filterable":true,"groupby":true,"id":8575,"is_active":true,"is_dttm":false,"python_date_format":null,"type":"FLOAT","type_generic":0,"uuid":"208f6f62-edb1-410a-8654-d3b1a294a45e","verbose_name":null},"aggregate":"SUM","sqlExpression":null,"datasourceWarning":false,"hasCustomLabel":false,"label":"SUM(Saldo_cuenta)","optionName":"metric_q3u3ti9449d_u4qasp97jw"},"adhoc_filters":[{"expressionType":"SIMPLE","subject":"Fecha_min","operator":"TEMPORAL_RANGE","comparator":"No
+  filter","clause":"WHERE","sqlExpression":null,"isExtra":false,"isNew":false,"datasourceWarning":false,"filterOptionName":"filter_e8yv0d2pl7t_w1x0wnu298o"}],"show_timestamp":true,"show_trend_line":false,"start_y_axis_at_zero":true,"color_picker":{"a":1,"b":135,"g":122,"r":0},"header_font_size":0.3,"subheader_font_size":0.15,"y_axis_format":",d","currency_format":{"symbol":"USD","symbolPosition":"prefix"},"time_format":"%Y-%m-%d","rolling_type":"None","extra_form_data":{},"dashboards":[29,51],"force":false,"result_format":"json","result_type":"full"},"result_format":"json","result_type":"full"}'
+cache_timeout: null
+uuid: fb865416-0c22-4e3c-b033-36f8641bb387
+version: 1.0.0
+dataset_uuid: 55f0c41b-2700-46d5-9858-39fbff82d1ec

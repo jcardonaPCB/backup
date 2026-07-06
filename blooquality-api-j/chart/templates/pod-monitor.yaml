@@ -1,0 +1,22 @@
+{{- if .Values.metrics.enabled }}
+# GMP-native PodMonitoring — picked up by the GMP collector pods in gmp-system
+# and forwarded to Google Cloud Monitoring.
+# Distinct from monitoring.coreos.com/v1 PodMonitor (used by standard Prometheus).
+apiVersion: monitoring.googleapis.com/v1
+kind: PodMonitoring
+metadata:
+  name: {{ .Release.Name }}-metrics
+  labels:
+    app: {{ .Chart.Name }}
+    app.kubernetes.io/part-of: blooquality
+    app.kubernetes.io/component: orchestrator
+spec:
+  selector:
+    matchLabels:
+      app: {{ .Chart.Name }}
+      app.kubernetes.io/part-of: blooquality
+  endpoints:
+    - port: http-metrics
+      path: /q/metrics
+      interval: {{ .Values.metrics.scrapeInterval }}
+{{- end }}

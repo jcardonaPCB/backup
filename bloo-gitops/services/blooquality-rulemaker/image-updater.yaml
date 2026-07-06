@@ -1,0 +1,39 @@
+apiVersion: argocd-image-updater.argoproj.io/v1alpha1
+kind: ImageUpdater
+metadata:
+  name: blooquality-rulemaker-image-updater
+spec:
+  namespace: argocd
+  applicationRefs:
+    - namePattern: "blooquality-rulemaker-prod"
+      images:
+        - alias: "blooquality-rulemaker"
+          imageName: "us-east1-docker.pkg.dev/blooprod/blooquality/blooquality-rulemaker"
+          commonUpdateSettings:
+            updateStrategy: "alphabetical"
+            forceUpdate: true
+            allowTags: "regexp:^[0-9]{4}.[0-9]{2}.[0-9]{2}-[0-9]{2}.[0-9]{2}.[0-9]{2}$"
+      writeBackConfig:
+        method: "git"
+        gitConfig:
+          repository: "https://github.com/PCB-CODE/bloo-gitops"
+          branch: "master"
+          writeBackTarget: "helmvalues:/services/blooquality/values-prod.yaml"
+    - namePattern: "blooquality-rulemaker-dev"
+      images:
+        - alias: "blooquality-rulemaker"
+          imageName: "us-east1-docker.pkg.dev/bloodev-proci/blooquality-rulemaker/blooquality-rulemaker"
+          manifestTargets:
+            helm:
+              name: "image.name"
+              tag: "image.tag"
+          commonUpdateSettings:
+            updateStrategy: "alphabetical"
+            forceUpdate: true
+            allowTags: "regexp:^[0-9]{4}.[0-9]{2}.[0-9]{2}-[0-9]{2}.[0-9]{2}.[0-9]{2}$"
+      writeBackConfig:
+        method: "git"
+        gitConfig:
+          repository: "https://github.com/PCB-CODE/bloo-gitops"
+          branch: "master"
+          writeBackTarget: "helmvalues:/services/blooquality-rulemaker/values-dev.yaml"

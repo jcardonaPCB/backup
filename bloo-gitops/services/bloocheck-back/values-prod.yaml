@@ -1,0 +1,49 @@
+replicaCount: 1
+image:
+  name: us-east1-docker.pkg.dev/blooprod/bloocheck/bloocheck-back
+  tag: "2026.04.30-20.42.25"
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 1500m
+    memory: 4Gi
+serviceAccount:
+  name: bloocheck-back
+  gcpServiceAccount: bloocheck-back@blooprod.iam.gserviceaccount.com
+autoscaling:
+  enabled: true
+  minReplicas: 1
+  maxReplicas: 3
+  targetCPUUtilizationPercentage: 80
+vpa:
+  enabled: false
+configMap:
+  name: bloocheck-back-config
+  values:
+    API_ML_URL: http://checkml-predictor.blooai.svc:80/v2/models/bill-ner/infer
+    EXTRACTO_FIDUCIARIO_BOGOTA_ID: 9dbfaf3b75884fdc
+    EXTRACTO_FIDUCIARIO_DAVIVIENDA_ID: aa56f600145e1ce
+    PROJECT_ID: blooprod
+    REGION: us-east1
+    RMQ_HOST: bloomq.blooinfra.svc
+    RMQ_PASS: guest
+    RMQ_USER: guest
+    USE_GEMINI: "true"
+    dlq_bucket_name: dlq-prod
+istio:
+  destinationRule:
+    enabled: false
+  virtualService:
+    enabled: false
+  authorizationPolicy:
+    enabled: true
+    action: ALLOW
+    rules:
+      - from:
+          - source:
+              namespaces: ["blooinfra"]
+        to:
+          - operation:
+              ports: ["5672"]

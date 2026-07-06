@@ -1,0 +1,32 @@
+slice_name: Movimiento neto del período
+description: 'Suma de movimientos del período: equivale a saldo final del período menos saldo inicial.'
+certified_by: null
+certification_details: null
+viz_type: big_number_total
+params:
+  metric: movimiento_neto
+  adhoc_filters:
+  - expressionType: SIMPLE
+    subject: Fecha
+    operator: TEMPORAL_RANGE
+    comparator: No filter
+    clause: WHERE
+    sqlExpression: null
+    isExtra: false
+    isNew: false
+    datasourceWarning: false
+    filterOptionName: filter_fecha_tr
+  header_font_size: 0.3
+  subheader: Cambio total del saldo en el rango de fechas seleccionado
+  subheader_font_size: 0.125
+  y_axis_format: +$,d
+  time_format: smart_date
+  force_timestamp_formatting: false
+  datasource: 0__table
+  viz_type: big_number_total
+  extra_form_data: {}
+query_context: null
+cache_timeout: null
+uuid: d26a0c75-1cd7-5125-98dd-d6927e9633ae
+version: 1.0.0
+dataset_uuid: 34acd1f4-faf5-58f4-b984-4c4edb9dc521

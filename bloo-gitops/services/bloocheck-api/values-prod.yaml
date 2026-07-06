@@ -1,0 +1,73 @@
+replicaCount: 1
+image:
+  name: us-east1-docker.pkg.dev/blooprod/bloocheck/bloocheck-api
+  tag: "2026.04.30-18.33.13"
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 1500m
+    memory: 2Gi
+autoscaling:
+  enabled: true
+  minReplicas: 1
+  maxReplicas: 4
+  targetCPUUtilizationPercentage: 80
+serviceAccount:
+  name: bloocheck-api
+  gcpServiceAccount: bloocheck-api@blooprod.iam.gserviceaccount.com
+configMap:
+  name: bloocheck-api-config
+  values:
+    ETCD_HOST: http://etcd.blooinfra.svc.cluster.local:2379
+    BLOO_AUTH_SERVER_URL: https://accounts.blootech.co/realms/Bloo
+    BLOO_ROLE_CLAIM_PATH: resource_access/bloocheck/roles
+    OSPINAS_AUTH_SERVER_URL: https://keycloak.ospinas-auth.com/realms/Ospinas
+    OSPINAS_ROLE_CLAIM_PATH: resource_access/ospinas-front/roles
+    RABBITMQ_HOST: bloomq.blooinfra.svc
+    RABBITMQ_PORT: "5672"
+istio:
+  destinationRule:
+    enabled: true
+    host: bloocheck-api.bloo.svc.cluster.local
+    trafficPolicy:
+      connectionPool:
+        tcp:
+          maxConnections: 100
+        http:
+          http1MaxPendingRequests: 50
+          maxRequestsPerConnection: 100
+      outlierDetection:
+        consecutive5xxErrors: 2
+        interval: 5s
+        baseEjectionTime: 10s
+        maxEjectionPercent: 50
+      loadBalancer:
+        simple: ROUND_ROBIN
+      tls:
+        mode: ISTIO_MUTUAL
+  authorizationPolicy:
+    enabled: true
+    action: ALLOW
+    rules:
+    - from:
+      - source:
+          namespaces: ["istio-ingress"]
+    - from:
+      - source:
+          principals: ["cluster.local/ns/bloo/sa/bloocheck"]
+  virtualService:
+    enabled: true
+    hosts:
+    - bloocheck-api
+    http:
+    - route:
+      - destination:
+          host: bloocheck-api.bloo.svc.cluster.local
+          port:
+            number: 8080
+      retries:
+        attempts: 3
+        perTryTimeout: 2s
+        retryOn: gateway-error,connect-failure,refused-stream,5xx

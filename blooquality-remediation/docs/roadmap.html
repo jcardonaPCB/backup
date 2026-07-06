@@ -1,0 +1,127 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1>BlooQuality — CDC Upgrade + O(f) Remediation Roadmap</h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1>BlooQuality — CDC Upgrade + O(f) Remediation Roadmap</h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 800px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"borderWidth": 4, "color": {"background": "#4C78A8", "border": "#D62728"}, "font": {"color": "#222222"}, "id": "1.6", "label": "1.6\nDB upsize", "level": 0, "margin": 8, "shape": "box", "title": "\u003cb\u003e1.6 \u2014 DB upsize\u003c/b\u003e\u003cbr\u003ePhase 0: Headroom\u003cbr\u003ePriority: P0 \u00b7 Effort: 0.5d\u003cbr\u003eInterim db-custom-8-32768 PD-SSD\u003cbr\u003e\u003cb\u003e\u2605 critical path\u003c/b\u003e"}, {"borderWidth": 4, "color": {"background": "#F58518", "border": "#D62728"}, "font": {"color": "#222222"}, "id": "9.1", "label": "9.1\nsingle-scan read", "level": 1, "margin": 8, "shape": "box", "title": "\u003cb\u003e9.1 \u2014 single-scan read\u003c/b\u003e\u003cbr\u003ePhase 1: Quick wins\u003cbr\u003ePriority: P0 \u00b7 Effort: 0.5d\u003cbr\u003eUndo ~100 hash-bucket scans\u003cbr\u003e\u003cb\u003e\u2605 critical path\u003c/b\u003e"}, {"borderWidth": 1, "color": {"background": "#F58518", "border": "#222222"}, "font": {"color": "#222222"}, "id": "9.2", "label": "9.2\ncache + dedup counts", "level": 1, "margin": 8, "shape": "box", "title": "\u003cb\u003e9.2 \u2014 cache + dedup counts\u003c/b\u003e\u003cbr\u003ePhase 1: Quick wins\u003cbr\u003ePriority: P0 \u00b7 Effort: 0.5d\u003cbr\u003eRemoves ~15x recompute"}, {"borderWidth": 1, "color": {"background": "#F58518", "border": "#222222"}, "font": {"color": "#222222"}, "id": "9.3", "label": "9.3\nno-op audit filter", "level": 1, "margin": 8, "shape": "box", "title": "\u003cb\u003e9.3 \u2014 no-op audit filter\u003c/b\u003e\u003cbr\u003ePhase 1: Quick wins\u003cbr\u003ePriority: P0 \u00b7 Effort: 0.5d\u003cbr\u003eDrop old==new rows at emission"}, {"borderWidth": 4, "color": {"background": "#54A24B", "border": "#D62728"}, "font": {"color": "#222222"}, "id": "9.4", "label": "9.4\nO(f) f-row projection", "level": 2, "margin": 8, "shape": "box", "title": "\u003cb\u003e9.4 \u2014 O(f) f-row projection\u003c/b\u003e\u003cbr\u003ePhase 2: Structural reframe (O(f))\u003cbr\u003ePriority: P1 \u00b7 Effort: 5.0d\u003cbr\u003eRow-wise CASE + run-and-close; peak mem O(f)\u003cbr\u003e\u003cb\u003e\u2605 critical path\u003c/b\u003e"}, {"borderWidth": 4, "color": {"background": "#54A24B", "border": "#D62728"}, "font": {"color": "#222222"}, "id": "9.5", "label": "9.5\nExposure-A upsert write", "level": 2, "margin": 8, "shape": "box", "title": "\u003cb\u003e9.5 \u2014 Exposure-A upsert write\u003c/b\u003e\u003cbr\u003ePhase 2: Structural reframe (O(f))\u003cbr\u003ePriority: P1 \u00b7 Effort: 3.0d\u003cbr\u003eCOPY + ON CONFLICT; = 5.0\u003cbr\u003e\u003cb\u003e\u2605 critical path\u003c/b\u003e"}, {"borderWidth": 1, "color": {"background": "#54A24B", "border": "#888888"}, "font": {"color": "#222222"}, "id": "9.6", "label": "9.6\nsingle-pass metrics", "level": 2, "margin": 8, "shape": "box", "title": "\u003cb\u003e9.6 \u2014 single-pass metrics\u003c/b\u003e\u003cbr\u003ePhase 2: Structural reframe (O(f))\u003cbr\u003ePriority: P1 \u00b7 Effort: 1.5d\u003cbr\u003eGrouping sets on f-row audit"}, {"borderWidth": 1, "color": {"background": "#E45756", "border": "#222222"}, "font": {"color": "#222222"}, "id": "1.1", "label": "1.1\nlogical replication", "level": 3, "margin": 8, "shape": "box", "title": "\u003cb\u003e1.1 \u2014 logical replication\u003c/b\u003e\u003cbr\u003ePhase 3: CDC infrastructure\u003cbr\u003ePriority: P0 \u00b7 Effort: 1.0d\u003cbr\u003ewal_level=logical; DBA restart"}, {"borderWidth": 1, "color": {"background": "#E45756", "border": "#222222"}, "font": {"color": "#222222"}, "id": "1.4", "label": "1.4\nDatastream stream", "level": 3, "margin": 8, "shape": "box", "title": "\u003cb\u003e1.4 \u2014 Datastream stream\u003c/b\u003e\u003cbr\u003ePhase 3: CDC infrastructure\u003cbr\u003ePriority: P0 \u00b7 Effort: 1.0d\u003cbr\u003ePer tenant, Avro unified schema"}, {"borderWidth": 1, "color": {"background": "#E45756", "border": "#222222"}, "font": {"color": "#222222"}, "id": "3.1", "label": "3.1\nspark-avro JAR", "level": 3, "margin": 8, "shape": "box", "title": "\u003cb\u003e3.1 \u2014 spark-avro JAR\u003c/b\u003e\u003cbr\u003ePhase 3: CDC infrastructure\u003cbr\u003ePriority: P0 \u00b7 Effort: 0.5d"}, {"borderWidth": 1, "color": {"background": "#E45756", "border": "#222222"}, "font": {"color": "#222222"}, "id": "3.2", "label": "3.2\nread_table_cdc", "level": 3, "margin": 8, "shape": "box", "title": "\u003cb\u003e3.2 \u2014 read_table_cdc\u003c/b\u003e\u003cbr\u003ePhase 3: CDC infrastructure\u003cbr\u003ePriority: P0 \u00b7 Effort: 2.0d\u003cbr\u003eGCS Avro + dedup + watermark filter"}, {"borderWidth": 1, "color": {"background": "#E45756", "border": "#222222"}, "font": {"color": "#222222"}, "id": "2.1", "label": "2.1\ncdc_watermark table", "level": 3, "margin": 8, "shape": "box", "title": "\u003cb\u003e2.1 \u2014 cdc_watermark table\u003c/b\u003e\u003cbr\u003ePhase 3: CDC infrastructure\u003cbr\u003ePriority: P0 \u00b7 Effort: 0.5d\u003cbr\u003eDDL home TBD"}, {"borderWidth": 1, "color": {"background": "#E45756", "border": "#222222"}, "font": {"color": "#222222"}, "id": "2.2", "label": "2.2\nWatermarkService", "level": 3, "margin": 8, "shape": "box", "title": "\u003cb\u003e2.2 \u2014 WatermarkService\u003c/b\u003e\u003cbr\u003ePhase 3: CDC infrastructure\u003cbr\u003ePriority: P0 \u00b7 Effort: 1.0d"}, {"borderWidth": 1, "color": {"background": "#72B7B2", "border": "#222222"}, "font": {"color": "#222222"}, "id": "4.1", "label": "4.1\nreadMode DTO", "level": 4, "margin": 8, "shape": "box", "title": "\u003cb\u003e4.1 \u2014 readMode DTO\u003c/b\u003e\u003cbr\u003ePhase 4: CDC engine + upsert\u003cbr\u003ePriority: P0 \u00b7 Effort: 0.5d"}, {"borderWidth": 1, "color": {"background": "#72B7B2", "border": "#222222"}, "font": {"color": "#222222"}, "id": "4.2", "label": "4.2\nbranch load_source_data", "level": 4, "margin": 8, "shape": "box", "title": "\u003cb\u003e4.2 \u2014 branch load_source_data\u003c/b\u003e\u003cbr\u003ePhase 4: CDC engine + upsert\u003cbr\u003ePriority: P0 \u00b7 Effort: 2.0d"}, {"borderWidth": 1, "color": {"background": "#72B7B2", "border": "#222222"}, "font": {"color": "#222222"}, "id": "4.3", "label": "4.3\nadvance watermark", "level": 4, "margin": 8, "shape": "box", "title": "\u003cb\u003e4.3 \u2014 advance watermark\u003c/b\u003e\u003cbr\u003ePhase 4: CDC engine + upsert\u003cbr\u003ePriority: P0 \u00b7 Effort: 1.0d\u003cbr\u003eIdempotent: hold on failure"}, {"borderWidth": 1, "color": {"background": "#72B7B2", "border": "#222222"}, "font": {"color": "#222222"}, "id": "5.4", "label": "5.4\none-time backfill", "level": 4, "margin": 8, "shape": "box", "title": "\u003cb\u003e5.4 \u2014 one-time backfill\u003c/b\u003e\u003cbr\u003ePhase 4: CDC engine + upsert\u003cbr\u003ePriority: P0 \u00b7 Effort: 1.0d\u003cbr\u003eSeed canonical {table}_fixed + unique key"}, {"borderWidth": 4, "color": {"background": "#72B7B2", "border": "#D62728"}, "font": {"color": "#222222"}, "id": "5.0", "label": "5.0\ncanonical upsert", "level": 4, "margin": 8, "shape": "box", "title": "\u003cb\u003e5.0 \u2014 canonical upsert\u003c/b\u003e\u003cbr\u003ePhase 4: CDC engine + upsert\u003cbr\u003ePriority: P0 \u00b7 Effort: 5.0d\u003cbr\u003eNET-NEW; Exposure A; = 9.5\u003cbr\u003e\u003cb\u003e\u2605 critical path\u003c/b\u003e"}, {"borderWidth": 1, "color": {"background": "#72B7B2", "border": "#222222"}, "font": {"color": "#222222"}, "id": "5.2", "label": "5.2\n_build_corrected_df", "level": 4, "margin": 8, "shape": "box", "title": "\u003cb\u003e5.2 \u2014 _build_corrected_df\u003c/b\u003e\u003cbr\u003ePhase 4: CDC engine + upsert\u003cbr\u003ePriority: P0 \u00b7 Effort: 2.0d\u003cbr\u003eSparse delta batches"}, {"borderWidth": 4, "color": {"background": "#EECA3B", "border": "#D62728"}, "font": {"color": "#222222"}, "id": "7.1", "label": "7.1\nshadow run", "level": 5, "margin": 8, "shape": "box", "title": "\u003cb\u003e7.1 \u2014 shadow run\u003c/b\u003e\u003cbr\u003ePhase 5: Validation \u0026 cutover\u003cbr\u003ePriority: P0 \u00b7 Effort: 1.0d\u003cbr\u003eJDBC vs CDC parity 2-3 days\u003cbr\u003e\u003cb\u003e\u2605 critical path\u003c/b\u003e"}, {"borderWidth": 4, "color": {"background": "#EECA3B", "border": "#D62728"}, "font": {"color": "#222222"}, "id": "7.2", "label": "7.2\ncanary cutover", "level": 5, "margin": 8, "shape": "box", "title": "\u003cb\u003e7.2 \u2014 canary cutover\u003c/b\u003e\u003cbr\u003ePhase 5: Validation \u0026 cutover\u003cbr\u003ePriority: P0 \u00b7 Effort: 1.5d\u003cbr\u003e\u003cb\u003e\u2605 critical path\u003c/b\u003e"}, {"borderWidth": 4, "color": {"background": "#EECA3B", "border": "#D62728"}, "font": {"color": "#222222"}, "id": "7.3", "label": "7.3\nfull cutover", "level": 5, "margin": 8, "shape": "box", "title": "\u003cb\u003e7.3 \u2014 full cutover\u003c/b\u003e\u003cbr\u003ePhase 5: Validation \u0026 cutover\u003cbr\u003ePriority: P1 \u00b7 Effort: 1.0d\u003cbr\u003e\u003cb\u003e\u2605 critical path\u003c/b\u003e"}, {"borderWidth": 1, "color": {"background": "#EECA3B", "border": "#888888"}, "font": {"color": "#222222"}, "id": "6.1", "label": "6.1\ncdc_lag metric", "level": 5, "margin": 8, "shape": "box", "title": "\u003cb\u003e6.1 \u2014 cdc_lag metric\u003c/b\u003e\u003cbr\u003ePhase 5: Validation \u0026 cutover\u003cbr\u003ePriority: P1 \u00b7 Effort: 1.0d"}, {"borderWidth": 4, "color": {"background": "#B279A2", "border": "#D62728"}, "font": {"color": "#222222"}, "id": "7.4", "label": "7.4\nDB downscale", "level": 6, "margin": 8, "shape": "box", "title": "\u003cb\u003e7.4 \u2014 DB downscale\u003c/b\u003e\u003cbr\u003ePhase 6: Cost \u0026 platform\u003cbr\u003ePriority: P2 \u00b7 Effort: 1.0d\u003cbr\u003e\u003cb\u003e\u2605 critical path\u003c/b\u003e"}, {"borderWidth": 1, "color": {"background": "#B279A2", "border": "#cccccc"}, "font": {"color": "#222222"}, "id": "8.2", "label": "8.2\nDelta/Iceberg on GCS", "level": 6, "margin": 8, "shape": "box", "title": "\u003cb\u003e8.2 \u2014 Delta/Iceberg on GCS\u003c/b\u003e\u003cbr\u003ePhase 6: Cost \u0026 platform\u003cbr\u003ePriority: P2 \u00b7 Effort: 1.0d"}]);
+                  edges = new vis.DataSet([{"arrows": "to", "color": "#D62728", "dashes": false, "from": "1.6", "title": "depends on", "to": "9.1", "width": 4}, {"arrows": "to", "color": "#D62728", "dashes": false, "from": "9.1", "title": "depends on", "to": "9.4", "width": 4}, {"arrows": "to", "color": "#2ca02c", "dashes": true, "from": "9.1", "title": "bridge", "to": "3.2", "width": 2}, {"arrows": "to", "color": "#aaaaaa", "dashes": false, "from": "9.2", "title": "depends on", "to": "9.4", "width": 1}, {"arrows": "to", "color": "#aaaaaa", "dashes": false, "from": "9.3", "title": "depends on", "to": "9.4", "width": 1}, {"arrows": "to", "color": "#aaaaaa", "dashes": false, "from": "9.4", "title": "depends on", "to": "9.6", "width": 1}, {"arrows": "to", "color": "#D62728", "dashes": false, "from": "9.4", "title": "depends on", "to": "9.5", "width": 4}, {"arrows": "to", "color": "#D62728", "dashes": true, "from": "9.5", "title": "same path", "to": "5.0", "width": 4}, {"arrows": "to", "color": "#aaaaaa", "dashes": false, "from": "1.1", "title": "depends on", "to": "1.4", "width": 1}, {"arrows": "to", "color": "#aaaaaa", "dashes": false, "from": "1.4", "title": "depends on", "to": "3.2", "width": 1}, {"arrows": "to", "color": "#aaaaaa", "dashes": false, "from": "3.1", "title": "depends on", "to": "3.2", "width": 1}, {"arrows": "to", "color": "#aaaaaa", "dashes": false, "from": "3.2", "title": "depends on", "to": "4.1", "width": 1}, {"arrows": "to", "color": "#aaaaaa", "dashes": false, "from": "2.1", "title": "depends on", "to": "2.2", "width": 1}, {"arrows": "to", "color": "#aaaaaa", "dashes": false, "from": "2.2", "title": "depends on", "to": "4.3", "width": 1}, {"arrows": "to", "color": "#aaaaaa", "dashes": false, "from": "4.1", "title": "depends on", "to": "4.2", "width": 1}, {"arrows": "to", "color": "#aaaaaa", "dashes": false, "from": "4.2", "title": "depends on", "to": "7.1", "width": 1}, {"arrows": "to", "color": "#aaaaaa", "dashes": false, "from": "4.3", "title": "depends on", "to": "7.1", "width": 1}, {"arrows": "to", "color": "#aaaaaa", "dashes": false, "from": "5.4", "title": "depends on", "to": "5.0", "width": 1}, {"arrows": "to", "color": "#D62728", "dashes": false, "from": "5.0", "title": "depends on", "to": "7.1", "width": 4}, {"arrows": "to", "color": "#aaaaaa", "dashes": false, "from": "5.2", "title": "depends on", "to": "5.0", "width": 1}, {"arrows": "to", "color": "#aaaaaa", "dashes": false, "from": "5.2", "title": "depends on", "to": "7.1", "width": 1}, {"arrows": "to", "color": "#D62728", "dashes": false, "from": "7.1", "title": "depends on", "to": "7.2", "width": 4}, {"arrows": "to", "color": "#D62728", "dashes": false, "from": "7.2", "title": "depends on", "to": "7.3", "width": 4}, {"arrows": "to", "color": "#D62728", "dashes": false, "from": "7.3", "title": "depends on", "to": "7.4", "width": 4}, {"arrows": "to", "color": "#aaaaaa", "dashes": false, "from": "7.3", "title": "depends on", "to": "8.2", "width": 1}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {"layout": {"hierarchical": {"enabled": true, "direction": "LR", "sortMethod": "directed", "levelSeparation": 240, "nodeSpacing": 130}}, "physics": {"hierarchicalRepulsion": {"nodeDistance": 140}, "minVelocity": 0.5}, "interaction": {"hover": true, "navigationButtons": true, "tooltipDelay": 80}, "edges": {"smooth": {"type": "cubicBezier", "forceDirection": "horizontal"}}};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>

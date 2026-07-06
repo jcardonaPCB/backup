@@ -1,0 +1,1479 @@
+dashboard_title: Blooquality remediación Sanford
+description: null
+css: ''
+slug: null
+certified_by: ''
+certification_details: ''
+published: true
+uuid: 8dd31622-bede-494a-841c-93df59554e06
+position:
+  CHART-0h1pQbstXK8gHraeg92Hh:
+    children: []
+    id: CHART-0h1pQbstXK8gHraeg92Hh
+    meta:
+      chartId: 584
+      height: 24
+      sliceName: Filas evaluadas
+      uuid: 89cc5dd9-7f23-4423-a2c9-7af29c9999d6
+      width: 2
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-632mNWsUoAy-eX9W9AC5m
+    - ROW-0xEcLPatTzCqGUdsQ5KWg
+    - COLUMN-l2Je9y6kZzNiXi3uQXgrG
+    type: CHART
+  CHART-3v-XK9kWL-yPEdOG7TleZ:
+    children: []
+    id: CHART-3v-XK9kWL-yPEdOG7TleZ
+    meta:
+      chartId: 593
+      height: 25
+      sliceName: Índice de cumplimiento
+      uuid: 0d4f6e95-b67d-47f8-84d7-8da3ee856b9c
+      width: 2
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-632mNWsUoAy-eX9W9AC5m
+    - ROW-LOR4oOl8rdZhl6cfsmiH5
+    - COLUMN-mwaRUWQkzBZuA8kLYmwvi
+    - ROW-M5_2covh69r9ZESOW5jmw
+    type: CHART
+  CHART-4nmSt69QFaSJXFBLoihip:
+    children: []
+    id: CHART-4nmSt69QFaSJXFBLoihip
+    meta:
+      chartId: 585
+      height: 24
+      sliceName: Filas remediadas
+      uuid: 0545d2e3-2d8f-4b7b-a190-aa96c55ac759
+      width: 2
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-632mNWsUoAy-eX9W9AC5m
+    - ROW-LOR4oOl8rdZhl6cfsmiH5
+    - COLUMN-mwaRUWQkzBZuA8kLYmwvi
+    - ROW-u12aIqJ3dLLZ8l38Wgk73
+    type: CHART
+  CHART-bTAEVEhuoMz-BYjaIZjP1:
+    children: []
+    id: CHART-bTAEVEhuoMz-BYjaIZjP1
+    meta:
+      chartId: 589
+      height: 24
+      sliceName: Reglas con remediaciones
+      uuid: f7c7b500-4ae9-4841-82b3-a16887965efb
+      width: 2
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-632mNWsUoAy-eX9W9AC5m
+    - ROW-contraste-602
+    - COLUMN-mK6UWG4KUybB8svsVDOsz
+    type: CHART
+  CHART-contraste-602:
+    children: []
+    id: CHART-contraste-602
+    meta:
+      chartId: 975
+      height: 50
+      sliceName: No conformes vs Remediados por fuente
+      uuid: a1b2c3d4-1234-5678-abcd-000000000002
+      width: 10
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-632mNWsUoAy-eX9W9AC5m
+    - ROW-contraste-602
+    type: CHART
+  CHART-dimension-603:
+    children: []
+    id: CHART-dimension-603
+    meta:
+      chartId: 976
+      height: 50
+      sliceName: Hallazgos por dimensión
+      uuid: a1b2c3d4-1234-5678-abcd-000000000003
+      width: 10
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-632mNWsUoAy-eX9W9AC5m
+    - ROW-0xEcLPatTzCqGUdsQ5KWg
+    type: CHART
+  CHART-explore-163-1:
+    children: []
+    id: CHART-explore-163-1
+    meta:
+      chartId: 588
+      height: 53
+      sliceName: Remediaciones por columna
+      uuid: 348f3d78-2ffc-4c93-9014-ae910e70c142
+      width: 6
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-3AWn_U6PNNfEQi-XMUHc8
+    - ROW-Q2gxqKwcKMHHhajoSx2fh
+    - COLUMN-HfRSzlIbC6m5ZLcOyWfYO
+    type: CHART
+  CHART-explore-165-1:
+    children: []
+    id: CHART-explore-165-1
+    meta:
+      chartId: 590
+      height: 82
+      sliceName: Remediaciones por regla (%)
+      uuid: 2b8d8ac2-6bab-4047-b051-1a2d7737c4c4
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-3AWn_U6PNNfEQi-XMUHc8
+    - ROW-0dUgXoqO_FT7Yhnpp57zp
+    - COLUMN-tTfP27LfEcwbcIUNnwP8P
+    type: CHART
+  CHART-explore-167-1:
+    children: []
+    id: CHART-explore-167-1
+    meta:
+      chartId: 586
+      height: 60
+      sliceName: Remediaciones por dimensión (cant)
+      uuid: b65b8f3a-de96-45b7-9ad9-b3a9dddfef58
+      width: 6
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-3AWn_U6PNNfEQi-XMUHc8
+    - ROW-xWwZXUPVDk6vvzZS5nv70
+    - COLUMN-MZBHdeDe_PpA-PCUUzMok
+    type: CHART
+  CHART-explore-169-1:
+    children: []
+    id: CHART-explore-169-1
+    meta:
+      chartId: 592
+      height: 46
+      sliceName: Evolución de remediaciones (%)
+      uuid: e9a404c6-012b-4f1c-b961-7b277c1a2070
+      width: 6
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-3AWn_U6PNNfEQi-XMUHc8
+    - ROW-2SUudXsLHMBPXI4Id_XuW
+    - COLUMN-pbj2UJ6lHgubSffQj3BVI
+    type: CHART
+  CHART-explore-355-1:
+    children: []
+    id: CHART-explore-355-1
+    meta:
+      chartId: 594
+      height: 76
+      sliceName: Resumen remediación
+      uuid: 3c825b72-a26f-4fa6-80bf-660f12f86dde
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-632mNWsUoAy-eX9W9AC5m
+    - ROW-FlUJyf94JAQjF_F5-1HhK
+    type: CHART
+  CHART-explore-461-1:
+    children: []
+    id: CHART-explore-461-1
+    meta:
+      chartId: 596
+      height: 69
+      sliceName: Distribución de datos remediados por fuente
+      uuid: b56546c5-9014-4efc-9d69-1438d1a4a495
+      width: 4
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-632mNWsUoAy-eX9W9AC5m
+    - ROW-LOR4oOl8rdZhl6cfsmiH5
+    - COLUMN-VOAXQz08VaL-_7xqHldQn
+    type: CHART
+  CHART-explore-536-1:
+    children: []
+    id: CHART-explore-536-1
+    meta:
+      chartId: 598
+      height: 91
+      sliceName: Remediaciones por regla (cant)
+      uuid: 6efe6884-7386-4923-a02d-a28c531f2926
+      width: 4
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-3AWn_U6PNNfEQi-XMUHc8
+    - ROW-0dUgXoqO_FT7Yhnpp57zp
+    - COLUMN-tTfP27LfEcwbcIUNnwP8P
+    type: CHART
+  CHART-explore-571-1:
+    children: []
+    id: CHART-explore-571-1
+    meta:
+      chartId: 599
+      height: 24
+      sliceName: Reglas ejecutadas en total
+      uuid: 9dd307d7-0305-45ae-8615-9191faa0cd34
+      width: 2
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-632mNWsUoAy-eX9W9AC5m
+    - ROW-contraste-602
+    - COLUMN-mK6UWG4KUybB8svsVDOsz
+    type: CHART
+  CHART-explore-917-1:
+    children: []
+    id: CHART-explore-917-1
+    meta:
+      chartId: 917
+      height: 108
+      sliceName: Remediaciones Clientes
+      uuid: 59b11bbf-e437-4eb4-aac6-2457e263d03f
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-Krt7O2jNXp61jZplhHWuT
+    - ROW-sI5yvs6lEgXHsrW85loWf
+    type: CHART
+  CHART-explore-918-1:
+    children: []
+    id: CHART-explore-918-1
+    meta:
+      chartId: 918
+      height: 110
+      sliceName: Remediaciones Proveedores
+      uuid: 75ad983f-e591-4ffb-84f7-04ff362555c0
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-zZ85G_HQ1GCVi6eX_XoBn
+    - ROW-oGsfD9Is31UPXakaWlBZ9
+    type: CHART
+  CHART-explore-920-1:
+    children: []
+    id: CHART-explore-920-1
+    meta:
+      chartId: 920
+      height: 73
+      sliceName: Remediaciones proveedores
+      uuid: 75223d53-1ad0-466d-8766-ce3947504ad0
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-zZ85G_HQ1GCVi6eX_XoBn
+    - ROW-0SNsxVYgI6MYQFLNMrji_
+    type: CHART
+  CHART-explore-972-1:
+    children: []
+    id: CHART-explore-972-1
+    meta:
+      chartId: 972
+      height: 74
+      sliceName: Remediaciones clientes
+      uuid: 0d5c3452-908f-44c9-91e5-7e48b88b258b
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-Krt7O2jNXp61jZplhHWuT
+    - ROW-gj1_ypMZs337wtBV9u2kO
+    type: CHART
+  CHART-lLYfI2qsCFTLHGRK-eli4:
+    children: []
+    id: CHART-lLYfI2qsCFTLHGRK-eli4
+    meta:
+      chartId: 591
+      height: 46
+      sliceName: Detalle de remediación
+      uuid: 46a1eb32-7bb5-406f-9d28-2beadf115413
+      width: 6
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-3AWn_U6PNNfEQi-XMUHc8
+    - ROW-wKLrcFV-JTLyoqtCXcIXP
+    - COLUMN-xS8xYSi4VY5cRwKaOJpO1
+    type: CHART
+  CHART-noconformes-601:
+    children: []
+    id: CHART-noconformes-601
+    meta:
+      chartId: 974
+      height: 24
+      sliceName: Registros no conformes
+      uuid: a1b2c3d4-1234-5678-abcd-000000000001
+      width: 2
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-632mNWsUoAy-eX9W9AC5m
+    - ROW-0xEcLPatTzCqGUdsQ5KWg
+    - COLUMN-l2Je9y6kZzNiXi3uQXgrG
+    type: CHART
+  COLUMN-HfRSzlIbC6m5ZLcOyWfYO:
+    children:
+    - CHART-explore-163-1
+    id: COLUMN-HfRSzlIbC6m5ZLcOyWfYO
+    meta:
+      background: BACKGROUND_TRANSPARENT
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-3AWn_U6PNNfEQi-XMUHc8
+    - ROW-Q2gxqKwcKMHHhajoSx2fh
+    type: COLUMN
+  COLUMN-MZBHdeDe_PpA-PCUUzMok:
+    children:
+    - CHART-explore-167-1
+    id: COLUMN-MZBHdeDe_PpA-PCUUzMok
+    meta:
+      background: BACKGROUND_TRANSPARENT
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-3AWn_U6PNNfEQi-XMUHc8
+    - ROW-xWwZXUPVDk6vvzZS5nv70
+    type: COLUMN
+  COLUMN-VOAXQz08VaL-_7xqHldQn:
+    children:
+    - CHART-explore-461-1
+    id: COLUMN-VOAXQz08VaL-_7xqHldQn
+    meta:
+      background: BACKGROUND_TRANSPARENT
+      width: 10
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-632mNWsUoAy-eX9W9AC5m
+    - ROW-LOR4oOl8rdZhl6cfsmiH5
+    type: COLUMN
+  COLUMN-l2Je9y6kZzNiXi3uQXgrG:
+    children:
+    - CHART-0h1pQbstXK8gHraeg92Hh
+    - CHART-noconformes-601
+    id: COLUMN-l2Je9y6kZzNiXi3uQXgrG
+    meta:
+      background: BACKGROUND_TRANSPARENT
+      width: 2
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-632mNWsUoAy-eX9W9AC5m
+    - ROW-0xEcLPatTzCqGUdsQ5KWg
+    type: COLUMN
+  COLUMN-mK6UWG4KUybB8svsVDOsz:
+    children:
+    - CHART-explore-571-1
+    - CHART-bTAEVEhuoMz-BYjaIZjP1
+    id: COLUMN-mK6UWG4KUybB8svsVDOsz
+    meta:
+      background: BACKGROUND_TRANSPARENT
+      width: 2
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-632mNWsUoAy-eX9W9AC5m
+    - ROW-contraste-602
+    type: COLUMN
+  COLUMN-mwaRUWQkzBZuA8kLYmwvi:
+    children:
+    - ROW-Eks6CzrUhvUxVduYt2TYW
+    - ROW-M5_2covh69r9ZESOW5jmw
+    - ROW-u12aIqJ3dLLZ8l38Wgk73
+    id: COLUMN-mwaRUWQkzBZuA8kLYmwvi
+    meta:
+      background: BACKGROUND_TRANSPARENT
+      width: 2
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-632mNWsUoAy-eX9W9AC5m
+    - ROW-LOR4oOl8rdZhl6cfsmiH5
+    type: COLUMN
+  COLUMN-pbj2UJ6lHgubSffQj3BVI:
+    children:
+    - CHART-explore-169-1
+    id: COLUMN-pbj2UJ6lHgubSffQj3BVI
+    meta:
+      background: BACKGROUND_TRANSPARENT
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-3AWn_U6PNNfEQi-XMUHc8
+    - ROW-2SUudXsLHMBPXI4Id_XuW
+    type: COLUMN
+  COLUMN-tTfP27LfEcwbcIUNnwP8P:
+    children:
+    - CHART-explore-165-1
+    - CHART-explore-536-1
+    id: COLUMN-tTfP27LfEcwbcIUNnwP8P
+    meta:
+      background: BACKGROUND_TRANSPARENT
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-3AWn_U6PNNfEQi-XMUHc8
+    - ROW-0dUgXoqO_FT7Yhnpp57zp
+    type: COLUMN
+  COLUMN-xS8xYSi4VY5cRwKaOJpO1:
+    children:
+    - CHART-lLYfI2qsCFTLHGRK-eli4
+    id: COLUMN-xS8xYSi4VY5cRwKaOJpO1
+    meta:
+      background: BACKGROUND_TRANSPARENT
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-3AWn_U6PNNfEQi-XMUHc8
+    - ROW-wKLrcFV-JTLyoqtCXcIXP
+    type: COLUMN
+  DASHBOARD_VERSION_KEY: v2
+  GRID_ID:
+    children:
+    - HEADER-8JGWOYzUf6xf8EywD6p_T
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    id: GRID_ID
+    parents:
+    - ROOT_ID
+    type: GRID
+  HEADER-8JGWOYzUf6xf8EywD6p_T:
+    children: []
+    id: HEADER-8JGWOYzUf6xf8EywD6p_T
+    meta:
+      background: BACKGROUND_WHITE
+      headerSize: MEDIUM_HEADER
+      text: Tablero de remediación
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    type: HEADER
+  HEADER_ID:
+    id: HEADER_ID
+    meta:
+      text: Blooquality remediación Sanford
+    type: HEADER
+  ROOT_ID:
+    children:
+    - GRID_ID
+    id: ROOT_ID
+    type: ROOT
+  ROW-0SNsxVYgI6MYQFLNMrji_:
+    children:
+    - CHART-explore-920-1
+    id: ROW-0SNsxVYgI6MYQFLNMrji_
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-zZ85G_HQ1GCVi6eX_XoBn
+    type: ROW
+  ROW-0dUgXoqO_FT7Yhnpp57zp:
+    children:
+    - COLUMN-tTfP27LfEcwbcIUNnwP8P
+    id: ROW-0dUgXoqO_FT7Yhnpp57zp
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-3AWn_U6PNNfEQi-XMUHc8
+    type: ROW
+  ROW-0xEcLPatTzCqGUdsQ5KWg:
+    children:
+    - CHART-dimension-603
+    - COLUMN-l2Je9y6kZzNiXi3uQXgrG
+    id: ROW-0xEcLPatTzCqGUdsQ5KWg
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-632mNWsUoAy-eX9W9AC5m
+    type: ROW
+  ROW-2SUudXsLHMBPXI4Id_XuW:
+    children:
+    - COLUMN-pbj2UJ6lHgubSffQj3BVI
+    id: ROW-2SUudXsLHMBPXI4Id_XuW
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-3AWn_U6PNNfEQi-XMUHc8
+    type: ROW
+  ROW-Eks6CzrUhvUxVduYt2TYW:
+    children: []
+    id: ROW-Eks6CzrUhvUxVduYt2TYW
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-632mNWsUoAy-eX9W9AC5m
+    - ROW-LOR4oOl8rdZhl6cfsmiH5
+    - COLUMN-mwaRUWQkzBZuA8kLYmwvi
+    type: ROW
+  ROW-FlUJyf94JAQjF_F5-1HhK:
+    children:
+    - CHART-explore-355-1
+    id: ROW-FlUJyf94JAQjF_F5-1HhK
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-632mNWsUoAy-eX9W9AC5m
+    type: ROW
+  ROW-LOR4oOl8rdZhl6cfsmiH5:
+    children:
+    - COLUMN-VOAXQz08VaL-_7xqHldQn
+    - COLUMN-mwaRUWQkzBZuA8kLYmwvi
+    id: ROW-LOR4oOl8rdZhl6cfsmiH5
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-632mNWsUoAy-eX9W9AC5m
+    type: ROW
+  ROW-M5_2covh69r9ZESOW5jmw:
+    children:
+    - CHART-3v-XK9kWL-yPEdOG7TleZ
+    id: ROW-M5_2covh69r9ZESOW5jmw
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-632mNWsUoAy-eX9W9AC5m
+    - ROW-LOR4oOl8rdZhl6cfsmiH5
+    - COLUMN-mwaRUWQkzBZuA8kLYmwvi
+    type: ROW
+  ROW-Q2gxqKwcKMHHhajoSx2fh:
+    children:
+    - COLUMN-HfRSzlIbC6m5ZLcOyWfYO
+    id: ROW-Q2gxqKwcKMHHhajoSx2fh
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-3AWn_U6PNNfEQi-XMUHc8
+    type: ROW
+  ROW-contraste-602:
+    children:
+    - CHART-contraste-602
+    - COLUMN-mK6UWG4KUybB8svsVDOsz
+    id: ROW-contraste-602
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-632mNWsUoAy-eX9W9AC5m
+    type: ROW
+  ROW-gj1_ypMZs337wtBV9u2kO:
+    children:
+    - CHART-explore-972-1
+    id: ROW-gj1_ypMZs337wtBV9u2kO
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-Krt7O2jNXp61jZplhHWuT
+    type: ROW
+  ROW-oGsfD9Is31UPXakaWlBZ9:
+    children:
+    - CHART-explore-918-1
+    id: ROW-oGsfD9Is31UPXakaWlBZ9
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-zZ85G_HQ1GCVi6eX_XoBn
+    type: ROW
+  ROW-sI5yvs6lEgXHsrW85loWf:
+    children:
+    - CHART-explore-917-1
+    id: ROW-sI5yvs6lEgXHsrW85loWf
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-Krt7O2jNXp61jZplhHWuT
+    type: ROW
+  ROW-u12aIqJ3dLLZ8l38Wgk73:
+    children:
+    - CHART-4nmSt69QFaSJXFBLoihip
+    id: ROW-u12aIqJ3dLLZ8l38Wgk73
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-632mNWsUoAy-eX9W9AC5m
+    - ROW-LOR4oOl8rdZhl6cfsmiH5
+    - COLUMN-mwaRUWQkzBZuA8kLYmwvi
+    type: ROW
+  ROW-wKLrcFV-JTLyoqtCXcIXP:
+    children:
+    - COLUMN-xS8xYSi4VY5cRwKaOJpO1
+    id: ROW-wKLrcFV-JTLyoqtCXcIXP
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-3AWn_U6PNNfEQi-XMUHc8
+    type: ROW
+  ROW-xWwZXUPVDk6vvzZS5nv70:
+    children:
+    - COLUMN-MZBHdeDe_PpA-PCUUzMok
+    id: ROW-xWwZXUPVDk6vvzZS5nv70
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    - TAB-3AWn_U6PNNfEQi-XMUHc8
+    type: ROW
+  TAB-3AWn_U6PNNfEQi-XMUHc8:
+    children:
+    - ROW-2SUudXsLHMBPXI4Id_XuW
+    - ROW-wKLrcFV-JTLyoqtCXcIXP
+    - ROW-Q2gxqKwcKMHHhajoSx2fh
+    - ROW-0dUgXoqO_FT7Yhnpp57zp
+    - ROW-xWwZXUPVDk6vvzZS5nv70
+    id: TAB-3AWn_U6PNNfEQi-XMUHc8
+    meta:
+      defaultText: Tab title
+      placeholder: Tab title
+      text: Análisis de columnas
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    type: TAB
+  TAB-632mNWsUoAy-eX9W9AC5m:
+    children:
+    - ROW-LOR4oOl8rdZhl6cfsmiH5
+    - ROW-contraste-602
+    - ROW-0xEcLPatTzCqGUdsQ5KWg
+    - ROW-FlUJyf94JAQjF_F5-1HhK
+    id: TAB-632mNWsUoAy-eX9W9AC5m
+    meta:
+      defaultText: Tab title
+      placeholder: Tab title
+      text: Resumen ejecutivo
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    type: TAB
+  TAB-Krt7O2jNXp61jZplhHWuT:
+    children:
+    - ROW-gj1_ypMZs337wtBV9u2kO
+    - ROW-sI5yvs6lEgXHsrW85loWf
+    id: TAB-Krt7O2jNXp61jZplhHWuT
+    meta:
+      defaultText: Tab title
+      placeholder: Tab title
+      text: Análisis de campos clientes
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    type: TAB
+  TAB-zZ85G_HQ1GCVi6eX_XoBn:
+    children:
+    - ROW-0SNsxVYgI6MYQFLNMrji_
+    - ROW-oGsfD9Is31UPXakaWlBZ9
+    id: TAB-zZ85G_HQ1GCVi6eX_XoBn
+    meta:
+      defaultText: Tab title
+      placeholder: Tab title
+      text: Análisis de campos proveedores
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-eR7hZKNvLGEzIlWoGaflb
+    type: TAB
+  TABS-eR7hZKNvLGEzIlWoGaflb:
+    children:
+    - TAB-632mNWsUoAy-eX9W9AC5m
+    - TAB-3AWn_U6PNNfEQi-XMUHc8
+    - TAB-Krt7O2jNXp61jZplhHWuT
+    - TAB-zZ85G_HQ1GCVi6eX_XoBn
+    id: TABS-eR7hZKNvLGEzIlWoGaflb
+    meta: {}
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    type: TABS
+metadata:
+  chart_configuration:
+    '586':
+      id: 586
+      crossFilters:
+        scope: global
+        chartsInScope:
+        - 584
+        - 585
+        - 588
+        - 589
+        - 590
+        - 591
+        - 592
+        - 593
+        - 594
+        - 596
+        - 598
+        - 599
+        - 917
+        - 918
+        - 920
+        - 972
+        - 974
+        - 975
+        - 976
+    '588':
+      id: 588
+      crossFilters:
+        scope: global
+        chartsInScope:
+        - 584
+        - 585
+        - 586
+        - 589
+        - 590
+        - 591
+        - 592
+        - 593
+        - 594
+        - 596
+        - 598
+        - 599
+        - 917
+        - 918
+        - 920
+        - 972
+        - 974
+        - 975
+        - 976
+    '590':
+      id: 590
+      crossFilters:
+        scope: global
+        chartsInScope:
+        - 584
+        - 585
+        - 586
+        - 588
+        - 589
+        - 591
+        - 592
+        - 593
+        - 594
+        - 596
+        - 598
+        - 599
+        - 917
+        - 918
+        - 920
+        - 972
+        - 974
+        - 975
+        - 976
+    '591':
+      id: 591
+      crossFilters:
+        scope: global
+        chartsInScope:
+        - 584
+        - 585
+        - 586
+        - 588
+        - 589
+        - 590
+        - 592
+        - 593
+        - 594
+        - 596
+        - 598
+        - 599
+        - 917
+        - 918
+        - 920
+        - 972
+        - 974
+        - 975
+        - 976
+    '592':
+      id: 592
+      crossFilters:
+        scope: global
+        chartsInScope:
+        - 584
+        - 585
+        - 586
+        - 588
+        - 589
+        - 590
+        - 591
+        - 593
+        - 594
+        - 596
+        - 598
+        - 599
+        - 917
+        - 918
+        - 920
+        - 972
+        - 974
+        - 975
+        - 976
+    '594':
+      id: 594
+      crossFilters:
+        scope: global
+        chartsInScope:
+        - 584
+        - 585
+        - 586
+        - 588
+        - 589
+        - 590
+        - 591
+        - 592
+        - 593
+        - 596
+        - 598
+        - 599
+        - 917
+        - 918
+        - 920
+        - 972
+        - 974
+        - 975
+        - 976
+    '596':
+      id: 596
+      crossFilters:
+        scope: global
+        chartsInScope:
+        - 584
+        - 585
+        - 586
+        - 588
+        - 589
+        - 590
+        - 591
+        - 592
+        - 593
+        - 594
+        - 598
+        - 599
+        - 917
+        - 918
+        - 920
+        - 972
+        - 974
+        - 975
+        - 976
+    '598':
+      id: 598
+      crossFilters:
+        scope: global
+        chartsInScope:
+        - 584
+        - 585
+        - 586
+        - 588
+        - 589
+        - 590
+        - 591
+        - 592
+        - 593
+        - 594
+        - 596
+        - 599
+        - 917
+        - 918
+        - 920
+        - 972
+        - 974
+        - 975
+        - 976
+    '917':
+      id: 917
+      crossFilters:
+        scope: global
+        chartsInScope:
+        - 584
+        - 585
+        - 586
+        - 588
+        - 589
+        - 590
+        - 591
+        - 592
+        - 593
+        - 594
+        - 596
+        - 598
+        - 599
+        - 918
+        - 920
+        - 972
+        - 974
+        - 975
+        - 976
+    '918':
+      id: 918
+      crossFilters:
+        scope: global
+        chartsInScope:
+        - 584
+        - 585
+        - 586
+        - 588
+        - 589
+        - 590
+        - 591
+        - 592
+        - 593
+        - 594
+        - 596
+        - 598
+        - 599
+        - 917
+        - 920
+        - 972
+        - 974
+        - 975
+        - 976
+    '920':
+      id: 920
+      crossFilters:
+        scope: global
+        chartsInScope:
+        - 584
+        - 585
+        - 586
+        - 588
+        - 589
+        - 590
+        - 591
+        - 592
+        - 593
+        - 594
+        - 596
+        - 598
+        - 599
+        - 917
+        - 918
+        - 972
+        - 974
+        - 975
+        - 976
+    '972':
+      id: 972
+      crossFilters:
+        scope: global
+        chartsInScope:
+        - 584
+        - 585
+        - 586
+        - 588
+        - 589
+        - 590
+        - 591
+        - 592
+        - 593
+        - 594
+        - 596
+        - 598
+        - 599
+        - 917
+        - 918
+        - 920
+        - 974
+        - 975
+        - 976
+    '975':
+      id: 975
+      crossFilters:
+        scope: global
+        chartsInScope:
+        - 584
+        - 585
+        - 586
+        - 588
+        - 589
+        - 590
+        - 591
+        - 592
+        - 593
+        - 594
+        - 596
+        - 598
+        - 599
+        - 917
+        - 918
+        - 920
+        - 972
+        - 974
+        - 976
+    '976':
+      id: 976
+      crossFilters:
+        scope: global
+        chartsInScope:
+        - 584
+        - 585
+        - 586
+        - 588
+        - 589
+        - 590
+        - 591
+        - 592
+        - 593
+        - 594
+        - 596
+        - 598
+        - 599
+        - 917
+        - 918
+        - 920
+        - 972
+        - 974
+        - 975
+  global_chart_configuration:
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded: []
+    chartsInScope:
+    - 584
+    - 585
+    - 586
+    - 588
+    - 589
+    - 590
+    - 591
+    - 592
+    - 593
+    - 594
+    - 596
+    - 598
+    - 599
+    - 917
+    - 918
+    - 920
+    - 972
+    - 974
+    - 975
+    - 976
+  color_scheme: presetColors
+  refresh_frequency: 0
+  expanded_slices: {}
+  label_colors: {}
+  timed_refresh_immune_slices: []
+  cross_filters_enabled: true
+  native_filter_configuration:
+  - id: NATIVE_FILTER-96O8xUE-7Swec5NBm7Q4H
+    controlValues:
+      enableEmptyFilter: false
+      defaultToFirstItem: false
+      multiSelect: true
+      searchAllOptions: false
+      inverseSelection: false
+    name: Filial
+    filterType: filter_select
+    targets:
+    - column:
+        name: Filial
+      datasetUuid: b0231417-e5a4-4c28-99d7-b94baf93d21d
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    cascadeParentIds: []
+    scope:
+      excluded: []
+      rootPath:
+      - TAB-632mNWsUoAy-eX9W9AC5m
+      - TAB-3AWn_U6PNNfEQi-XMUHc8
+      - TAB-Krt7O2jNXp61jZplhHWuT
+      - TAB-zZ85G_HQ1GCVi6eX_XoBn
+    type: NATIVE_FILTER
+    description: ''
+    chartsInScope:
+    - 584
+    - 585
+    - 586
+    - 588
+    - 589
+    - 590
+    - 591
+    - 592
+    - 593
+    - 594
+    - 596
+    - 598
+    - 599
+    - 974
+    - 975
+    - 976
+    tabsInScope:
+    - TAB-zZ85G_HQ1GCVi6eX_XoBn
+    - TAB-Krt7O2jNXp61jZplhHWuT
+    - TAB-632mNWsUoAy-eX9W9AC5m
+    - TAB-3AWn_U6PNNfEQi-XMUHc8
+  - id: NATIVE_FILTER-be7y5my11gW3d02nu2MJJ
+    adhoc_filters:
+    - expressionType: SIMPLE
+      subject: source
+      operator: IS NOT NULL
+      operatorId: IS_NOT_NULL
+      clause: WHERE
+      sqlExpression: null
+      isExtra: false
+      isNew: false
+      datasourceWarning: false
+      filterOptionName: filter_j9qz6so2b0c_tl4d31sbpwp
+    - expressionType: SIMPLE
+      subject: Filial
+      operator: IS NOT NULL
+      operatorId: IS_NOT_NULL
+      clause: WHERE
+      sqlExpression: null
+      isExtra: false
+      isNew: false
+      datasourceWarning: false
+      filterOptionName: filter_5o8h6w6cfo5_q37tvltm3f
+    time_range: No filter
+    controlValues:
+      enableEmptyFilter: false
+      defaultToFirstItem: false
+      multiSelect: true
+      searchAllOptions: false
+      inverseSelection: false
+    name: Fuente
+    filterType: filter_select
+    targets:
+    - column:
+        name: Fuente
+      datasetUuid: f1328864-fa48-4295-8b6f-cc6d0e72725a
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    cascadeParentIds:
+    - NATIVE_FILTER-96O8xUE-7Swec5NBm7Q4H
+    scope:
+      rootPath:
+      - TAB-632mNWsUoAy-eX9W9AC5m
+      - TAB-3AWn_U6PNNfEQi-XMUHc8
+      - TAB-Krt7O2jNXp61jZplhHWuT
+      - TAB-zZ85G_HQ1GCVi6eX_XoBn
+      excluded: []
+    type: NATIVE_FILTER
+    description: ''
+    chartsInScope:
+    - 584
+    - 585
+    - 586
+    - 588
+    - 589
+    - 590
+    - 591
+    - 592
+    - 593
+    - 594
+    - 596
+    - 598
+    - 599
+    - 974
+    - 975
+    - 976
+    tabsInScope:
+    - TAB-632mNWsUoAy-eX9W9AC5m
+    - TAB-3AWn_U6PNNfEQi-XMUHc8
+    - TAB-Krt7O2jNXp61jZplhHWuT
+    - TAB-zZ85G_HQ1GCVi6eX_XoBn
+  - id: NATIVE_FILTER-HNVMI8huhKnxfCKk-LGfJ
+    adhoc_filters:
+    - clause: WHERE
+      datasourceWarning: false
+      expressionType: SIMPLE
+      filterOptionName: filter_7pm6meiwo0o_xq09nt4534
+      isExtra: false
+      isNew: false
+      operator: IS NOT NULL
+      operatorId: IS_NOT_NULL
+      sqlExpression: null
+      subject: column_name
+    time_range: No filter
+    controlValues:
+      enableEmptyFilter: false
+      defaultToFirstItem: false
+      multiSelect: true
+      searchAllOptions: false
+      inverseSelection: false
+    name: Columna
+    filterType: filter_select
+    targets:
+    - column:
+        name: Columna
+      datasetUuid: b0231417-e5a4-4c28-99d7-b94baf93d21d
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    cascadeParentIds:
+    - NATIVE_FILTER-96O8xUE-7Swec5NBm7Q4H
+    - NATIVE_FILTER-be7y5my11gW3d02nu2MJJ
+    scope:
+      rootPath:
+      - TAB-632mNWsUoAy-eX9W9AC5m
+      - TAB-3AWn_U6PNNfEQi-XMUHc8
+      - TAB-Krt7O2jNXp61jZplhHWuT
+      - TAB-zZ85G_HQ1GCVi6eX_XoBn
+      excluded: []
+    type: NATIVE_FILTER
+    description: ''
+    chartsInScope:
+    - 584
+    - 585
+    - 586
+    - 588
+    - 589
+    - 590
+    - 591
+    - 592
+    - 593
+    - 594
+    - 596
+    - 598
+    - 599
+    - 974
+    - 975
+    - 976
+    tabsInScope:
+    - TAB-zZ85G_HQ1GCVi6eX_XoBn
+    - TAB-Krt7O2jNXp61jZplhHWuT
+    - TAB-632mNWsUoAy-eX9W9AC5m
+    - TAB-3AWn_U6PNNfEQi-XMUHc8
+  - id: NATIVE_FILTER-L33Yrbh-smCnyK55D74eH
+    adhoc_filters:
+    - expressionType: SIMPLE
+      subject: tipo_regla
+      operator: IN
+      operatorId: IN
+      comparator:
+      - REMEDIATION
+      clause: WHERE
+      sqlExpression: null
+      isExtra: false
+      isNew: false
+      datasourceWarning: false
+      filterOptionName: filter_up46kpkuppj_xivup31l39i
+    time_range: No filter
+    controlValues:
+      enableEmptyFilter: false
+      defaultToFirstItem: false
+      multiSelect: true
+      searchAllOptions: false
+      inverseSelection: false
+    name: Regla
+    filterType: filter_select
+    targets:
+    - column:
+        name: nombre_regla
+      datasetUuid: aebd1b8e-1953-4280-b877-73c4810ef2ca
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    cascadeParentIds:
+    - NATIVE_FILTER-96O8xUE-7Swec5NBm7Q4H
+    - NATIVE_FILTER-be7y5my11gW3d02nu2MJJ
+    - NATIVE_FILTER-HNVMI8huhKnxfCKk-LGfJ
+    scope:
+      excluded: []
+      rootPath:
+      - TAB-632mNWsUoAy-eX9W9AC5m
+      - TAB-3AWn_U6PNNfEQi-XMUHc8
+      - TAB-Krt7O2jNXp61jZplhHWuT
+      - TAB-zZ85G_HQ1GCVi6eX_XoBn
+    type: NATIVE_FILTER
+    description: ''
+    chartsInScope:
+    - 584
+    - 585
+    - 586
+    - 588
+    - 589
+    - 590
+    - 591
+    - 592
+    - 593
+    - 594
+    - 596
+    - 598
+    - 599
+    - 974
+    - 975
+    - 976
+    tabsInScope:
+    - TAB-632mNWsUoAy-eX9W9AC5m
+    - TAB-3AWn_U6PNNfEQi-XMUHc8
+    - TAB-Krt7O2jNXp61jZplhHWuT
+    - TAB-zZ85G_HQ1GCVi6eX_XoBn
+  - id: NATIVE_FILTER-XHG89P5iacuGPRxFpTUXt
+    controlValues:
+      sortAscending: false
+      enableEmptyFilter: false
+      defaultToFirstItem: false
+      multiSelect: false
+      searchAllOptions: false
+      inverseSelection: false
+    name: Fecha remediación
+    filterType: filter_select
+    targets:
+    - column:
+        name: Fecha_remediacion
+      datasetUuid: b0231417-e5a4-4c28-99d7-b94baf93d21d
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    cascadeParentIds:
+    - NATIVE_FILTER-96O8xUE-7Swec5NBm7Q4H
+    - NATIVE_FILTER-be7y5my11gW3d02nu2MJJ
+    - NATIVE_FILTER-HNVMI8huhKnxfCKk-LGfJ
+    - NATIVE_FILTER-L33Yrbh-smCnyK55D74eH
+    scope:
+      excluded: []
+      rootPath:
+      - TAB-632mNWsUoAy-eX9W9AC5m
+      - TAB-3AWn_U6PNNfEQi-XMUHc8
+      - TAB-Krt7O2jNXp61jZplhHWuT
+      - TAB-zZ85G_HQ1GCVi6eX_XoBn
+    type: NATIVE_FILTER
+    description: ''
+    chartsInScope:
+    - 584
+    - 585
+    - 586
+    - 588
+    - 589
+    - 590
+    - 591
+    - 592
+    - 593
+    - 594
+    - 596
+    - 598
+    - 599
+    - 974
+    - 975
+    - 976
+    tabsInScope:
+    - TAB-zZ85G_HQ1GCVi6eX_XoBn
+    - TAB-Krt7O2jNXp61jZplhHWuT
+    - TAB-632mNWsUoAy-eX9W9AC5m
+    - TAB-3AWn_U6PNNfEQi-XMUHc8
+  shared_label_colors:
+  - Carboquímica S.A.S.
+  - Lamitech S.A.S.
+  - No conformes
+  - Nuvant S.A.S.
+  - Primadera S.A.S.
+  - Remediados
+  map_label_colors:
+    caq_datos_clientes: '#004960'
+    lam_datos_proveedores: '#2893B3'
+    caq_datos_proveedores: '#20A7C9'
+    nvt_datos_clientes: '#5CC0DA'
+    pri_datos_clientes: '#7DCDE1'
+    lam_datos_clientes: '#A9D3E1'
+    pri_datos_proveedores: '#C6ECE1'
+    nvt_datos_proveedores: '#AAE2D2'
+    nvt_datos_proveedores_fixed: '#71CFB4'
+    nvt_datos_clientes_fixed: '#2FC096'
+    pri_datos_clientes_fixed: '#178F7A'
+    No conformes: '#6BD3B3'
+    Remediados: '#FCC550'
+    No remediados: '#408184'
+    Sin remediar: '#408184'
+  color_scheme_domain: []
+  default_filters: '{}'
+version: 1.0.0

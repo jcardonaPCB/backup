@@ -1,0 +1,112 @@
+slice_name: "Detalle de remediaci\xF3n"
+description: null
+certified_by: null
+certification_details: null
+viz_type: echarts_timeseries_bar
+params:
+  datasource: 215__table
+  viz_type: echarts_timeseries_bar
+  slice_id: 591
+  x_axis: Fecha_remediacion
+  time_grain_sqla: P1D
+  metrics:
+  - expressionType: SIMPLE
+    column:
+      advanced_data_type: null
+      changed_on: '2026-02-27T19:48:18.994348'
+      column_name: cambios_exitosos
+      created_on: '2026-02-27T19:48:18.885180'
+      description: null
+      expression: ''
+      extra: null
+      filterable: true
+      groupby: true
+      id: 9500
+      is_active: true
+      is_dttm: false
+      python_date_format: null
+      type: LONGINTEGER
+      type_generic: 0
+      uuid: c2e98ae7-1e09-439c-b939-b4d3ea1b575c
+      verbose_name: null
+    aggregate: SUM
+    sqlExpression: null
+    datasourceWarning: false
+    hasCustomLabel: false
+    label: SUM(cambios_exitosos)
+    optionName: metric_0iev8g2xdrdb_pzao9okzrpm
+  - expressionType: SIMPLE
+    column:
+      advanced_data_type: null
+      changed_on: '2026-02-27T19:48:18.994354'
+      column_name: cambios_fallidos
+      created_on: '2026-02-27T19:48:18.885199'
+      description: null
+      expression: ''
+      extra: null
+      filterable: true
+      groupby: true
+      id: 9501
+      is_active: true
+      is_dttm: false
+      python_date_format: null
+      type: LONGINTEGER
+      type_generic: 0
+      uuid: b39b9df9-5049-4460-8f3a-48fe57b3ae0e
+      verbose_name: null
+    aggregate: SUM
+    sqlExpression: null
+    datasourceWarning: false
+    hasCustomLabel: false
+    label: SUM(cambios_fallidos)
+    optionName: metric_rjn96ivpcvg_poua431h1gq
+  groupby: []
+  adhoc_filters:
+  - clause: WHERE
+    comparator: No filter
+    expressionType: SIMPLE
+    operator: TEMPORAL_RANGE
+    subject: Fecha_remediacion
+  limit: 10
+  row_limit: 10000
+  truncate_metric: true
+  show_empty_columns: false
+  comparison_type: values
+  annotation_layers: []
+  forecastPeriods: 10
+  forecastInterval: 0.8
+  orientation: vertical
+  x_axis_title_margin: 15
+  y_axis_title_margin: 30
+  y_axis_title_position: Left
+  sort_series_type: sum
+  color_scheme: presetColors
+  time_shift_color: true
+  show_value: true
+  only_total: true
+  minorTicks: true
+  zoomable: false
+  show_legend: true
+  legendType: scroll
+  legendOrientation: bottom
+  x_axis_time_format: '%d/%m/%Y'
+  y_axis_format: ',d'
+  y_axis_bounds:
+  - null
+  - null
+  truncateXAxis: true
+  rich_tooltip: true
+  showTooltipTotal: false
+  showTooltipPercentage: false
+  tooltipSortByMetric: true
+  tooltipTimeFormat: '%d/%m/%Y'
+  extra_form_data: {}
+  dashboards:
+  - 49
+query_context: '{"datasource":{"id":215,"type":"table"},"force":false,"queries":[{"filters":[{"col":"Fecha_remediacion","op":"TEMPORAL_RANGE","val":"No
+  filter"}],"extras":{"time_grain_sqla":"P1D","having":"","where":""},"applied_time_extras":{},"columns":[{"timeGrain":"P1D","columnType":"BASE_AXIS","sqlExpression":"Fecha_remediacion","label":"Fecha_remediacion","expressionType":"SQL"}],"metrics":[{"expressionType":"SIMPLE","column":{"advanced_data_type":null,"changed_on":"2026-02-27T19:48:18.994348","column_name":"cambios_exitosos","created_on":"2026-02-27T19:48:18.885180","description":null,"expression":"","extra":null,"filterable":true,"groupby":true,"id":9500,"is_active":true,"is_dttm":false,"python_date_format":null,"type":"LONGINTEGER","type_generic":0,"uuid":"c2e98ae7-1e09-439c-b939-b4d3ea1b575c","verbose_name":null},"aggregate":"SUM","sqlExpression":null,"datasourceWarning":false,"hasCustomLabel":false,"label":"SUM(cambios_exitosos)","optionName":"metric_0iev8g2xdrdb_pzao9okzrpm"},{"expressionType":"SIMPLE","column":{"advanced_data_type":null,"changed_on":"2026-02-27T19:48:18.994354","column_name":"cambios_fallidos","created_on":"2026-02-27T19:48:18.885199","description":null,"expression":"","extra":null,"filterable":true,"groupby":true,"id":9501,"is_active":true,"is_dttm":false,"python_date_format":null,"type":"LONGINTEGER","type_generic":0,"uuid":"b39b9df9-5049-4460-8f3a-48fe57b3ae0e","verbose_name":null},"aggregate":"SUM","sqlExpression":null,"datasourceWarning":false,"hasCustomLabel":false,"label":"SUM(cambios_fallidos)","optionName":"metric_rjn96ivpcvg_poua431h1gq"}],"orderby":[[{"expressionType":"SIMPLE","column":{"advanced_data_type":null,"changed_on":"2026-02-27T19:48:18.994348","column_name":"cambios_exitosos","created_on":"2026-02-27T19:48:18.885180","description":null,"expression":"","extra":null,"filterable":true,"groupby":true,"id":9500,"is_active":true,"is_dttm":false,"python_date_format":null,"type":"LONGINTEGER","type_generic":0,"uuid":"c2e98ae7-1e09-439c-b939-b4d3ea1b575c","verbose_name":null},"aggregate":"SUM","sqlExpression":null,"datasourceWarning":false,"hasCustomLabel":false,"label":"SUM(cambios_exitosos)","optionName":"metric_0iev8g2xdrdb_pzao9okzrpm"},false]],"annotation_layers":[],"row_limit":10000,"series_columns":[],"series_limit":10,"order_desc":true,"url_params":{},"custom_params":{},"custom_form_data":{},"time_offsets":[],"post_processing":[{"operation":"pivot","options":{"index":["Fecha_remediacion"],"columns":[],"aggregates":{"SUM(cambios_exitosos)":{"operator":"mean"},"SUM(cambios_fallidos)":{"operator":"mean"}},"drop_missing_columns":true}},{"operation":"flatten"}]}],"form_data":{"datasource":"215__table","viz_type":"echarts_timeseries_bar","slice_id":591,"x_axis":"Fecha_remediacion","time_grain_sqla":"P1D","metrics":[{"expressionType":"SIMPLE","column":{"advanced_data_type":null,"changed_on":"2026-02-27T19:48:18.994348","column_name":"cambios_exitosos","created_on":"2026-02-27T19:48:18.885180","description":null,"expression":"","extra":null,"filterable":true,"groupby":true,"id":9500,"is_active":true,"is_dttm":false,"python_date_format":null,"type":"LONGINTEGER","type_generic":0,"uuid":"c2e98ae7-1e09-439c-b939-b4d3ea1b575c","verbose_name":null},"aggregate":"SUM","sqlExpression":null,"datasourceWarning":false,"hasCustomLabel":false,"label":"SUM(cambios_exitosos)","optionName":"metric_0iev8g2xdrdb_pzao9okzrpm"},{"expressionType":"SIMPLE","column":{"advanced_data_type":null,"changed_on":"2026-02-27T19:48:18.994354","column_name":"cambios_fallidos","created_on":"2026-02-27T19:48:18.885199","description":null,"expression":"","extra":null,"filterable":true,"groupby":true,"id":9501,"is_active":true,"is_dttm":false,"python_date_format":null,"type":"LONGINTEGER","type_generic":0,"uuid":"b39b9df9-5049-4460-8f3a-48fe57b3ae0e","verbose_name":null},"aggregate":"SUM","sqlExpression":null,"datasourceWarning":false,"hasCustomLabel":false,"label":"SUM(cambios_fallidos)","optionName":"metric_rjn96ivpcvg_poua431h1gq"}],"groupby":[],"adhoc_filters":[{"clause":"WHERE","comparator":"No
+  filter","expressionType":"SIMPLE","operator":"TEMPORAL_RANGE","subject":"Fecha_remediacion"}],"limit":10,"row_limit":10000,"truncate_metric":true,"show_empty_columns":false,"comparison_type":"values","annotation_layers":[],"forecastPeriods":10,"forecastInterval":0.8,"orientation":"vertical","x_axis_title_margin":15,"y_axis_title_margin":30,"y_axis_title_position":"Left","sort_series_type":"sum","color_scheme":"presetColors","time_shift_color":true,"show_value":true,"only_total":true,"minorTicks":true,"zoomable":false,"show_legend":true,"legendType":"scroll","legendOrientation":"bottom","x_axis_time_format":"%d/%m/%Y","y_axis_format":",d","y_axis_bounds":[null,null],"truncateXAxis":true,"rich_tooltip":true,"showTooltipTotal":false,"showTooltipPercentage":false,"tooltipSortByMetric":true,"tooltipTimeFormat":"%d/%m/%Y","extra_form_data":{},"dashboards":[49],"force":false,"result_format":"json","result_type":"full"},"result_format":"json","result_type":"full"}'
+cache_timeout: null
+uuid: 46a1eb32-7bb5-406f-9d28-2beadf115413
+version: 1.0.0
+dataset_uuid: b0231417-e5a4-4c28-99d7-b94baf93d21d

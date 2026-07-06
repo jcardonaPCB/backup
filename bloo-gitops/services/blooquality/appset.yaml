@@ -1,0 +1,51 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: blooquality
+spec:
+  generators:
+    - list:
+        elements:
+          - env: dev
+            project: bloodev
+            cluster: in-cluster
+            revision: develop
+            namespace: bloo
+          - env: sandbox
+            project: bloodev
+            cluster: in-cluster
+            revision: sandbox
+            namespace: bloo-sandbox
+          - env: prod
+            project: bloo
+            cluster: blooprod
+            revision: master
+            namespace: bloo
+
+  template:
+    metadata:
+      name: blooquality-{{env}}
+    spec:
+      project: '{{project}}'
+      destination:
+        name: '{{cluster}}'
+        namespace: '{{namespace}}'
+
+      sources:
+        - repoURL: https://github.com/PCB-CODE/blooquality
+          targetRevision: '{{revision}}'
+          path: chart
+          helm:
+            releaseName: blooquality
+            valueFiles:
+              - values.yaml
+              - $values/services/blooquality/values-{{env}}.yaml
+
+        - repoURL: https://github.com/PCB-CODE/bloo-gitops
+          targetRevision: master
+          ref: values
+
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true

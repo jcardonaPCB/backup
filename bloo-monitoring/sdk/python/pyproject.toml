@@ -1,0 +1,19 @@
+[project]
+name = "bloo-telemetry"
+version = "0.1.0"
+description = "Shared OpenTelemetry helper for Blooquality Spark jobs"
+requires-python = ">=3.11"
+dependencies = [
+    "opentelemetry-sdk>=1.25.0",
+    "opentelemetry-exporter-otlp-proto-grpc>=1.25.0",
+    "opentelemetry-instrumentation-requests>=0.46b0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

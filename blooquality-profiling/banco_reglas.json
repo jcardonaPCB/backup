@@ -1,0 +1,2254 @@
+{
+  "rules": [
+    {
+      "id": "1",
+      "name": "Formato de campo registro régimen fiscal",
+      "description": "Valida que fiscal_numero_de_registro sea igual a numero_de_identificacion sin guiones ni caracteres especiales",
+      "expression": "REPLACE(_FIELD_,'-','')= REPLACE(numero_de_identificacion,'-','')",
+      "dimension": "CONSISTENCY",
+      "type": "DIAGNOSIS",
+      "status": "INACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": "2",
+      "name": "Remediación tipografía DIAN clientes y proveedores",
+      "description": "Transforma la dirección a tipografía DIAN",
+      "expression": "remediar_direccion(_FIELD_)",
+      "dimension": "VALIDITY",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": "3",
+      "name": "Comprobación de crédito",
+      "description": "Valida que el campo sea igual a Y",
+      "expression": "_FIELD_ IS NULL OR _FIELD_ = '' OR UPPER(_FIELD_) = 'N'",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "INACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": "4",
+      "name": "Remediación comprobación de crédito",
+      "description": "Si es vacío, nulo o diferente de N o Y escribe N/A",
+      "expression": "CASE WHEN _FIELD_ IS NULL OR TRIM(CAST(_FIELD_ AS STRING)) = '' THEN 'N/A' WHEN TRIM(_FIELD_) <> 'Y' THEN 'Y' ELSE CAST(_FIELD_ AS STRING) END",
+      "dimension": "VALIDITY",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": "5",
+      "name": "Validar correo",
+      "description": "Valida que el campo tenga formato de correo electrónico válido",
+      "expression": "lower(trim(_FIELD_)) RLIKE '^[a-z0-9]+([a-z0-9._%+\\\\-]*[a-z0-9]+)?@[a-z0-9]([a-z0-9]*(-[a-z0-9]+)*)\\\\.([a-z]{2,})(\\\\.[a-z]{2,})*$'",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": "6",
+      "name": "Remediación formato de campo correo electrónico clientes y proveedores",
+      "description": "Elimina espacios y caracteres especiales, transforma a minúscula intentando dejar user@dominio.com o xx.user@dominio.xxx.xx",
+      "expression": "CASE WHEN lower(trim(_FIELD_)) RLIKE '^[a-z0-9]+([a-z0-9._%+\\\\-]*[a-z0-9]+)?@[a-z0-9]([a-z0-9]*(-[a-z0-9]+)*)\\\\.([a-z]{2,})(\\\\.[a-z]{2,})*$' THEN lower(trim(_FIELD_)) ELSE lower(trim(_FIELD_)) END",
+      "dimension": "VALIDITY",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": "7",
+      "name": "Formato numérico",
+      "description": "Valida que el campo contenga solo caracteres numéricos",
+      "expression": "_FIELD_ IS NOT NULL AND TRIM(CAST(_FIELD_ AS STRING)) != '' AND CAST(_FIELD_ AS STRING) NOT RLIKE '^[0-9]+$'",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "INACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": "8",
+      "name": "Remediación formato numérico clientes",
+      "description": "Elimina los caracteres no numéricos del campo",
+      "expression": "CASE WHEN _FIELD_ IS NOT NULL AND TRIM(CAST(_FIELD_ AS STRING)) != '' AND CAST(_FIELD_ AS STRING) NOT RLIKE '^[0-9]+$' THEN regexp_replace(CAST(_FIELD_ AS STRING), '[^0-9]', '') ELSE CAST(_FIELD_ AS STRING) END",
+      "dimension": "VALIDITY",
+      "type": "REMEDIATION",
+      "status": "INACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": "9",
+      "name": "Completitud de campo",
+      "description": "El campo no debe estar nulo o vacío",
+      "expression": "_FIELD_ IS NULL OR TRIM(CAST(_FIELD_ AS STRING)) = ''",
+      "dimension": "COMPLETENESS",
+      "type": "DIAGNOSIS",
+      "status": "INACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": "11",
+      "name": "Tipografía nombre",
+      "description": "Validez de formato - mayúsculas y sin caracteres especiales",
+      "expression": "_FIELD_ IS NOT NULL AND TRIM(_FIELD_) != '' AND (_FIELD_ != UPPER(_FIELD_) OR _FIELD_ NOT RLIKE '^^[A-Z0-9ÁÉÍÓÚÑ ./''&-]+$')",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": "12",
+      "name": "Remediación tipografía nombre clientes y proveedores",
+      "description": "Convierte el campo a mayúsculas",
+      "expression": "UPPER(CAST(_FIELD_ AS STRING))",
+      "dimension": "VALIDITY",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": "13",
+      "name": "Formato de campo registro fiscal",
+      "description": "Cuando el asociado de negocio sea del exterior no valide dígito de verificación, si el asociado de negocio es nacional validar dígito de verificación",
+      "expression": "_FIELD_ IS NOT NULL AND TRIM(CAST(_FIELD_ AS STRING)) != '' AND country = 'CO' AND (_FIELD_ NOT RLIKE '^[0-9]+-[0-9]$')",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "INACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": "14",
+      "name": "Remediar nulos y vacíos clientes y proveedores",
+      "description": "Remediación de campos nulos o vacíos",
+      "expression": "CASE WHEN _FIELD_ IS NULL OR TRIM(CAST(_FIELD_ AS STRING)) = '' THEN 'N/A' ELSE CAST(_FIELD_ AS STRING) END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "INACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": "15",
+      "name": "Formato de campo Tax ID proveedores",
+      "description": "Cuando el asociado de negocio sea del exterior no valide dígito de verificación, si el asociado de negocio es nacional validar dígito de verificación",
+      "expression": "cabecera_territory_short_name='Colombia' AND REPLACE(cabecera_rep_registration_number,'-','')=REPLACE(_FIELD_,'-','') AND REPLACE(_FIELD_,'-','') RLIKE '^[0-9]+$'",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": "16",
+      "name": "Remediación formato de campo registro régimen fiscal",
+      "description": "Remediación del número de registro a nivel de régimen para que sea el mismo que el número de identificación de contribuyente sin guión",
+      "expression": "regexp_replace(CAST(_FIELD_ AS STRING), '[-\\\\\\\\\\\\\\\\./ ]', '')",
+      "dimension": "VALIDITY",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": "17",
+      "name": "Validación de finalidades del sitio",
+      "description": "Debe tener siempre BILL-TO o STATEMENT",
+      "expression": "_FIELD_ IS NULL OR _FIELD_ != 'BILL_TO'",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "INACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": "18",
+      "name": "Remediación formato de campo registro fiscal",
+      "description": "Remediación si el asociado de negocio es nacional agregar dígito de verificación",
+      "expression": "CASE WHEN Tipo_Documento = '42' THEN regexp_replace(_FIELD_, '[^A-Za-z0-9]', '') WHEN Tipo_Documento = '31' THEN CASE WHEN _FIELD_ RLIKE '^[0-9]+-[0-9]$' THEN _FIELD_ ELSE NULL END WHEN Tipo_Documento = '13' THEN regexp_replace(_FIELD_, '[^0-9]', '') ELSE _FIELD_ END",
+      "dimension": "VALIDITY",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": "19",
+      "name": "Validación responsabilidad contacto",
+      "description": "El dato debe estar dentro de esta lista de valores: SHIP_TO, STMTS, BILL_TO, LATE_CHARGE, CORR",
+      "expression": "_FIELD_ IS NOT NULL AND TRIM(_FIELD_) != '' AND _FIELD_ NOT IN ('SHIP_TO', 'STMTS', 'BILL_TO', 'LATE_CHARGE', 'CORR')",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "INACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": "20",
+      "name": "Validación tipografía DIAN proveedores",
+      "description": "Valida la estructura de las direcciones de proveedores colombianos de acuerdo al formato DIAN",
+      "expression": "direcciones_country = 'Colombia' AND NOT es_direccion_valida(_FIELD_)",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": "21",
+      "name": "Formato nombre de tipo contacto",
+      "description": "Los nombres de contacto deben estar dentro de estos valores: Correo, Estado, Contacto",
+      "expression": "_FIELD_ IS NOT NULL AND TRIM(_FIELD_) != '' AND _FIELD_ NOT IN ('Correo', 'Estado', 'Contacto')",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "INACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": "22",
+      "name": "Unicidad de campo",
+      "description": "Validación de unicidad de campo",
+      "expression": "check_composite_key_duplicates",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "INACTIVE",
+      "application_type": "PythonFunRule"
+    },
+    {
+      "id": "23",
+      "name": "Formato apellido de tipo contacto",
+      "description": "Los nombres de contacto deben estar dentro de estos valores: Facturación (debe estar solo con nombre correo ej: Correo Facturación), Cuenta (debe estar solo con nombre Estado ej: Estado Cuenta), Compras (debe estar solo con nombre Correo ej: Correo Compras), Comercial (debe estar solo con nombre Contacto ej: Contacto Comercial)",
+      "expression": "_FIELD_ IS NOT NULL AND TRIM(_FIELD_) != '' AND _FIELD_  NOT IN ('Facturación', 'Cuenta', 'Compras', 'Comercial')",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "INACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": "24",
+      "name": "Formato de teléfono proveedores",
+      "description": "El dato debe tener la estructura de teléfono correcta según el país",
+      "expression": "cabecera_territory_short_name = 'Colombia' AND regexp_replace(CAST(_FIELD_ AS STRING), '[^0-9]', '') RLIKE '^57([1-9][0-9]{9}|3[0-9]{9})|^[1-9][0-9]{6,14}$'",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": "25",
+      "name": "Formato de teléfono clientes",
+      "description": "El dato debe tener la estructura de teléfono correcta según el país",
+      "expression": "country='CO' AND regexp_replace(_FIELD_,'[^0-9]','','g') RLIKE '^(57)?(3[0-9]{9}|(60)?[1-8][0-9]{7})|^[1-9][0-9]{6,14}$'",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "INACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": "26",
+      "name": "Validacion tipografía DIAN clientes",
+      "description": "Valida direcciones colombianas para clientes",
+      "expression": "country = 'CO' AND NOT es_direccion_valida(_FIELD_)",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": "27",
+      "name": "El campo debe ser único en la fuente",
+      "description": "Validación de unicidad de campo",
+      "expression": "check_field_duplicates",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "PythonFunRule"
+    },
+    {
+      "id": "28",
+      "name": "Formato de campo cabecera rep registration number proveedores",
+      "description": "Valida que el campo sea igual a CABECERA_SUPPLIER_TAX_PAYER_ID  sin digito de verificación.",
+      "expression": "cabecera_territory_short_name = 'Colombia' AND REPLACE(_FIELD_, '-', '') = REPLACE(cabecera_supplier_tax_payer_id, '-', '') AND REPLACE(_FIELD_, '-', '') RLIKE '^[0-9]+$'",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": "29",
+      "name": "Remediación SIN guión DV proveedores",
+      "description": "Valida el campo y elimina guion",
+      "expression": "CASE WHEN cabecera_territory_short_name = 'Colombia' AND REPLACE(_FIELD_, '-', '') = REPLACE(cabecera_supplier_tax_payer_id, '-', '') AND REPLACE(_FIELD_, '-', '') RLIKE '^[0-9]+$' THEN REPLACE(_FIELD_, '-', '') ELSE _FIELD_ END",
+      "dimension": "VALIDITY",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": "30",
+      "name": "Remediación CON guión DV proveedores",
+      "description": "",
+      "expression": "CASE WHEN cabecera_territory_short_name='Colombia' AND REPLACE(cabecera_rep_registration_number,'-','')=REPLACE(_FIELD_,'-','') AND REPLACE(_FIELD_,'-','') RLIKE '^[0-9]+$' THEN REGEXP_REPLACE(REGEXP_REPLACE(_FIELD_,'-',''),'(.+)(.)','$1-$2') END",
+      "dimension": "VALIDITY",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": "31",
+      "name": "Remediación tipografia Finalidad clientes",
+      "description": "Remedia todos los valores a Mayuscula",
+      "expression": "CASE WHEN _FIELD_ IS NULL OR _FIELD_ != 'BILL_TO' THEN 'BILL_TO' ELSE _FIELD_ END",
+      "dimension": "VALIDITY",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": "32",
+      "name": "Remediación Party_Site clientes",
+      "description": "Remediación de nulos y vacios a 'Colombia'",
+      "expression": "CASE WHEN _FIELD_ IS NULL OR UPPER(_FIELD_) != 'COLOMBIA' THEN 'Colombia' ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": "33",
+      "name": "Remediación completitud Cuenta Check clientes",
+      "description": "Remplazo de valores nulos, vacios o 'N' por 'Y'",
+      "expression": "CASE WHEN _FIELD_ IS NULL OR _FIELD_ = '' OR UPPER(_FIELD_) = 'N' THEN 'Y' ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": "34",
+      "name": "Remediación Moneda clientes",
+      "description": "Remediación de moneda a COP si país CO, EUR si país ES y DE y USD para el resto",
+      "expression": "CASE WHEN country = 'CO' THEN 'COP' WHEN country IN ('ES','DE') THEN 'EUR' ELSE 'USD' END",
+      "dimension": "VALIDITY",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": "35",
+      "name": "Remediación fiscal numero clientes",
+      "description": "Compara Fiscal_numero con numero_identificación y si son iguales deja numero_identificación",
+      "expression": "CASE WHEN REPLACE(_FIELD_,'-','')= REPLACE(numero_de_identificacion,'-','') THEN REPLACE(numero_de_identificacion,'-','') ELSE REPLACE(numero_de_identificacion,'-','') END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": "36",
+      "name": "Remediación fiscal pais clientes",
+      "description": "Validación del pais",
+      "expression": "CASE WHEN _FIELD_ IS NULL OR TRIM(CAST(_FIELD_ AS STRING)) = '' OR _FIELD_ != country THEN country ELSE _FIELD_ END",
+      "dimension": "VALIDITY",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": "37",
+      "name": "Remediación telefono Nacional  CO proveedores",
+      "description": "Remediación de numero nacional",
+      "expression": "IF(regexp_replace(_FIELD_,'[^0-9]','') RLIKE IF(cabecera_territory_short_name='Colombia','^57([1-9][0-9]{9}|3[0-9]{9})$','^[1-9][0-9]{6,14}$'),regexp_replace(_FIELD_,'[^0-9]',''),NULL)",
+      "dimension": "VALIDITY",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": "38",
+      "name": "Remediación telefono Internacional",
+      "description": "",
+      "expression": "CASE WHEN cabecera_territory_short_name='Colombia' THEN CASE WHEN regexp_replace(_FIELD_,'[^0-9]','') RLIKE '^[1-9][0-9]{6,14}$' THEN regexp_replace(_FIELD_,'[^0-9]','') END ELSE _FIELD_ END",
+      "dimension": "VALIDITY",
+      "type": "REMEDIATION",
+      "status": "INACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": "39",
+      "name": "Remediación formato de telefono clientes",
+      "description": "Debe numerico con restriccion de caractereres especiales . Si el proveedore es nacional(Campo Country = CO) Validar que empiece por 57 y despues, si es fijo, validar 3 digitos de código area y  7 digitos del número de telefono, y sí es celular, validar 10 dígitos despues del 57.\nPara otros paises (Campo Country = CO), validar que empiece por el código de país.",
+      "expression": "CASE WHEN country = 'CO' AND regexp_replace(_FIELD_,'[^0-9]','','g') RLIKE '^573[0-9]{9}$' THEN regexp_replace(_FIELD_,'[^0-9]','','g') WHEN country = 'CO' AND regexp_replace(_FIELD_,'[^0-9]','','g') RLIKE '^3[0-9]{9}$' THEN CONCAT('57', regexp_replace(_FIELD_,'[^0-9]','','g')) WHEN country = 'CO' AND regexp_replace(_FIELD_,'[^0-9]','','g') RLIKE '^5760[1-8][0-9]{7}$' THEN regexp_replace(_FIELD_,'[^0-9]','','g') WHEN country = 'CO' AND regexp_replace(_FIELD_,'[^0-9]','','g') RLIKE '^57[1-8][0-9]{7}$' THEN regexp_replace(_FIELD_,'[^0-9]','','g') WHEN country = 'CO' AND regexp_replace(_FIELD_,'[^0-9]','','g') RLIKE '^60[1-8][0-9]{7}$' THEN CONCAT('57', regexp_replace(_FIELD_,'[^0-9]','','g')) WHEN country = 'CO' AND regexp_replace(_FIELD_,'[^0-9]','','g') RLIKE '^[1-8][0-9]{7}$' THEN CONCAT('57', regexp_replace(_FIELD_,'[^0-9]','','g')) WHEN country != 'CO' AND regexp_replace(_FIELD_,'[^0-9]','','g') RLIKE '^[1-9][0-9]{6,14}$' THEN regexp_replace(_FIELD_,'[^0-9]','','g') ELSE NULL END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": "40",
+      "name": "Remediación completitud de campo numero de registro proveedores",
+      "description": "\"Solicitar información al proveedor y completar.\nCampo: cabecera_rep_registration_number, Validar campo: CABECERA_SUPPLIER_TAX_PAYER_ID y completar\"",
+      "expression": "CASE WHEN _FIELD_ IS NULL OR TRIM(CAST(_FIELD_ AS STRING)) = '' THEN REPLACE(cabecera_supplier_tax_payer_id, '-', '') ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "INACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Año válido desde 1900",
+      "description": "",
+      "expression": "_FIELD_ >= 1900",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Número incompleto reemplazado por 0",
+      "description": "",
+      "expression": "CASE WHEN LENGTH(REGEXP_REPLACE(_FIELD_, '[^0-9]', '')) < 7 THEN '0' ELSE _FIELD_ END AS celular",
+      "dimension": "VALIDITY",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Campo con solo letras y números",
+      "description": "",
+      "expression": "NOT (_FIELD_ REGEXP '[^a-zA-Z0-9]')",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Campo con valores 0 o 1",
+      "description": "",
+      "expression": "_FIELD_ REGEXP '^[01]$'",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Campo con valores verdadero o falso",
+      "description": "",
+      "expression": "_FIELD_ REGEXP '^(true|false)$'",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Campo sin valores por defecto",
+      "description": "",
+      "expression": "_FIELD_ NOT IN ('0', 'NA', 'N/A', 'NINGUNO')",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Campo debe contener solo números",
+      "description": "",
+      "expression": "(_FIELD_ IS NULL OR REGEXP_REPLACE(_FIELD_, '[^0-9]', '') = '' OR REGEXP_REPLACE(_FIELD_, '[^0-9]', '') = '0')",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "País obligatorio para documento extranjero",
+      "description": "",
+      "expression": "(tipo_documento = 'EXTRANJERO' AND _FIELD_ IS NULL)",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Campo no puede estar vacío",
+      "description": "",
+      "expression": "(_FIELD_ IS NULL OR _FIELD_ = '')",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Campo obligatorio",
+      "description": "",
+      "expression": "_FIELD_ IS NULL",
+      "dimension": "COMPLETENESS",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Campo sin caracteres especiales",
+      "description": "",
+      "expression": "_FIELD_ REGEXP '[^a-zA-Z0-9\\\\s]'",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Campo no todo en minúsculas",
+      "description": "",
+      "expression": "_FIELD_ = LOWER(_FIELD_)",
+      "dimension": "VALIDITY",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Campo sin puntos, comas ni asteriscos",
+      "description": "",
+      "expression": "_FIELD_ LIKE '%.%' OR _FIELD_ LIKE '%,%' OR _FIELD_ LIKE '%*%'",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Celular debe iniciar con 3",
+      "description": "",
+      "expression": "NOT (_FIELD_ REGEXP '^3[0-9]{9}$')",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Código DANE solo números",
+      "description": "",
+      "expression": "NOT (_FIELD_ REGEXP '^[0-9]+$')",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Código de cliente único",
+      "description": "",
+      "expression": "ROW_NUMBER() OVER (PARTITION BY _FIELD_ ORDER BY _FIELD_) > 1",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Código de municipio válido",
+      "description": "",
+      "expression": "NOT (_FIELD_ REGEXP '^3[0-9]{5}$')",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Código de producto válido",
+      "description": "",
+      "expression": "NOT (_FIELD_ REGEXP '^[A-Z0-9]{3,10}$')",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Código ISO de idioma válido",
+      "description": "",
+      "expression": "NOT (_FIELD_ REGEXP '^[a-z]{2}$')",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Código postal colombiano válido",
+      "description": "",
+      "expression": "NOT (_FIELD_ REGEXP '^[0-9]{6}$')",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Correo no personal",
+      "description": "",
+      "expression": "_FIELD_ LIKE '%@gmail.com' OR _FIELD_ LIKE '%@hotmail.com' OR _FIELD_ LIKE '%@yahoo.com'",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Dirección con número y calle",
+      "description": "",
+      "expression": "NOT (_FIELD_ REGEXP '\\\\d+\\\\s+\\\\w+')",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Dirección con Texto y Números",
+      "description": "",
+      "expression": "NOT (_FIELD_ REGEXP 'a-zA-Z' AND _FIELD_ REGEXP '[0-9]')",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Dirección no genérica",
+      "description": "",
+      "expression": "LOWER(_FIELD_) LIKE '%sin dirección'",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Documento completo Nit y Tipo",
+      "description": "",
+      "expression": "(_FIELD_ IS NULL OR _FIELD_ = '' OR TIPODOC IS NULL OR TIPODOC = '')",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Documento Numérico sin Letras",
+      "description": "",
+      "expression": "_FIELD_ REGEXP '[a-zA-Z]'",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Dominio corporativo obligatorio",
+      "description": "",
+      "expression": "_FIELD_ NOT LIKE '%@empresa.com'",
+      "dimension": "COMPLETENESS",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Edad debe ser positiva",
+      "description": "",
+      "expression": "_FIELD_ > 0",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Edad en rango 0–120",
+      "description": "",
+      "expression": "_FIELD_ NOT BETWEEN 0 AND 120",
+      "dimension": "REASONABILITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Edad Máxima Aceptable",
+      "description": "",
+      "expression": "DATEDIFF(CURRENT_DATE, TO_DATE(_FIELD_, 'd/M/yyyy')) / 365 >= 120",
+      "dimension": "VALIDITY",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Edad no debe superar 120",
+      "description": "",
+      "expression": "_FIELD_ > 120",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Elimina número de celular inconforme",
+      "description": "",
+      "expression": "CASE WHEN _FIELD_ IS NULL OR _FIELD_ = '' OR REGEXP_REPLACE(_FIELD_, '[^0-9]', '') ~ '^0+$' OR LENGTH(REGEXP_REPLACE(_FIELD_, '[^0-9]', '')) < 10 OR REGEXP_REPLACE(_FIELD_, '[^0-9]', '') !~ '^3[2-9][0-9]{8}$' OR REGEXP_REPLACE(_FIELD_, '[^0-9]', '') ~ '^(\\d)\\1{9}$' OR REGEXP_REPLACE(_FIELD_, '[^0-9]', '') IN ('1234567890','9876543210') THEN '0' ELSE _FIELD_ END AS _FIELD_",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Espacios entre palabras",
+      "description": "",
+      "expression": "NOT (_FIELD_ REGEXP '\\\\s')",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Exclusión de Caracteres Especiales excepto Ñ",
+      "description": "",
+      "expression": "_FIELD_ REGEXP '[^a-zA-ZñÑ\\\\s]'",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Exclusión de Caracteres No Numéricos",
+      "description": "",
+      "expression": "CAST(_FIELD_ AS BIGINT) IS NULL",
+      "dimension": "COMPLETENESS",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Exclusión de Números",
+      "description": "",
+      "expression": "_FIELD_ REGEXP '[0-9]'",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Exclusión de Una Sola Letra",
+      "description": "",
+      "expression": "_FIELD_ REGEXP '^[a-zA-Z]$'",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Exclusión de Valores 0 y 1",
+      "description": "",
+      "expression": "_FIELD_ IN (0, 1)",
+      "dimension": "VALIDITY",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Fecha acorde a Edad Adulta si tiene CC",
+      "description": "",
+      "expression": "(TIPDOC IN (1, 2)) AND (DATEDIFF(CURRENT_DATE, TO_DATE(_FIELD_, 'd/M/yyyy')) / 365 < 18)",
+      "dimension": "VALIDITY",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Fecha de nacimiento no debe ser menor a 01/01/1900",
+      "description": "",
+      "expression": "CAST(_FIELD_ AS INT) < 1900001",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Fecha mínima válida",
+      "description": "",
+      "expression": "_FIELD_ < DATE '1900-01-01'",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Fecha No Futura",
+      "description": "",
+      "expression": "TO_DATE(_FIELD_, 'd/M/yyyy') > CURRENT_DATE",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Fecha No Mayor a Fecha de Ingreso",
+      "description": "",
+      "expression": "TO_DATE(_FIELD_, 'd/M/yyyy') > TO_DATE(FEC_INGBCO, 'd/M/yyyy')",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Fecha posterior 1900",
+      "description": "",
+      "expression": "TO_DATE(_FIELD_, 'd/M/yyyy') < DATE '1900-01-01'",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Formato de cédula válido",
+      "description": "",
+      "expression": "NOT (_FIELD_ REGEXP '^[0-9]{6,10}$')",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Formato de Correo Electrónico",
+      "description": "",
+      "expression": "NOT (_FIELD_ REGEXP '^[\\\\w\\\\.-]+@[\\\\w\\\\.-]+\\\\.\\\\w+$')",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Formato de Fecha ISO 8601",
+      "description": "",
+      "expression": "_FIELD_ IS NOT NULL AND NOT (_FIELD_ REGEXP '^[0-9]{1,2}[/-][0-9]{1,2}[/-][0-9]{4}$')",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Formato de fecha YYYY-MM-DD",
+      "description": "",
+      "expression": "NOT (_FIELD_ REGEXP '^[0-9]{4}-[0-9]{2}-[0-9]{2}$')",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Formato monetario con decimales",
+      "description": "",
+      "expression": "NOT (_FIELD_ REGEXP '^[0-9]+(\\\\.[0-9]{1,2})?$')",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Género Válido",
+      "description": "",
+      "expression": "_FIELD_ NOT IN (1, 2, 0)",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Longitud menor a 100",
+      "description": "",
+      "expression": "LENGTH(_FIELD_) > 100",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Longitud mínima de FIELD",
+      "description": "",
+      "expression": "LENGTH(_FIELD_) < 3",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Marcar espacios en blanco",
+      "description": "",
+      "expression": "REGEXP_REPLACE(_FIELD_, '\\s+', '$') AS camp",
+      "dimension": "VALIDITY",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Moneda válida ISO 4217",
+      "description": "",
+      "expression": "NOT (_FIELD_ REGEXP '^[A-Z]{3}$')",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "No espacios en blanco",
+      "description": "",
+      "expression": "_FIELD_ REGEXP '\\\\s{2,}'",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "No Letras Repetidas",
+      "description": "",
+      "expression": "_FIELD_ REGEXP '([a-zA-ZñÑ])\\\\1{2,}'",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Nombre con mayúscula inicial",
+      "description": "",
+      "expression": "NOT (_FIELD_ REGEXP '^[A-ZÁÉÍÓÚÑ]')",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Nombre con tilde obligatoria",
+      "description": "",
+      "expression": "NOT (_FIELD_ REGEXP '[áéíóúÁÉÍÓÚ]')",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Nombre sin abreviaturas",
+      "description": "",
+      "expression": "_FIELD_ REGEXP '\\\\b(Sr|Sra|Dr|Ing)\\\\b'",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Nombre sin todo en mayúscula",
+      "description": "",
+      "expression": "_FIELD_ = UPPER(_FIELD_)",
+      "dimension": "VALIDITY",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Nombre y Apellido Obligatorio",
+      "description": "",
+      "expression": "SIZE(SPLIT(_FIELD_, ' ')) < 2",
+      "dimension": "COMPLETENESS",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "No Vacío o Nulo",
+      "description": "",
+      "expression": "_FIELD_ IS NULL OR _FIELD_ = ''",
+      "dimension": "COMPLETENESS",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Numero completo",
+      "description": "",
+      "expression": "LENGTH(REGEXP_REPLACE(_FIELD_, '[^0-9]', '')) < 7 OR REGEXP_REPLACE(_FIELD_, '[^0-9]', '') = '0'",
+      "dimension": "VALIDITY",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Número de celular consistente",
+      "description": "",
+      "expression": "_FIELD_ IS NULL OR _FIELD_ = '' OR REGEXP_REPLACE(_FIELD_, '\\\\D', '') REGEXP '^0+$' OR LENGTH(REGEXP_REPLACE(_FIELD_, '\\\\D', '')) < 10 OR NOT (REGEXP_REPLACE(_FIELD_, '\\\\D', '') REGEXP '^3[2-9][0-9]{8}$') OR REGEXP_REPLACE(_FIELD_, '\\\\D', '') REGEXP '^([0-9])\\\\1{9}$' OR REGEXP_REPLACE(_FIELD_, '\\\\D', '') = '1234567890' OR REGEXP_REPLACE(_FIELD_, '\\\\D', '') = '9876543210'",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Pertenencia a Código DANE Ciudad",
+      "description": "",
+      "expression": "_FIELD_ NOT IN (SELECT CodigoCentroPobladoDane FROM catalogo_centros)",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Rango de fecha válido",
+      "description": "",
+      "expression": "TO_DATE(_FIELD_, 'YYYY-MM-DD') > CURRENT_DATE",
+      "dimension": "REASONABILITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Rango de salario 0 – 100 millones",
+      "description": "",
+      "expression": "_FIELD_ < 0 OR _FIELD_ > 100000000",
+      "dimension": "REASONABILITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Reemplaza fecha nacimiento por 01/01/1900",
+      "description": "",
+      "expression": "CASE WHEN CAST(_FIELD_ AS INT) < 1900001 THEN 1900001 ELSE _FIELD_ END AS _FIELD_",
+      "dimension": "VALIDITY",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Repetición de Carácter",
+      "description": "",
+      "expression": "_FIELD_ REGEXP '(.)\\\\1{3,}'",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Revisión FIELD no vacío",
+      "description": "",
+      "expression": "TRIM(_FIELD_) = ''",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Revisión valores frecuentes",
+      "description": "",
+      "expression": "SELECT CASE WHEN MAX(cnt) * 1.0 / SUM(cnt) > 0.9 THEN 1 ELSE 0 END AS is_dominant FROM (SELECT _FIELD_, COUNT(*) AS cnt FROM mi_tabla GROUP BY _FIELD_) t;",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Sexo debe ser M o F",
+      "description": "",
+      "expression": "_FIELD_ NOT IN ('M', 'F')",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Solo letras en nombre",
+      "description": "",
+      "expression": "_FIELD_ REGEXP '[^a-zA-ZáéíóúÁÉÍÓÚñÑ\\\\s]'",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Solo un @ en el correo",
+      "description": "",
+      "expression": "_FIELD_ REGEXP '@.*@'",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Tamaño mínimo 5 caracteres",
+      "description": "",
+      "expression": "LENGTH(_FIELD_) < 5",
+      "dimension": "REASONABILITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Tasa de interés positiva menor a 100%",
+      "description": "",
+      "expression": "_FIELD_ NOT BETWEEN 0 AND 100",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Teléfono con longitud válida",
+      "description": "",
+      "expression": "LENGTH(_FIELD_) BETWEEN 7 AND 10",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Teléfono Numérico de 7 a 10 dígitos",
+      "description": "",
+      "expression": "NOT (_FIELD_ REGEXP '^[0-9]{7,10}$')",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Validación CC con DV",
+      "description": "",
+      "expression": "CASE WHEN funcion_validadora_cc_dv(_FIELD_) = 0 THEN '0' ELSE _FIELD_ END AS _FIELD_",
+      "dimension": "VALIDITY",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Validación de FIELD binario",
+      "description": "",
+      "expression": "_FIELD_ NOT IN (0, 1)",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Validación de Longitud y Prefijo de Documento para Cédula de Ciudadanía",
+      "description": "",
+      "expression": "TIPDOC = '1' AND _FIELD_ REGEXP '^1'AND NOT (_FIELD_ REGEXP '^1[0-9]{9}$')",
+      "dimension": "VALIDITY",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Validación de NIT",
+      "description": "",
+      "expression": "NOT (_FIELD_ REGEXP '^[0-9]{9,11}$')",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Validación de país ISO 3166",
+      "description": "",
+      "expression": "NOT (_FIELD_ REGEXP '^[A-Z]{2,3}$')",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Validación de RUT",
+      "description": "",
+      "expression": "NOT (_FIELD_ REGEXP '^[0-9]{6,10}-[0-9]$')",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Validación IBAN",
+      "description": "",
+      "expression": "NOT (_FIELD_ REGEXP '^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$')",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Validación por longitud condicional",
+      "description": "",
+      "expression": "CASE WHEN tipo = 'X' THEN LENGTH(_FIELD_) <= 5 END",
+      "dimension": "VALIDITY",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Valor debe ser único",
+      "description": "",
+      "expression": "CASE WHEN COUNT(*) OVER (PARTITION BY _FIELD_) > 1 THEN 1 ELSE 0 END AS es_duplicado",
+      "dimension": "UNIQUENESS",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Valor en lista permitida",
+      "description": "",
+      "expression": "_FIELD_ NOT IN ('A', 'B', 'C')",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Verificación con lista negra",
+      "description": "",
+      "expression": "_FIELD_ IN ('NA', 'N/A', 'NO APLICA', 'NINGUNO')",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Verificación contra lista de valores válidos",
+      "description": "",
+      "expression": "_FIELD_ NOT IN ('valor1', 'valor2', 'valor3')",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Verificación de dominio de correo",
+      "description": "",
+      "expression": "NOT (_FIELD_ REGEXP '(@(gmail|hotmail|empresa)\\.com)$')",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Verificación de duplicados",
+      "description": "",
+      "expression": "_FIELD_ IS NOT NULL",
+      "dimension": "COMPLETENESS",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Eliminar fechas inconsistentes",
+      "description": "",
+      "expression": "CASE WHEN CAST(_FIELD_ AS INT) < 1900001 THEN 1900001 ELSE _FIELD_ END AS fechanacimiento",
+      "dimension": "VALIDITY",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Año válido posterior a 1900 (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (_FIELD_ >= 1900) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Cambiar los números por 0 (Diagnóstico)",
+      "description": "",
+      "expression": "NOT (CASE WHEN LENGTH(REGEXP_REPLACE(_FIELD_, '[^0-9]', '')) < 7 THEN '0' ELSE _FIELD_ END AS celular)",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Campo Alfanumérico (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (NOT (_FIELD_ REGEXP '[^a-zA-Z0-9]')) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Campo binario 0 o 1 (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (_FIELD_ REGEXP '^[01]$') THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Campo booleano verdadero/falso (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (_FIELD_ REGEXP '^(true|false)$') THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Campo con valor por defecto (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (_FIELD_ NOT IN ('0', 'NA', 'N/A', 'NINGUNO')) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Campo debe ser numérico (Diagnóstico)",
+      "description": "",
+      "expression": "NOT ((_FIELD_ IS NULL OR REGEXP_REPLACE(_FIELD_, '[^0-9]', '') = '' OR REGEXP_REPLACE(_FIELD_, '[^0-9]', '') = '0'))",
+      "dimension": "COMPLETENESS",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Campo de país obligatorio (Diagnóstico)",
+      "description": "",
+      "expression": "NOT ((tipo_documento = 'EXTRANJERO' AND _FIELD_ IS NULL))",
+      "dimension": "COMPLETENESS",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Campo no debe contener nulos o vacíos (Diagnóstico)",
+      "description": "",
+      "expression": "NOT ((_FIELD_ IS NULL OR _FIELD_ = ''))",
+      "dimension": "COMPLETENESS",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Campo no nulo (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (_FIELD_ IS NULL) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Campo sin caracteres especiales (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (_FIELD_ REGEXP '[^a-zA-Z0-9\\\\s]') THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Campo todo en minúsculas (Diagnóstico)",
+      "description": "",
+      "expression": "NOT (_FIELD_ = LOWER(_FIELD_))",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Caracteres Prohibidos Comas Puntos y Asteriscos (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (_FIELD_ LIKE '%.%' OR _FIELD_ LIKE '%,%' OR _FIELD_ LIKE '%*%') THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Celular debe iniciar en 3 (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (NOT (_FIELD_ REGEXP '^3[0-9]{9}$')) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Código DANE Numérico (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (NOT (_FIELD_ REGEXP '^[0-9]+$')) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Código de cliente único (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (ROW_NUMBER() OVER (PARTITION BY _FIELD_ ORDER BY _FIELD_) > 1) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Código de Municipio Válido (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (NOT (_FIELD_ REGEXP '^3[0-9]{5}$')) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Código de producto válido (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (NOT (_FIELD_ REGEXP '^[A-Z0-9]{3,10}$')) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Código ISO Idioma (2 letras) (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (NOT (_FIELD_ REGEXP '^[a-z]{2}$')) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Código Postal Colombiano (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (NOT (_FIELD_ REGEXP '^[0-9]{6}$')) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Correo no institucional (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (_FIELD_ LIKE '%@gmail.com' OR _FIELD_ LIKE '%@hotmail.com' OR _FIELD_ LIKE '%@yahoo.com') THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Dirección con número y calle (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (NOT (_FIELD_ REGEXP '\\\\d+\\\\s+\\\\w+')) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Dirección con Texto y Números (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (NOT (_FIELD_ REGEXP 'a-zA-Z' AND _FIELD_ REGEXP '[0-9]')) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Dirección no genérica (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (LOWER(_FIELD_) LIKE '%sin dirección') THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Documento completo Nit y Tipo (Diagnóstico)",
+      "description": "",
+      "expression": "NOT ((_FIELD_ IS NULL OR _FIELD_ = '' OR TIPODOC IS NULL OR TIPODOC = ''))",
+      "dimension": "COMPLETENESS",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Documento Numérico sin Letras (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (_FIELD_ REGEXP '[a-zA-Z]') THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Dominio corporativo obligatorio (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (_FIELD_ NOT LIKE '%@empresa.com') THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Edad debe ser positiva (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (_FIELD_ > 0) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Edad en rango 0–120 (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (_FIELD_ NOT BETWEEN 0 AND 120) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Edad Máxima Aceptable (Diagnóstico)",
+      "description": "",
+      "expression": "NOT (DATEDIFF(CURRENT_DATE, TO_DATE(_FIELD_, 'd/M/yyyy')) / 365 >= 120)",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Edad no debe superar 120 (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (_FIELD_ > 120) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Elimina número de celular inconforme (Diagnóstico)",
+      "description": "",
+      "expression": "NOT (CASE WHEN _FIELD_ IS NULL OR _FIELD_ = '' OR REGEXP_REPLACE(_FIELD_, '[^0-9]', '') ~ '^0+$' OR LENGTH(REGEXP_REPLACE(_FIELD_, '[^0-9]', '')) < 10 OR REGEXP_REPLACE(_FIELD_, '[^0-9]', '') !~ '^3[2-9][0-9]{8}$' OR REGEXP_REPLACE(_FIELD_, '[^0-9]', '') ~ '^(\\d)\\1{9}$' OR REGEXP_REPLACE(_FIELD_, '[^0-9]', '') IN ('1234567890','9876543210') THEN '0' ELSE _FIELD_ END AS _FIELD_)",
+      "dimension": "COMPLETENESS",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Espacios entre palabras (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (NOT (_FIELD_ REGEXP '\\\\s')) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Exclusión de Caracteres Especiales excepto Ñ (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (_FIELD_ REGEXP '[^a-zA-ZñÑ\\\\s]') THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Exclusión de Caracteres No Numéricos (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (CAST(_FIELD_ AS BIGINT) IS NULL) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Exclusión de Números (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (_FIELD_ REGEXP '[0-9]') THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Exclusión de Una Sola Letra (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (_FIELD_ REGEXP '^[a-zA-Z]$') THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Exclusión de Valores 0 y 1 (Diagnóstico)",
+      "description": "",
+      "expression": "NOT (_FIELD_ IN (0, 1))",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Fecha acorde a Edad Adulta si tiene CC (Diagnóstico)",
+      "description": "",
+      "expression": "NOT ((TIPDOC IN (1, 2)) AND (DATEDIFF(CURRENT_DATE, TO_DATE(_FIELD_, 'd/M/yyyy')) / 365 < 18))",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Fecha de nacimiento no debe ser menor a 01/01/1900 (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (CAST(_FIELD_ AS INT) < 1900001) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Fecha mínima válida (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (_FIELD_ < DATE '1900-01-01') THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Fecha No Futura (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (TO_DATE(_FIELD_, 'd/M/yyyy') > CURRENT_DATE) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Fecha No Mayor a Fecha de Ingreso (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (TO_DATE(_FIELD_, 'd/M/yyyy') > TO_DATE(FEC_INGBCO, 'd/M/yyyy')) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Fecha posterior 1900 (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (TO_DATE(_FIELD_, 'd/M/yyyy') < DATE '1900-01-01') THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Formato de cédula válido (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (NOT (_FIELD_ REGEXP '^[0-9]{6,10}$')) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Formato de Correo Electrónico (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (NOT (_FIELD_ REGEXP '^[\\\\w\\\\.-]+@[\\\\w\\\\.-]+\\\\.\\\\w+$')) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Formato de Fecha ISO 8601 (Diagnóstico)",
+      "description": "",
+      "expression": "NOT (_FIELD_ IS NOT NULL AND NOT (_FIELD_ REGEXP '^[0-9]{1,2}[/-][0-9]{1,2}[/-][0-9]{4}$'))",
+      "dimension": "COMPLETENESS",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Formato de fecha YYYY-MM-DD (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (NOT (_FIELD_ REGEXP '^[0-9]{4}-[0-9]{2}-[0-9]{2}$')) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Formato monetario con decimales (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (NOT (_FIELD_ REGEXP '^[0-9]+(\\\\.[0-9]{1,2})?$')) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Género Válido (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (_FIELD_ NOT IN (1, 2, 0)) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Longitud menor a 100 (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (LENGTH(_FIELD_) > 100) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Longitud mínima de FIELD (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (LENGTH(_FIELD_) < 3) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Marcar espacios en blanco (Diagnóstico)",
+      "description": "",
+      "expression": "NOT (REGEXP_REPLACE(_FIELD_, '\\s+', '$') AS camp)",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Moneda válida ISO 4217 (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (NOT (_FIELD_ REGEXP '^[A-Z]{3}$')) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "No espacios en blanco (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (_FIELD_ REGEXP '\\\\s{2,}') THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "No Letras Repetidas (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (_FIELD_ REGEXP '([a-zA-ZñÑ])\\\\1{2,}') THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Nombre con mayúscula inicial (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (NOT (_FIELD_ REGEXP '^[A-ZÁÉÍÓÚÑ]')) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Nombre con tilde obligatoria (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (NOT (_FIELD_ REGEXP '[áéíóúÁÉÍÓÚ]')) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Nombre sin abreviaturas (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (_FIELD_ REGEXP '\\\\b(Sr|Sra|Dr|Ing)\\\\b') THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Nombre sin todo en mayúscula (Diagnóstico)",
+      "description": "",
+      "expression": "NOT (_FIELD_ = UPPER(_FIELD_))",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Nombre y Apellido Obligatorio (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (SIZE(SPLIT(_FIELD_, ' ')) < 2) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "No Vacío o Nulo (Diagnóstico)",
+      "description": "",
+      "expression": "NOT (_FIELD_ IS NULL OR _FIELD_ = '')",
+      "dimension": "COMPLETENESS",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Numero completo (Diagnóstico)",
+      "description": "",
+      "expression": "NOT (LENGTH(REGEXP_REPLACE(_FIELD_, '[^0-9]', '')) < 7 OR REGEXP_REPLACE(_FIELD_, '[^0-9]', '') = '0')",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Número de celular consistente (Diagnóstico)",
+      "description": "",
+      "expression": "NOT (_FIELD_ IS NULL OR _FIELD_ = '' OR REGEXP_REPLACE(_FIELD_, '\\\\D', '') REGEXP '^0+$' OR LENGTH(REGEXP_REPLACE(_FIELD_, '\\\\D', '')) < 10 OR NOT (REGEXP_REPLACE(_FIELD_, '\\\\D', '') REGEXP '^3[2-9][0-9]{8}$') OR REGEXP_REPLACE(_FIELD_, '\\\\D', '') REGEXP '^([0-9])\\\\1{9}$' OR REGEXP_REPLACE(_FIELD_, '\\\\D', '') = '1234567890' OR REGEXP_REPLACE(_FIELD_, '\\\\D', '') = '9876543210')",
+      "dimension": "COMPLETENESS",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Pertenencia a Código DANE Ciudad (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (_FIELD_ NOT IN (SELECT CodigoCentroPobladoDane FROM catalogo_centros)) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Rango de fecha válido (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (TO_DATE(_FIELD_, 'YYYY-MM-DD') > CURRENT_DATE) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Rango de salario 0 – 100 millones (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (_FIELD_ < 0 OR _FIELD_ > 100000000) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Reemplaza fecha nacimiento por 01/01/1900 (Diagnóstico)",
+      "description": "",
+      "expression": "NOT (CASE WHEN CAST(_FIELD_ AS INT) < 1900001 THEN 1900001 ELSE _FIELD_ END AS _FIELD_)",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Repetición de Carácter (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (_FIELD_ REGEXP '(.)\\\\1{3,}') THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Revisión FIELD no vacío (Diagnóstico)",
+      "description": "",
+      "expression": "NOT (TRIM(_FIELD_) = '')",
+      "dimension": "COMPLETENESS",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Revisión valores frecuentes (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (SELECT CASE WHEN MAX(cnt) * 1.0 / SUM(cnt) > 0.9 THEN 1 ELSE 0 END AS is_dominant FROM (SELECT _FIELD_, COUNT(*) AS cnt FROM mi_tabla GROUP BY _FIELD_) t;\n) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Sexo debe ser M o F (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (_FIELD_ NOT IN ('M', 'F')) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Solo letras en nombre (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (_FIELD_ REGEXP '[^a-zA-ZáéíóúÁÉÍÓÚñÑ\\\\s]') THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Solo un @ en el correo (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (_FIELD_ REGEXP '@.*@') THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Tamaño mínimo 5 caracteres (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (LENGTH(_FIELD_) < 5) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Tasa de interés positiva menor a 100% (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (_FIELD_ NOT BETWEEN 0 AND 100) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Teléfono con longitud válida (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (LENGTH(_FIELD_) BETWEEN 7 AND 10) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Teléfono Numérico de 7 a 10 dígitos (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (NOT (_FIELD_ REGEXP '^[0-9]{7,10}$')) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Validación CC con DV (Diagnóstico)",
+      "description": "",
+      "expression": "NOT (CASE WHEN funcion_validadora_cc_dv(_FIELD_) = 0 THEN '0' ELSE _FIELD_ END AS _FIELD_)",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Validación de FIELD binario (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (_FIELD_ NOT IN (0, 1)) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Validación de Longitud y Prefijo de Documento para Cédula de Ciudadanía (Diagnóstico)",
+      "description": "",
+      "expression": "NOT (TIPDOC = '1' AND _FIELD_ REGEXP '^1'AND NOT (_FIELD_ REGEXP '^1[0-9]{9}$'))",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Validación de NIT (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (NOT (_FIELD_ REGEXP '^[0-9]{9,11}$')) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Validación de país ISO 3166 (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (NOT (_FIELD_ REGEXP '^[A-Z]{2,3}$')) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Validación de RUT (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (NOT (_FIELD_ REGEXP '^[0-9]{6,10}-[0-9]$')) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Validación IBAN (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (NOT (_FIELD_ REGEXP '^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$')) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Validación por longitud condicional (Diagnóstico)",
+      "description": "",
+      "expression": "NOT (CASE WHEN tipo = 'X' THEN LENGTH(_FIELD_) <= 5 END)",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Valor debe ser único (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (CASE WHEN COUNT(*) OVER (PARTITION BY _FIELD_) > 1 THEN 1 ELSE 0 END AS es_duplicado) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Valor en lista permitida (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (_FIELD_ NOT IN ('A', 'B', 'C')) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Verificación con lista negra (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (_FIELD_ IN ('NA', 'N/A', 'NO APLICA', 'NINGUNO')) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Verificación contra lista de valores válidos (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (_FIELD_ NOT IN ('valor1', 'valor2', 'valor3')) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Verificación de dominio de correo (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (NOT (_FIELD_ REGEXP '(@(gmail|hotmail|empresa)\\.com)$')) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Verificación de duplicados (Remediación)",
+      "description": "",
+      "expression": "CASE WHEN NOT (_FIELD_ IS NOT NULL) THEN NULL ELSE _FIELD_ END",
+      "dimension": "COMPLETENESS",
+      "type": "REMEDIATION",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    },
+    {
+      "id": null,
+      "name": "Eliminar fechas inconsistentes (Diagnóstico)",
+      "description": "",
+      "expression": "NOT (CASE WHEN CAST(_FIELD_ AS INT) < 1900001 THEN 1900001 ELSE _FIELD_ END AS fechanacimiento)",
+      "dimension": "VALIDITY",
+      "type": "DIAGNOSIS",
+      "status": "ACTIVE",
+      "application_type": "FieldRule"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+[project]
+name = "blooquality-diagnosis"
+version = "0.1.0"
+description = "Diagnosis pyspark notebook"
+readme = "README.md"
+requires-python = ">=3.11,<3.12" # Less than 3.12 due to soda distutil dependency
+dependencies = [
+    "etcd3>=0.12.0",
+    "google-cloud-storage>=3.3.1",
+    "injector>=0.22.0",
+    "loguru>=0.7.3",
+    "pydantic-settings>=2.10.1",
+    "pyspark>=4.0.1",
+    "pyyaml>=6.0.2",
+    "soda-core-spark-df>=3.5.4",
+    "sqlglot>=27.13.2",
+    "unidecode>=1.4.0",
+    "google-cloud-aiplatform",
+    "psutil>=5.9",
+    "prometheus-client>=0.20",
+    "opentelemetry-sdk>=1.25.0",
+    "opentelemetry-exporter-otlp-proto-grpc>=1.25.0",
+    "opentelemetry-instrumentation-requests>=0.46b0",
+    "pandas>=2.2.0",
+    "psycopg2-binary>=2.9.11",
+]
+
+[dependency-groups]
+dev = [
+    "pyspark>=4.0.1",
+    "pytest>=8.4.2",
+    "sqlalchemy>=2.0.44",
+    "testcontainers[postgres]>=4.13.2",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

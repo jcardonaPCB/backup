@@ -1,0 +1,102 @@
+name: Blooquality remediation CI pipeline
+
+on:
+  push:
+    paths-ignore:
+      - 'chart/**'
+    branches:
+      - master
+      - develop
+
+env:
+  REPO_NAME: blooquality
+  IMAGE_NAME: remediation
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: uv sync --dev --frozen
+
+      - name: Run unit tests
+        run: uv run pytest tests/ -m "not e2e" -v --tb=short
+
+  ci-dev:
+    needs: test
+    if: |
+      github.ref == 'refs/heads/develop' &&
+      !contains(github.event.head_commit.message, '[skip ci]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: 'write'
+      id-token: 'write'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up GCP credentials
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/491988234394/locations/global/workloadIdentityPools/github/providers/pcb-code
+          service_account: github@bloodev-proci.iam.gserviceaccount.com
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v3
+        with:
+          project_id: bloodev-proci
+
+      - name: Configure Docker for Artifact Registry
+        run: gcloud auth configure-docker us-east1-docker.pkg.dev --quiet
+
+      - name: Set IMAGE_TAG
+        run: echo "IMAGE_TAG=${GITHUB_SHA::7}" >> $GITHUB_ENV
+
+      - name: Build and push Docker image
+        run: |
+          IMAGE_PATH=us-east1-docker.pkg.dev/bloodev-proci/$REPO_NAME/$IMAGE_NAME:$IMAGE_TAG
+          docker build -t $IMAGE_PATH .
+          docker push $IMAGE_PATH
+
+  ci-prod:
+    needs: test
+    if: |
+      github.ref == 'refs/heads/master' &&
+      !contains(github.event.head_commit.message, '[skip ci]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: 'write'
+      id-token: 'write'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up GCP credentials
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/491988234394/locations/global/workloadIdentityPools/github/providers/pcb-code
+          service_account: github@bloodev-proci.iam.gserviceaccount.com
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v3
+        with:
+          project_id: blooprod
+
+      - name: Configure Docker for Artifact Registry
+        run: gcloud auth configure-docker us-east1-docker.pkg.dev --quiet
+
+      - name: Set IMAGE_TAG
+        run: echo "IMAGE_TAG=${GITHUB_SHA::7}" >> $GITHUB_ENV
+
+      - name: Build and push Docker image
+        run: |
+          IMAGE_PATH=us-east1-docker.pkg.dev/blooprod/$REPO_NAME/$IMAGE_NAME:$IMAGE_TAG
+          docker build -t $IMAGE_PATH .
+          docker push $IMAGE_PATH

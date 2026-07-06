@@ -1,0 +1,129 @@
+# Convención de labels — SparkApplication CRD
+# =============================================
+# Todo SparkApplication DEBE incluir los labels del bloque
+# "token-platform" en metadata.labels. El SDK los inyecta
+# automáticamente; este archivo sirve como referencia y para
+# despliegues manuales.
+
+# ── Labels requeridos ─────────────────────────────────────────
+#
+# token-platform/tenant-id   (requerido)
+#   Identificador único del tenant dueño del job.
+#   Ejemplo: "acme-corp", "tenant-42", "data-team-mx"
+#   Sin este label, el job se registra como "huérfano" y no
+#   se cobra a ningún tenant.
+#
+# token-platform/job-type    (requerido)
+#   Categoría del job para agrupación y estimación de tokens.
+#   Valores recomendados: etl, training, inference, report, backfill
+#   Usar "other" si no aplica ninguna categoría.
+#
+# token-platform/job-name    (recomendado)
+#   Nombre descriptivo del job (slug). Usado en el dashboard de Grafana.
+#   Ejemplo: "ventas-diarias-mx", "modelo-churn-v2"
+
+---
+# Ejemplo 1: Job ETL estándar
+apiVersion: sparkoperator.k8s.io/v1beta2
+kind: SparkApplication
+metadata:
+  name: etl-ventas-diarias
+  namespace: bloo-spark
+  labels:
+    # ── Labels de la plataforma de tokens (REQUERIDOS) ──
+    token-platform/tenant-id: "acme-corp"
+    token-platform/job-type:  "etl"
+    token-platform/job-name:  "ventas-diarias-mx"
+spec:
+  type: Python
+  pythonVersion: "3"
+  mode: cluster
+  image: "gcr.io/bloodev-proci/spark-jobs:latest"
+  imagePullPolicy: Always
+  mainApplicationFile: "local:///app/jobs/etl_ventas.py"
+  sparkVersion: "3.5.0"
+  restartPolicy:
+    type: Never
+  driver:
+    cores: 1
+    coreLimit: "1200m"
+    memory: "2g"
+    labels:
+      # Los labels se propagan automáticamente del metadata al driver.
+      # El operador Spark hace esto; no es necesario duplicarlos aquí.
+      version: "3.5.0"
+    serviceAccount: spark
+  executor:
+    cores: 2
+    instances: 3
+    memory: "4g"
+    labels:
+      version: "3.5.0"
+
+---
+# Ejemplo 2: Job de entrenamiento de modelo (tenant diferente)
+apiVersion: sparkoperator.k8s.io/v1beta2
+kind: SparkApplication
+metadata:
+  name: training-churn-model
+  namespace: bloo-spark
+  labels:
+    token-platform/tenant-id: "data-team-mx"
+    token-platform/job-type:  "training"
+    token-platform/job-name:  "churn-model-v2"
+spec:
+  type: Python
+  pythonVersion: "3"
+  mode: cluster
+  image: "gcr.io/bloodev-proci/spark-jobs:latest"
+  imagePullPolicy: Always
+  mainApplicationFile: "local:///app/jobs/train_churn.py"
+  sparkVersion: "3.5.0"
+  restartPolicy:
+    type: Never
+  driver:
+    cores: 2
+    memory: "4g"
+    labels:
+      version: "3.5.0"
+    serviceAccount: spark
+  executor:
+    cores: 4
+    instances: 5
+    memory: "8g"
+    labels:
+      version: "3.5.0"
+
+---
+# Ejemplo 3: Job de backfill con tenant-id numérico
+apiVersion: sparkoperator.k8s.io/v1beta2
+kind: SparkApplication
+metadata:
+  name: backfill-transacciones-2023
+  namespace: bloo-spark
+  labels:
+    token-platform/tenant-id: "tenant-99"
+    token-platform/job-type:  "backfill"
+    token-platform/job-name:  "transacciones-historicas-2023"
+spec:
+  type: Python
+  pythonVersion: "3"
+  mode: cluster
+  image: "gcr.io/bloodev-proci/spark-jobs:latest"
+  imagePullPolicy: Always
+  mainApplicationFile: "local:///app/jobs/backfill_tx.py"
+  sparkVersion: "3.5.0"
+  restartPolicy:
+    type: Never
+  driver:
+    cores: 1
+    memory: "2g"
+    labels:
+      version: "3.5.0"
+    serviceAccount: spark
+  executor:
+    cores: 2
+    instances: 2
+    memory: "4g"
+    labels:
+      version: "3.5.0"

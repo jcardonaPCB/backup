@@ -1,0 +1,79 @@
+image:
+  name: us-east1-docker.pkg.dev/blooprod/blooquality/blooquality-rulemaker
+  tag: "eb73c4e"
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 1
+  maxReplicas: 2
+  targetCPUUtilizationPercentage: 80
+
+configMap:
+  name: blooquality-rulemaker-config
+  values:
+    QUARKUS_DATASOURCE_REACTIVE_TRUST_ALL: "true"
+    QUARKUS_DATASOURCE_REACTIVE_URL: postgresql://10.111.0.3:5432/rulemaker?sslmode=require
+    QUARKUS_DATASOURCE_USERNAME: rulemaker
+    QUARKUS_OIDC_AUTH_SERVER_URL: https://accounts.blootech.co/realms/Bloo
+secrets:
+  name: blooquality-rulemaker-secrets
+  storeRef: bloo-store
+  remoteKey: GKE_ESO_BLOO_BLOOQUALITY_RULEMAKER
+
+istio:
+  destinationRule:
+    enabled: true
+    host: blooquality-rulemaker.bloo.svc.cluster.local
+    trafficPolicy:
+      connectionPool:
+        tcp:
+          maxConnections: 100
+        http:
+          http1MaxPendingRequests: 50
+          maxRequestsPerConnection: 100
+      outlierDetection:
+        consecutive5xxErrors: 4
+        interval: 5s
+        baseEjectionTime: 20s
+        maxEjectionPercent: 50
+      loadBalancer:
+        simple: ROUND_ROBIN
+      tls:
+        mode: ISTIO_MUTUAL
+  virtualService:
+    enabled: true
+    hosts:
+    - blooquality-rulemaker
+    http:
+      - route:
+          - destination:
+              host: blooquality-rulemaker.bloo.svc.cluster.local
+              port:
+                number: 8080
+        retries:
+          attempts: 3
+          perTryTimeout: 2s
+          retryOn: gateway-error,connect-failure,refused-stream,5xx
+  authorizationPolicy:
+    enabled: true
+    rules:
+      - from:
+          - source:
+              principals: ["cluster.local/ns/bloo/sa/blooquality"]
+        to:
+          - operation:
+              methods: ["GET"]
+            
+      - from:
+          - source:
+              principals: ["cluster.local/ns/bloo/sa/blooquality-api"]
+        to:
+          - operation: 
+              methods: ["GET"]

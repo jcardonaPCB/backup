@@ -1,0 +1,11 @@
+Credenciales del postgres local:
+
+Parámetro	Valor
+Host	127.0.0.1
+Puerto	5432
+Base de datos	sandford
+Usuario	postgres
+Contraseña	sandford2026
+Connection string: postgresql://postgres:sandford2026@127.0.0.1:5432/sandford
+
+El dump en /tmp/sandford_backup.dump (96 MB) ya puedes borrarlo si quieres.

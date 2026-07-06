@@ -1,0 +1,66 @@
+slice_name: Movimientos atípicos (Top 50 por magnitud)
+description: Los 50 movimientos más grandes del período (en valor absoluto), para revisión ejecutiva.
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  query_mode: raw
+  all_columns:
+  - Fecha
+  - Proyecto
+  - Etapa
+  - Cuenta
+  - Numero_cuenta
+  - Entidad_financiera
+  - Origen
+  - Saldo_inicial
+  - Movimiento
+  - Saldo_final
+  - Movimiento_abs
+  order_by_cols:
+  - '["Movimiento_abs", false]'
+  adhoc_filters:
+  - expressionType: SIMPLE
+    subject: Fecha
+    operator: TEMPORAL_RANGE
+    comparator: No filter
+    clause: WHERE
+    sqlExpression: null
+    isExtra: false
+    isNew: false
+    datasourceWarning: false
+    filterOptionName: filter_fecha_tr
+  - expressionType: SQL
+    sqlExpression: Movimiento_abs > 0
+    clause: WHERE
+    subject: null
+    operator: null
+    comparator: null
+    isExtra: false
+    isNew: false
+    datasourceWarning: false
+    filterOptionName: filter_mov_abs
+  row_limit: 50
+  server_pagination: false
+  server_page_length: 10
+  table_timestamp_format: '%d-%m-%Y'
+  show_cell_bars: true
+  color_pn: true
+  include_search: true
+  column_config:
+    Saldo_inicial:
+      d3NumberFormat: $,.2f
+    Movimiento:
+      d3NumberFormat: +$,.2f
+    Saldo_final:
+      d3NumberFormat: $,.2f
+    Movimiento_abs:
+      d3NumberFormat: $,.2f
+  datasource: 0__table
+  viz_type: table
+  extra_form_data: {}
+query_context: null
+cache_timeout: null
+uuid: 52ad6791-f800-55cb-8c0e-e8b978ba38e2
+version: 1.0.0
+dataset_uuid: 34acd1f4-faf5-58f4-b984-4c4edb9dc521
